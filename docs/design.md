@@ -13,6 +13,7 @@
 
 ## Gestaltung (ab 28.12.2026)
 
+- Mobile-first: Das Handy im Hochformat ist der Maßstab (ab 320 px). Route und Preis müssen im halb offenen Sheet sichtbar sein. Seitenleiste nur auf großen Bildschirmen und im Querformat.
 - Farben: Flux Lime `#c8f247`, Deep Teal `#0e1f1e`, Stone `#2b3535`, Steel `#7a8686`, Mist `#e8eceb`, Sand `#f3f1ec`.
 - Status: frei Salbeigrün, belegt Ocker, defekt Terrakotta, unbekannt Grau. Immer zusätzlich Zahl oder Zeichen, nie nur Farbe.
 - Playfair Display für Titel, Inter für alles andere.

@@ -11,6 +11,11 @@ Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günst
 ## Lokal starten
 `python3 -m http.server` im Projektordner, dann http://localhost:8000 öffnen. Tests: `npm test`.
 
+## Auf dem Handy testen
+Computer und Handy im selben WLAN, Server wie oben starten, dann am Handy `http://<IP-Adresse des Computers>:8000` öffnen. Standort, Offline-Modus und Installation gehen so nicht, weil Browser dafür HTTPS oder localhost verlangen.
+
+Mit allen Funktionen (Android, Chrome): Handy mit USB-Debugging anschließen, am Computer `chrome://inspect/#devices` öffnen, unter „Port forwarding“ `8000` → `localhost:8000` eintragen und am Handy `http://localhost:8000` öffnen.
+
 ## Daten
 | Was | Quelle | Aktualität |
 |---|---|---|

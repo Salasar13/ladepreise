@@ -113,10 +113,12 @@ async function fehlende() {
 const ladeQuellen = () => hole('/v1/sources?limit=100').then(s => { quellen = Object.fromEntries(s.items.map(q => [q.uid, q])); if (offen?.art === 'ort') fuelleOrt(); }).catch(() => {});
 
 /* Bottom-Sheet: halb, voll, zu */
-const sheet = $('#sheet'), inhalt = $('#sheet-inhalt'), breit = matchMedia('(min-width: 800px)');
+const sheet = $('#sheet'), inhalt = $('#sheet-inhalt'), breit = matchMedia('(min-width: 800px), (orientation: landscape) and (max-height: 500px)');
 let stufe = 'zu', y = 0, vorher;
 const hoehe = () => sheet.offsetHeight;
-const lageY = s => s === 'voll' || breit.matches && s !== 'zu' ? 0 : s === 'halb' ? Math.max(0, hoehe() - innerHeight * .48) : hoehe();
+// Halb offen reicht das Sheet mindestens bis unter Route und Preis, auch auf kleinen Handys
+const halb = () => Math.max(innerHeight * .48, Math.min(innerHeight * .72, ($('.start')?.getBoundingClientRect().bottom ?? 0) - sheet.getBoundingClientRect().top + inhalt.scrollTop + 16));
+const lageY = s => s === 'voll' || breit.matches && s !== 'zu' ? 0 : s === 'halb' ? Math.max(0, hoehe() - halb()) : hoehe();
 function stelle(s) {
   stufe = s; y = Math.round(lageY(s) * devicePixelRatio) / devicePixelRatio; sheet.style.setProperty('--y', y + 'px');
   sheet.classList.toggle('halb', s === 'halb' && !breit.matches);
@@ -125,14 +127,14 @@ function stelle(s) {
 }
 function oeffne(neu, s) {
   if (!offen) { vorher = document.activeElement; history.pushState({ sheet: 1 }, ''); }
-  offen = neu; document.body.classList.add('offen');
+  offen = neu; document.body.classList.add('offen'); document.body.classList.toggle('detail', neu.art === 'ort');
   if (sheet.hidden) { sheet.hidden = false; sheet.style.setProperty('--y', hoehe() + 'px'); sheet.offsetHeight; }
   inhalt.scrollTop = 0; stelle(s);
 }
 const schliesse = () => history.state?.sheet ? history.back() : zu();
 function zu() {
   if (!offen) return;
-  offen = null; document.body.classList.remove('offen'); stelle('zu'); zeichne();
+  offen = null; document.body.classList.remove('offen', 'detail'); stelle('zu'); zeichne();
   setTimeout(() => { if (!offen) sheet.hidden = true; }, 250);
   if (vorher?.isConnected) vorher.focus({ preventScroll: true });
 }
@@ -164,7 +166,7 @@ const losgelassen = e => {
 addEventListener('pointerup', losgelassen); addEventListener('pointercancel', losgelassen);
 // Nach dem Ziehen löst der Browser noch einen Klick aus
 sheet.addEventListener('click', e => { if (gezogen) { e.preventDefault(); e.stopPropagation(); gezogen = false; } }, true);
-$('#griff').onclick = () => stelle(stufe === 'voll' ? 'halb' : 'voll');
+$('#sheet-kopf').onclick = e => e.target.closest('#zu') || stelle(stufe === 'voll' ? 'halb' : 'voll');
 sheet.addEventListener('wheel', e => { if (stufe === 'halb' && e.deltaY > 0) stelle('voll'); }, { passive: true });
 inhalt.addEventListener('focusin', e => { if (stufe === 'halb' && e.target.matches(':focus-visible')) stelle('voll'); });
 
@@ -176,11 +178,13 @@ function lageText(z, n) {
 }
 const km = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} km`;
 function zeigeOrt(id) {
-  const alt = offen; oeffne({ art: 'ort', id }, 'halb'); fuelleOrt();
+  const alt = offen; oeffne({ art: 'ort', id }, 'halb'); fuelleOrt(); stelle('halb');
   if (alt?.id) marker.get(alt.id) && erneuere(alt.id);
   erneuere(id); $('#sheet-titel').focus({ preventScroll: true });
   const o = orte.find(o => o.id === id), p = map.latLngToContainerPoint([o.lat, o.lon]);
-  if (breit.matches ? p.x > innerWidth - 480 : p.y > innerHeight * .46 || p.y < 190) map.panBy(breit.matches ? [p.x - innerWidth / 3, 0] : [0, p.y - innerHeight * .36]);
+  // Säule in den freien Teil der Karte rücken: unter die Suche, über bzw. neben das Sheet
+  const oben = $('#oben').offsetHeight, unten = breit.matches ? innerHeight : innerHeight - hoehe() + y, rechts = innerWidth - (breit.matches ? sheet.offsetWidth + 16 : 0);
+  map.panBy([p.x < 70 || p.x > rechts - 70 ? p.x - rechts / 2 : 0, p.y < oben + 55 || p.y > unten - 15 ? p.y - (oben + unten) / 2 - 25 : 0]);
 }
 function erneuere(id) { const o = orte.find(o => o.id === id), m = marker.get(id); if (o && m) { m.setIcon(icon(o, m.options.info)); m.setZIndexOffset(offen?.id === id ? 5000 : m.options.info.schild ? 1000 : 0); } }
 function fuelleOrt() {
@@ -236,7 +240,7 @@ function wahl(k) {
 function fuelleKarten() {
   $('#sheet-titel').textContent = 'Deine Ladekarten';
   const anbieter = [...new Set(TARIFE.map(k => k.anbieter))];
-  inhalt.innerHTML = `<div class="held"><p>Wähle Deine Tarife. Die Karte zeigt dann neben jeder passenden Säule die günstigste davon. Verglichen wird der Preis pro kWh, ohne Grundgebühr.</p></div>
+  inhalt.innerHTML = `<div class="held"><p>Neben jeder Säule steht dann der günstigste Deiner Tarife, verglichen pro kWh ohne Grundgebühr.</p></div>
     ${anbieter.map(a => `<fieldset><legend>${esc(a)}</legend>${TARIFE.filter(k => k.anbieter === a).map(wahl).join('')}</fieldset>`).join('')}
     <fieldset><legend>Selbst eingetragen</legend>${eigene.map(wahl).join('')}</fieldset>
     <form class="eigen" id="neu"><p class="breit leise">Dein Tarif fehlt, zum Beispiel vom Stadtwerk? Trage ihn mit dem Betreiber ein, wie er in der App steht.</p>
@@ -302,6 +306,7 @@ $('#suche').onsubmit = async e => {
 };
 let ichMarker;
 $('#standort').onclick = () => {
+  if (!isSecureContext) { melde('Den Standort gibt der Browser nur über HTTPS oder localhost frei. Suche stattdessen nach einem Ort.', 8000); return; }
   if (!navigator.geolocation) { melde('Dieser Browser kann den Standort nicht bestimmen.', 6000); return; }
   melde('Standort wird bestimmt …');
   navigator.geolocation.getCurrentPosition(p => {
