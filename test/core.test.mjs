@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spontanpreis, ort, ohneDubletten, treffer, kartenpreis, angebote, preistext, zaehle, meter } from '../core.js';
-import { TARIFE } from '../tarife.js';
+import { TARIFE, STAND } from '../tarife.js';
 
 const T = (...pc) => ({ currency: 'EUR', elements: pc.map(([type, price, o = {}, restrictions]) => ({ price_components: [{ type, price, ...o }], restrictions })) });
 const netto = { tax_included: false, taxes: [{ name: 'VAT', percentage: '19' }] };
@@ -72,4 +72,16 @@ test('Status: Register ohne Live-Status ist unbekannt, Dubletten entfallen', () 
   assert.equal(ohneDubletten([live], [reg]).length, 0);
   assert.equal(ohneDubletten([live], [loc('bnetza_api', 'B', [evse('STATIC', 'AC', 22)], 50.01)]).length, 1);
   assert.ok(Math.abs(meter({ lat: 50, lon: 9 }, { lat: 50.01, lon: 9 }) - 1112) < 2);
+});
+test('Tarife: eindeutige IDs, plausible Preise und Gebühren', () => {
+  assert.equal(new Set(TARIFE.map(k => k.id)).size, TARIFE.length);
+  assert.match(STAND, /^\d{2}\.\d{2}\.\d{4}$/);
+  for (const k of TARIFE) {
+    assert.ok(k.anbieter && k.name && k.gebuehr >= 0 && k.gebuehr < 40 && k.netz.length, k.id);
+    for (const n of k.netz) for (const p of [n, ...(n.neu ? [n.neu] : [])]) {
+      assert.ok(p.ac || p.dc, k.id);
+      for (const v of [p.ac, p.dc, p.dc50]) assert.ok(v === undefined || v >= .15 && v <= 1.2, `${k.id}: ${v}`);
+      if (p.ab && p !== n) assert.match(p.ab, /^\d{4}-\d{2}-\d{2}$/, k.id);
+    }
+  }
 });
