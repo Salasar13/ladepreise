@@ -1,0 +1,18 @@
+[
+["230545","Kleinunternehmer Hoyer","Siegelsgraben 10, 99189 Witterda",51.03574,10.89477,0,[[1,[[0,"Typ 2",11]]]]],
+["231030","Ohrdrufer Hausbau Schmidt & Schwaab GmbH","Geschwister-Scholl-Str. 13, 99869 Molschleben",51.00331,10.7782,0,[[1,[[0,"Typ 2",11]]]]],
+["233157","Stadtwerke Bad Langensalza GmbH","Böhmenstraße, 99947 Bad Langensalza",51.11619,10.6456,0,[[2,[[0,"Typ 2",22],[0,"Schuko",4]]]]],
+["233158","Stadtwerke Bad Langensalza GmbH","Erfurter Str. 11, 99947 Bad Langensalza",51.10774,10.64996,3,[[2,[[1,"CCS",50]]]]],
+["233159","Stadtwerke Bad Langensalza GmbH","Wiebeckplatz, 99947 Bad Langensalza",51.10818,10.64385,0,[[1,[[1,"CCS",50]]],[1,[[0,"Typ 2",43]]],[1,[[0,"Typ 2",50],[0,"Typ 2",50],[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["233160","Stadtwerke Bad Langensalza GmbH","Am Harthaus 55, 99947 Bad Langensalza",51.05959,10.58043,0,[[1,[[0,"Typ 2",22],[0,"Schuko",4]]],[1,[[0,"Schuko",4],[0,"Typ 2",22]]]]],
+["242383","Reinigungstechnik Robert Drescher","Neue Dorfstraße a, 99869 Nessetal",50.99508,10.65693,0,[[2,[[0,"Typ 2",11]]]]],
+["245203","AreaCharge GmbH","Friedrich-Ebert-Str. 4a, 99947 Bad Langensalza",51.11652,10.64779,1,[[2,[[0,"Typ 2",22]]]]],
+["245204","AreaCharge GmbH","Gutenbergstr. 29, 99947 Bad Langensalza",51.10422,10.64944,1,[[2,[[0,"Typ 2",22]]]]],
+["245205","AreaCharge GmbH","Böhmenstr. 24, 99947 Bad Langensalza",51.11741,10.64714,1,[[3,[[0,"Typ 2",22]]]]],
+["247826","Pluq Assets BV","Kurpromenade 1, 99947 Bad Langensalza",51.10749,10.65179,0,[[4,[[0,"Typ 2",22]]]]],
+["251045","AreaCharge GmbH","Böhmenstr. 24, 99947 Bad Langensalza",51.11741,10.64714,1,[[1,[[0,"Typ 2",22]]]]],
+["259208","Pension zum Ross (Einzelunternehmen","Malzgasse 132, 99189 Witterda",51.03647,10.89313,0,[[2,[[0,"Typ 2",22]]]]],
+["263172","Gothaer Stadtwerke ENERGIE GmbH","Pfullendorfer Str. 83, 99867 Gotha",50.963,10.71111,2,[[2,[[1,"CCS",50]]]]],
+["341875","CUBOS Service GmbH","Anger 55, 99955 Herbsleben",51.11962,10.8424,3,[[2,[[1,"CCS",235]]]]],
+["368879","Dachwiger Autohaus GmbH","Lange Str. 60, 99100 Dachwig",51.07802,10.86313,1,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",22]]]]]
+]

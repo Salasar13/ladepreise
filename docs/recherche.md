@@ -20,6 +20,7 @@
 
 ## Datenquellen
 - **Genutzt:** MobiData BW / OCPDB, 28.12.2026: 53.710 Live- und 57.349 Register-Standorte (mit Überschneidungen).
+- **Mitgeliefert:** `daten/` (Übersicht, Register), sonntags per GitHub-Aktion. Rund 82.400 Standorte, nachdem einzeln gemeldete Ladepunkte zusammengefasst sind. Die Schnittstelle drosselt den Gesamtabruf auf rund 30 Minuten, nicht parallelisieren.
 - **Beobachten:** `/v1/sources`. OCPDB nimmt laufend Mobilithek-Quellen auf, neue erscheinen ohne Codeänderung.
 - **Fehlt dort als eigene Quelle:** u. a. vaylens, Monta, eRound, Volkswagen Group Charging, eliso, Virta, Qwello ([Mobilithek](https://mobilithek.info/offers)). Direktabruf braucht Organisation, Zertifikat und Freigabe je Angebot.
 - **Chargeprice:** einzige gefundene API mit Kartenpreisen je Säule. Vertrag, geheimer Schlüssel, Preis nur auf Anfrage.

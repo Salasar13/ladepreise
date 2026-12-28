@@ -1,0 +1,17 @@
+[
+["202942","E.DIS AG","Trebbiner Str. 22, 14547 Beelitz",52.23509,12.98484,0,[[2,[[0,"Typ 2",22]]]]],
+["214998","E.ON Drive Infrastructure GmbH","Raststätte Fläming Ost, 14822 Mühlenfließ",52.13309,12.75456,2,[[2,[[1,"CCS",50]]]]],
+["239019","ADAC Fahrsicherheitszentrum Berlin-Brandenburg GmbH","Am Kalkberg 6, 14822 Brück",52.15925,12.7765,0,[[1,[[1,"CCS",50],[1,"CHAdeMO",50]]],[3,[[0,"Typ 2",22]]]]],
+["242460","Ronald Messner","Sperberweg 8, 14547 Beelitz",52.24453,12.95328,0,[[1,[[0,"Typ 2",11]]]]],
+["245310","E.ON Drive Infrastructure GmbH","Westfalenstr. 3, 14822 Linthe",52.16059,12.78167,3,[[2,[[1,"CCS",70]]]]],
+["246923","Autohaus Kröger","Bahnhofstraße 4, 14929 Treuenbrietzen",52.09235,12.85912,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["253707","E.ON Drive Germany GmbH","Ratinger Str. 20, 14547 Beelitz",52.23565,12.97991,2,[[1,[[1,"CHAdeMO",50],[1,"CCS",50]]],[1,[[0,"Typ 2",43]]]]],
+["253708","E.ON Drive Germany GmbH","Karl Liebknecht Park, 14547 Beelitz",52.23843,12.96322,2,[[1,[[0,"Typ 2",43]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["253713","E.ON Drive Germany GmbH","Trebbiner Str. 22, 14547 Beelitz",52.23548,12.98503,0,[[2,[[0,"Typ 2",22]]]]],
+["253880","E.ON Drive Germany GmbH","Fläming An der A9 Ost 2, 14823 Mühlenfließ",52.13266,12.7534,2,[[1,[[1,"CCS",50],[1,"CHAdeMO",50]]],[1,[[0,"Typ 2",43]]]]],
+["278657","E.ON Drive Germany GmbH","Berliner Straße 5, 14547 Beelitz",52.23323,12.978,2,[[1,[[0,"Typ 2",22]]],[1,[[1,"CHAdeMO",50],[1,"CCS",50]]]]],
+["279685","E.ON Drive Germany GmbH","Am Kalkberg 6, 14822 Linthe",52.1592,12.77656,0,[[2,[[0,"Typ 2",22]]]]],
+["343293","Wirelane Public 1 GmbH","Am Golfplatz 2, 15526 Bad Saarow",52.24914,13,2,[[2,[[0,"Typ 2",11]]]]],
+["391755","Ronald Messner","Sperberweg 8, 14547 Beelitz",52.24449,12.95325,1,[[1,[[0,"Typ 2",11]]]]],
+["392688","BERDING BETON GmbH","Mindener Str. 4, 14822 Linthe",52.1678,12.77531,0,[[2,[[0,"Typ 2",22]]]]]
+]

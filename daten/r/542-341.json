@@ -1,0 +1,12 @@
+[
+["234546","Stadtwerke Sondershausen GmbH","Hospitalstraße 15, 99706 Sondershausen",51.37329,10.87782,0,[[2,[[0,"Typ 2",22]]]]],
+["234547","Stadtwerke Sondershausen GmbH","Possen 3, 99706 Sondershausen",51.3382,10.86298,0,[[2,[[0,"Typ 2",22]]]]],
+["234548","Stadtwerke Sondershausen GmbH","Am Schlosspark 19, 99706 Sondershausen",51.3715,10.87639,0,[[2,[[0,"Typ 2",22]]]]],
+["234549","Stadtwerke Sondershausen GmbH","Erfurter Straße 35, 99706 Sondershausen",51.36456,10.84457,0,[[1,[[1,"CCS",50],[1,"CHAdeMO",50]]],[1,[[0,"Typ 2",43]]]]],
+["234550","Stadtwerke Sondershausen GmbH","Lange Straße 34, 99706 Sondershausen",51.37026,10.87308,0,[[2,[[0,"Typ 2",22]]]]],
+["234551","Stadtwerke Sondershausen GmbH","Borntalstraße, 99706 Sondershausen",51.36365,10.87763,0,[[4,[[0,"Typ 2",22]]]]],
+["307262","Autohaus Liebe Holding GmbH","Schachtstr. 14, 99706 Sondershausen",51.38723,10.84397,0,[[2,[[0,"Typ 2",11]]]]],
+["360186","E.ON Drive Infrastructure GmbH","Albert-Kuntz-Str. 1b, 99706 Sondershausen",51.36368,10.87754,3,[[2,[[1,"CCS",50]]]]],
+["391858","VINCharge 3 GmbH","Nordhäuser Str. 1, 99706 Sondershausen",51.37347,10.85859,3,[[8,[[1,"CCS",400]]]]],
+["400735","ALDI Nord Deutschland Stiftung & Co. KG","Erfurter Str. 12a, 99706 Sondershausen",51.36763,10.84914,3,[[2,[[1,"CCS",150]]]]]
+]

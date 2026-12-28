@@ -1,0 +1,23 @@
+[
+["124274","ALDI SÜD Immobilienverwaltungs-SE & Co. oHG","Saarbrücker Str. 1, 67742 Lauterecken",49.6578,7.59163,2,[[2,[[0,"Typ 2",22]]]]],
+["187935","Westenergie Metering GmbH","Am Stromberg 12, 55595 Bockenau",49.83369,7.685,0,[[2,[[0,"Typ 2",22]]]]],
+["187957","Westenergie Metering GmbH","Sponheimerweg, 55596 Waldböckelheim",49.821,7.71922,0,[[2,[[0,"Typ 2",22]]]]],
+["187985","Westenergie Metering GmbH","Hauptstraße 52, 55618 Simmertal",49.81081,7.52365,0,[[2,[[0,"Typ 2",22]]]]],
+["215289","amperio GmbH","Zwischen Wasser 13, 55743 Idar-Oberstein",49.73065,7.39405,0,[[2,[[0,"Typ 2",11]]]]],
+["215445","Pfalzwerke AG","Saarbrücker Str. 9, 67742 Lauterecken",49.65614,7.59072,0,[[1,[[0,"Typ 2",22]]],[1,[[1,"CHAdeMO",50],[1,"CCS",50]]]]],
+["215573","Pfalzwerke AG","Schlossgasse, 67742 Lauterecken",49.64986,7.59068,0,[[2,[[0,"Typ 2",22]]]]],
+["234389","Autohaus Hans Lofi GmbH & Co. KG","Zur Rothheck 3, 55743 Idar-Oberstein",49.73423,7.40452,2,[[1,[[0,"Typ 2",22]]]]],
+["238193","Cloppenburg GmbH","Kaufacker 9, 55743 Idar Oberstein",49.72347,7.38649,0,[[2,[[0,"Typ 2",22]]]]],
+["239045","Autohaus Nahetal GmbH & Co KG","Käseicher Weg 4, 55743 Idar-Oberstein",49.73233,7.41008,0,[[1,[[0,"Typ 2",22]]]]],
+["242445","Roland Christian Keßler","Im Wiesengrund 11a, 55566 Meddersheim",49.77635,7.61766,0,[[1,[[0,"Typ 2",11]]]]],
+["242670","Stefan Munzlinger","Am Böhl 9, 55566 Kirschroth",49.75973,7.57328,0,[[1,[[0,"Typ 2",22]]]]],
+["243506","Westenergie Metering GmbH","Hauptstraße 82 Z, 67749 Offenbach-Hundheim",49.62235,7.55146,0,[[2,[[0,"Typ 2",22]]]]],
+["247167","Autohaus Sydow GmbH","Saarbrücker Str. 67, 67742 Lauterecken",49.65024,7.58622,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["264428","Volksbank Rhein-Nahe-Hunsrück eG","Großstr. 88, 55566 Bad Sobernheim",49.78457,7.65447,3,[[2,[[0,"Typ 2",22]]]]],
+["297917","Autohaus Sydow GmbH","Saarbrücker Str. 67, 67742 Lauterecken",49.65057,7.58585,3,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["345088","Westenergie Metering GmbH","Hahnenbachstr. 40, 55606 Hahnenbach",49.81025,7.41867,1,[[2,[[0,"Typ 2",22]]]]],
+["345089","Westenergie Metering GmbH","Hauptstr. 32, 55606 Heimweiler",49.75631,7.49547,1,[[2,[[0,"Typ 2",22]]]]],
+["345096","Westenergie Metering GmbH","Saarstr. 2, 55590 Meisenheim",49.70854,7.67021,1,[[2,[[0,"Typ 2",22]]]]],
+["359880","BP Europa SE","Fischbacher Str. 1, 55743 Idar-Oberstein",49.73924,7.40763,3,[[6,[[1,"CCS",300]]]]],
+["387005","Westenergie Metering GmbH","Mauergasse, 55566 Bad Sobernheim",49.78581,7.64827,1,[[2,[[0,"Typ 2",22]]]]]
+]

@@ -1,0 +1,15 @@
+[
+["183015","Bürger Energie Erzgebirge eG","Karlsbader Straße 164, 09465 Sehmatal",50.47998,12.97374,0,[[2,[[0,"Typ 2",22],[0,"Schuko",4]]]]],
+["201701","envia Mitteldeutsche Energie AG","Karlsbader Str. 3, 09484 Kurort Oberwiesenthal",50.41929,12.96897,1,[[2,[[0,"Typ 2",22]]]]],
+["250930","Sportpark Rabenberg e.V.","Rabenberg 1, 08359 Breitenbrunn",50.45578,12.74474,0,[[2,[[0,"Typ 2",22]]]]],
+["256964","Ahorn Hotels","Vierenstraße 18, 09484 Oberwiesenthal",50.42466,12.97021,0,[[2,[[0,"Typ 2",22]]]]],
+["256965","Ahorn Hotels","Karlsbader Straße 40, 09484 Oberwiesenthal",50.41945,12.96348,0,[[2,[[0,"Typ 2",22]]]]],
+["258208","Tischlerei Fenzl GmbH","Glockenklanger Straße 32, 08349 Johanngeorgenstadt",50.43454,12.71859,0,[[2,[[0,"Typ 2",11]]]]],
+["260010","Energiegenossenschaft Chemnitz-Zwickau eG","Uferweg 235b, 09474 Crottendorf",50.51168,12.93999,2,[[1,[[0,"Typ 2",11]]]]],
+["260066","JENS WEISSFLOG APPARTEMENTHOTEL GmbH & Co.KG","Emil-Riedel-Straße 50, 09484 Oberwiesenthal",50.43647,12.97043,0,[[2,[[0,"Typ 2",11]]]]],
+["290242","Stadtwerke Leipzig GmbH","Crottendorfer Str. 1, 09465 Sehmatal-Neudorf",50.4822,12.97279,1,[[2,[[0,"Typ 2",22]]]]],
+["290243","Stadtwerke Leipzig GmbH","Crottendorfer Str. 1, 09465 Sehmatal-Neudorf",50.48227,12.97269,1,[[2,[[0,"Typ 2",22]]]]],
+["294310","Ladefix Wolfram Cüppers Einzelunternehmen","Wittigsthalstr. 15Z, 08349 Johanngeorgenstadt",50.42869,12.73114,3,[[1,[[1,"CHAdeMO",50],[1,"CCS",50],[0,"Typ 2",22]]]]],
+["294311","Ladefix Wolfram Cüppers Einzelunternehmen","Eibenstocker Str. 69Z, 08349 Johanngeorgenstadt",50.4335,12.71043,3,[[1,[[0,"Typ 2",22],[1,"CHAdeMO",50],[1,"CCS",50]]]]],
+["313487","Ladefix Wolfram Cüppers Einzelunternehmen","Vierenstr. 12, 09484 Kurort Oberwiesenthal",50.42299,12.96888,3,[[1,[[1,"CCS",50],[0,"Typ 2",22],[1,"CHAdeMO",50]]]]]
+]

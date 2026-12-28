@@ -1,0 +1,14 @@
+[
+["187390","Stadtwerke Husum GmbH","Schulring 2, 25878 Seeth",54.36635,9.16626,0,[[2,[[0,"Typ 2",22]]]]],
+["203041","Leitungstiefbau Dithmarschen GmbH","Heider Str. 22, 25782 Tellingstedt",54.21861,9.2746,0,[[2,[[0,"Typ 2",22]]]]],
+["203076","Leitungstiefbau Dithmarschen GmbH","Süderholmer Straße 65, 25746 Heide",54.20258,9.15572,0,[[2,[[0,"Typ 2",22]]]]],
+["206267","Leitungstiefbau Dithmarschen GmbH","Albersdorfer Str. 4, 25799 Wrohm",54.21248,9.37985,1,[[2,[[0,"Typ 2",22]]]]],
+["208540","GP Joule Connect GmbH","Apeldör 2, 25779 Hennstedt",54.27818,9.19812,0,[[6,[[0,"Typ 2",22]]]]],
+["229053","WULFF MED TEC GmbH","Hennstedter Straße 3, 25779 Fedderingen",54.28141,9.14105,0,[[8,[[0,"Typ 2",22],[0,"Typ 2",22]]],[1,[[0,"Typ 2",22]]]]],
+["231585","Eider-Treene-Sorge GmbH","Eiderstr. 5, 24803 Erfde",54.3,9.278,0,[[1,[[0,"Typ 2",11]]],[1,[[0,"Typ 2",22]]]]],
+["235703","Laue Festgarderoben","Rendsburger Str. 51, 25782 Tellingstedt",54.21966,9.29665,0,[[2,[[0,"Typ 2",22]]]]],
+["243474","Leitungstiefbau Dithmarschen GmbH","Kirchenstr. 7, 25779 Hennstedt",54.28368,9.16713,1,[[2,[[0,"Typ 2",22]]]]],
+["294375","E.ON Drive Infrastructure GmbH","Hauptstr. 35, 25794 Pahlen",54.26941,9.29377,3,[[2,[[1,"CCS",50]]],[2,[[1,"CCS",150]]]]],
+["397950","E.ON Drive Germany GmbH","Mühlenberg 47, 25794 Pahlen",54.26372,9.29886,0,[[2,[[0,"Typ 2",22]]]]],
+["405259","E.ON Drive Infrastructure GmbH","Westerwaldstr. 1a, 13589 Berlin",54.36052,9.23947,3,[[2,[[1,"CCS",200]]]]]
+]

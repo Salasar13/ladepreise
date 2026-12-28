@@ -1,0 +1,18 @@
+[
+["198605","EDEKA-MIHA Charge GmbH","Wittenberger Straße 21a, 06749 Bitterfeld-Wolfen",51.62741,12.33786,0,[[2,[[0,"Typ 2",22]]]]],
+["201731","envia Mitteldeutsche Energie AG","Straße der Opfer des Faschismus 7, 06774 Muldestausee",51.63968,12.37363,1,[[2,[[0,"Typ 2",22]]]]],
+["201736","envia Mitteldeutsche Energie AG","Poucher Dorfplatz 2z, 06774 Muldestausee",51.62468,12.39885,3,[[2,[[0,"Typ 2",22]]]]],
+["201738","envia Mitteldeutsche Energie AG","Lindenallee 11, 06773 Gräfenhainichen",51.7316,12.4486,1,[[2,[[0,"Typ 2",22]]]]],
+["218324","Q1 Energie AG","Dessauer Str. 47, 06785 Oranienbaum-Wörlitz",51.80156,12.3922,1,[[1,[[0,"Typ 2",22]]],[2,[[1,"CCS",150]]]]],
+["230546","Photovoltaik Schiebel0177","Bahnhofstrasse 1, 06749 Bitterfeld - Wolfen",51.62228,12.31904,0,[[4,[[0,"Typ 2",22]]]]],
+["232666","Otto Grimm GmbH&Co.KG","Zörbiger Straße 2, 06749 Bitterfeld-Wolfen",51.62674,12.3117,1,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",50]]]]],
+["234186","Stadtwerke Bitterfeld-Wolfen GmbH","Zörbiger Str. 2, 06749 Bitterfeld-Wolfen",51.62656,12.31131,0,[[2,[[0,"Typ 2",22],[0,"Schuko",4]]]]],
+["234190","Stadtwerke Bitterfeld-Wolfen GmbH","Bahnhofstraße 1, 06749 Bitterfeld-Wolfen",51.62268,12.31825,0,[[2,[[0,"Typ 2",22],[0,"Schuko",4]]]]],
+["234191","Stadtwerke Bitterfeld-Wolfen GmbH","Töpferwall 22z, 06749 Bitterfeld-Wolfen",51.62209,12.3349,0,[[1,[[0,"Schuko",4],[0,"Typ 2",22]]],[1,[[0,"Typ 2",22],[0,"Schuko",4]]]]],
+["234192","Stadtwerke Bitterfeld-Wolfen GmbH","Parkplatz Pegelturm Goitzsche, 06774 Muldestausee",51.63828,12.35672,0,[[2,[[0,"Typ 2",22]]]]],
+["240623","Enrico Grafe","Roßdorfer Straße 10, 06774 Muldestausee",51.67287,12.33848,0,[[1,[[0,"Typ 2",11]]]]],
+["241150","Iris Behling","Selbitzer Dorfstraße 65, 06901 Kemberg",51.76909,12.63203,0,[[1,[[0,"Typ 2",11]]]]],
+["274293","Chemiepark Bitterfeld-Wolfen GmbH","Zörbiger Str. 22, 06749 Bitterfeld-Wolfen",51.6246,12.30557,3,[[4,[[0,"Typ 2",22]]],[2,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["285930","envia Mitteldeutsche Energie AG","Niels-Bohr-Str. 2, 06749 Bitterfeld-Wolfen",51.62455,12.30783,3,[[1,[[0,"Typ 2",22]]],[2,[[1,"CCS",100]]]]],
+["371449","Autohaus Moll GmbH Lutherstadt Wittenberg","Lange Reihe 20, 06785 Oranienbaum-Wörlitz",51.80862,12.41306,1,[[2,[[0,"Typ 2",11]]]]]
+]

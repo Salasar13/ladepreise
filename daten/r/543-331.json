@@ -1,0 +1,19 @@
+[
+["187573","Comfortcharge GmbH","Pappelweg 23, 19243 Wittenburg",53.50077,11.08766,3,[[2,[[1,"CCS",200]]]]],
+["203148","WEMAG AG","Amtsberg 2, 19243 Wittenburg",53.51367,11.07219,0,[[2,[[0,"Typ 2",22]]]]],
+["203151","WEMAG AG","Dr. Robert Koch Str. 2b, 19260 Vellahn",53.39908,10.96784,0,[[2,[[0,"Typ 2",22]]]]],
+["203204","WEMAG AG","Parkstraße 12, 19230 Hagenow",53.43425,11.18367,0,[[2,[[0,"Typ 2",22]]]]],
+["203212","WEMAG AG","Hofchaussee 1, 19230 Redefin",53.34438,11.18977,0,[[2,[[0,"Typ 2",22]]]]],
+["203218","WEMAG AG","Lübtheener Straße, 19230 Pritzier",53.36575,11.08475,0,[[2,[[0,"Typ 2",22]]]]],
+["219522","BP Europa SE","Rudolf-Diesel-Straße 2, 19243 Wittenburg",53.5024,11.09794,0,[[1,[[1,"CHAdeMO",300],[1,"CCS",300]]],[2,[[1,"CCS",300]]],[1,[[1,"CCS",300],[1,"CHAdeMO",300]]]]],
+["227324","BP Europa SE","Rudolf-Diesel-Straße 2, 19243 Wittenburg",53.50246,11.0974,2,[[4,[[1,"CCS",300]]]]],
+["231420","Pension Ratskeller","Lange Straße 33, 19230 Hagenow",53.43611,11.18769,2,[[4,[[0,"Typ 2",22]]]]],
+["232446","Jan Schack","Körchower Str 2, 19243 Wittenburg",53.4694,11.13565,0,[[1,[[0,"Typ 2",10],[0,"Schuko",4]]]]],
+["241585","Maik Nowak","Am Prahmer Berg 4, 19230 Hagenow",53.42566,11.19165,0,[[2,[[0,"Typ 2",11]]]]],
+["276411","Vattenfall Smarter Living GmbH","Goethestr. 6, 19230 Hagenow",53.43502,11.2023,3,[[2,[[1,"CCS",180]]]]],
+["276412","Vattenfall Smarter Living GmbH","Goethestr. 6, 19230 Hagenow",53.43501,11.20232,3,[[2,[[1,"CCS",180]]]]],
+["285746","Fine Food Feinkost Mühlenberg GmbH & Co KG","Südring 13, 13599 Wittenburg",53.49968,11.07769,0,[[2,[[0,"Typ 2",22]]]]],
+["285747","Fine Food Feinkost Mühlenberg GmbH & Co KG","Südring 13, 13599 Wittenburg",53.49972,11.07769,0,[[2,[[0,"Typ 2",22]]]]],
+["290544","Vattenfall Smarter Living GmbH","Pappelweg 1, 19243 Wittenburg",53.50299,11.08481,3,[[2,[[1,"CCS",120]]]]],
+["344458","LichtBlick eMobility GmbH","Robert-Stock-Str. 2, 19230 Hagenow",53.43098,11.19668,2,[[6,[[1,"CCS",300]]]]]
+]

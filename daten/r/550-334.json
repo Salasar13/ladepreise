@@ -1,0 +1,19 @@
+[
+["202945","E.DIS AG","Berliner Str. 46, 16559 Liebenwalde",52.86442,13.39688,0,[[2,[[0,"Typ 2",22]]]]],
+["202950","E.DIS AG","Bahnhofstraße 2, 16244 Schorfheide",52.90445,13.53688,0,[[2,[[0,"Typ 2",22]]]]],
+["211359","EMB Energie Brandenburg GmbH","Stolzenhagener Chaussee 26-28, 16348 Wandlitz",52.76892,13.45776,2,[[2,[[0,"Typ 2",22]]]]],
+["218293","Q1 Energie AG","Eberswalder Chaussee 5, 16359 Biesenthal",52.76775,13.64866,3,[[2,[[1,"CCS",150]]],[1,[[0,"Typ 2",22]]]]],
+["220262","BP Europa SE","Prenzlauer Chaussee 76, 16348 Wandlitz",52.74314,13.45848,0,[[2,[[1,"CCS",150]]]]],
+["227276","BP Europa SE","An der B 167 4, 16244 Finowfurt",52.85007,13.68575,0,[[2,[[1,"CCS",150]]]]],
+["235359","M + R Filtermedien GmbH","Prenzlauer Straße 68, 16348 Wandlitz",52.70768,13.4405,0,[[4,[[0,"Typ 2",22]]]]],
+["242370","Reik Packheiser","Eschenweg 31, 16244 Schorfheide",52.90774,13.7072,0,[[1,[[0,"Typ 2",11]]]]],
+["247484","Knaack GmbH","Magistrale 5, 16244 Schorfheide",52.84788,13.69196,0,[[2,[[0,"Typ 2",11]]]]],
+["247657","Zemke Autohaus Bernau GmbH","Magistrale 2, 16244 Schorfheide",52.84847,13.69005,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["253636","E.ON Drive Germany GmbH","Bahnhofstrasse 2, 16244 Schorfheide",52.90445,13.53689,0,[[2,[[0,"Typ 2",22]]]]],
+["253856","E.ON Drive Germany GmbH","Berliner Str. 46, 16559 Liebenwalde",52.86469,13.39686,0,[[2,[[0,"Typ 2",22]]]]],
+["253874","E.ON Drive Germany GmbH","Prenzlauer Chaussee 144 - 148, 16348 Wandlitz",52.75405,13.47208,0,[[2,[[0,"Typ 2",22]]]]],
+["270575","Christian Ihlenfeld","Am Rollberg 5C, 16348 Wandlitz",52.79429,13.49157,0,[[1,[[0,"Typ 2",11]]]]],
+["281188","Green Energy 274 GmbH","An der B 167 3, 16244 Schorfheide",52.83921,13.70072,3,[[2,[[1,"CCS",150]]]]],
+["337938","Ralf Geiseler","Wandlitzer Str. 12, 16348 Wandlitz",52.7566,13.52922,3,[[2,[[0,"Typ 2",22]]]]],
+["385467","EDEKA-MIHA Charge GmbH","Bernauer Str. 30a, 16321 Rüdnitz",52.72144,13.62552,3,[[1,[[1,"CCS",50]]],[1,[[0,"Typ 2",22]]]]]
+]

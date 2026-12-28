@@ -1,0 +1,17 @@
+[
+["183205","SachsenEnergie AG","Gottlieb-Daimler-Str. 12, 02828 Görlitz",51.18362,14.96261,0,[[1,[[0,"Typ 2",22]]],[2,[[1,"CCS",150]]]]],
+["183229","SachsenEnergie AG","Schlossplatz 1Z, 02929 Rothenburg /O.L.",51.3356,14.97055,0,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["208778","GP Joule Connect GmbH","Rothenburger Landstr. 156, 02828 Görlitz",51.20285,14.99947,0,[[2,[[1,"CCS",50]]]]],
+["213310","SachsenEnergie AG","Zinzendorfplatz 2, 02906 Niesky",51.29339,14.82225,0,[[1,[[0,"Typ 2",22]]],[2,[[1,"CCS",150]]]]],
+["214107","SachsenEnergie AG","Friedensstr. 136, 02929 Rothenburg /O.L.",51.3561,14.96459,3,[[2,[[0,"Typ 2",22]]]]],
+["214145","E-Merge Mobility GmbH","Jänkendorfer Str. 4, 02906 Niesky",51.28697,14.81856,3,[[2,[[1,"CCS",50]]]]],
+["215829","Pfalzwerke AG","Robert-Bosch-Straße 5-7, 02828 Görlitz",51.19086,14.95805,0,[[2,[[1,"CCS",300]]],[2,[[0,"Typ 2",22]]],[2,[[1,"CCS",150]]]]],
+["219552","BP Europa SE","SIEDLERWEG 1, 02923 Kodersdorf",51.22582,14.90227,0,[[2,[[1,"CCS",300]]],[2,[[1,"CCS",300],[1,"CHAdeMO",300]]]]],
+["228713","Robert Schulze e.K.Robert","Horkaer Str. 17, 02906 Niesky",51.29324,14.82883,0,[[2,[[0,"Typ 2",22]]]]],
+["231084","TG Autohandels GmbH","Gottlieb-Daimler-Str. 12, 02828 Görlitz",51.18403,14.96203,0,[[2,[[0,"Typ 2",22]]]]],
+["239616","SachsenEnergie AG","Straße der Einheit 79, 02923 Kodersdorf",51.2444,14.88988,3,[[2,[[0,"Typ 2",22]]]]],
+["241854","Matthias Knebel","Dorfstraße 41, 02923 Hähnichen",51.34477,14.83856,0,[[1,[[0,"Typ 2",22]]]]],
+["259845","Uwe Günzel","Arnsdorf 212, 02894 Vierkirchen",51.20185,14.77553,0,[[1,[[0,"Typ 2",11]]]]],
+["293286","SachsenEnergie AG","Marktplatz 12, 02929 Rothenburg /O.L.",51.33483,14.97013,0,[[2,[[0,"Typ 2",22]]]]],
+["359878","SachsenEnergie AG","Uhsmannsdorfer Str., 02929 Rothenburg",51.33503,14.96378,1,[[2,[[0,"Typ 2",22]]]]]
+]

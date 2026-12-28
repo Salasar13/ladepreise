@@ -1,0 +1,10 @@
+[
+["183526","Hotel am Untersee Einzelunternehmen","Dorfstrasse 48, 16868 Bantikow",52.93932,12.45164,0,[[4,[[0,"Typ 2",11]]]]],
+["214999","E.ON Drive Infrastructure GmbH","Raststätte Prignitz Ost, 16909 Heiligengrabe",53.11521,12.46908,0,[[2,[[1,"CCS",50]]]]],
+["215002","E.ON Drive Infrastructure GmbH","Raststätte Prignitz West, 16909 Heiligengrabe",53.1153,12.46691,2,[[2,[[1,"CCS",50]]]]],
+["233406","Stadtwerke Neuruppin GmbH","Wilsnacker Straße 2, 16866 Kyritz",52.94746,12.39211,0,[[2,[[0,"Typ 2",22]]]]],
+["233409","Stadtwerke Neuruppin GmbH","Johann-Sebastian-Bach-Straße 51, 16866 Kyritz",52.9416,12.39681,0,[[2,[[0,"Typ 2",22]]]]],
+["246796","Autohaus Füllgraf & Partner Kyritz GmbH","An der B5, 16866 Kyritz",52.9339,12.40922,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["253816","E.ON Drive Germany GmbH","Prignitz Ost, 16909 Wittstock/Dosse",53.11531,12.46882,2,[[1,[[0,"Typ 2",43]]],[1,[[1,"CHAdeMO",50],[1,"CCS",50]]]]],
+["253817","E.ON Drive Germany GmbH","Prignitz West, 16909 Wittstock/Dosse",53.11514,12.4666,2,[[1,[[1,"CHAdeMO",50],[1,"CCS",50]]],[1,[[0,"Typ 2",43]]]]]
+]

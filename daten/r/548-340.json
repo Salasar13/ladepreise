@@ -1,0 +1,21 @@
+[
+["187560","Comfortcharge GmbH","Gewerbering 3, 04860 Torgau",51.55722,12.96529,1,[[2,[[1,"CCS",150]]],[2,[[0,"Typ 2",22]]]]],
+["201791","envia Mitteldeutsche Energie AG","Dorfplatz 70, 04808 Thallwitz",51.43206,12.68372,1,[[2,[[0,"Typ 2",22]]]]],
+["201932","Stadtwerke Leipzig GmbH","Torgauer Landstr. 20, 04838 Eilenburg",51.46839,12.66455,1,[[4,[[0,"Typ 2",22]]]]],
+["233976","Stadtwerke Torgau CityCharge GmbH & Co. KG","Rosa-Luxemburg-Platz 16, 04860 Torgau",51.56096,13.00352,2,[[2,[[1,"CCS",50]]]]],
+["233977","Stadtwerke Torgau CityCharge GmbH & Co. KG","Markt 14, 04860 Torgau",51.5582,13.00418,2,[[2,[[1,"CCS",50]]]]],
+["237776","Nerlich & Lesser KG","Aueweg 1, 04860 Torgau",51.5696,12.9762,0,[[2,[[0,"Typ 2",11]]]]],
+["239301","Moritz-Ost Elektro GmbH","Staupitzer Str. 8, 04861 Torgau",51.4954,12.99031,0,[[2,[[0,"Typ 2",22]]]]],
+["241856","Matthias Kratzsch","Dorfstraße 8, 04862 Mockrehna",51.47802,12.85243,0,[[1,[[0,"Typ 2",10]]]]],
+["245177","K&S - Dr. Krantz Sozialbau und Betreuung SE & Co. KG","Puschkinstr. 12, 04838 Eilenburg",51.46878,12.65946,3,[[1,[[0,"Typ 2",22],[0,"Typ 2",22]]]]],
+["246528","AH Kühne Torgau","Nordstraße 1, 04860 Torgau",51.56839,12.97536,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["246584","Auto Center Torgau GmbH","Gewerbering 5, 04860 Torgau",51.5573,12.9661,0,[[1,[[1,"CCS",22]]],[1,[[0,"Typ 2",11]]]]],
+["264832","Gräfendorfer® Geflügel- und Tiefkühlfeinkost Produktions GmbH","Reichsstr. 3, 04862 Mockrehna",51.50925,12.8212,1,[[4,[[0,"Typ 2",22]]]]],
+["292877","Stadtwerke Torgau CityCharge GmbH & Co. KG","Nordring 14, 04860 Torgau",51.56193,12.9992,1,[[2,[[0,"Typ 2",22]]]]],
+["341091","E.ON Drive Infrastructure GmbH","Torgauer Landstr. 76, 04838 Eilenburg",51.46662,12.65886,3,[[2,[[1,"CCS",50]]],[2,[[1,"CCS",150]]]]],
+["368821","Stadtwerke Torgau GmbH","Röhrweg 25, 04860 Torgau",51.55306,12.9893,1,[[2,[[0,"Typ 2",22]]]]],
+["368822","Stadtwerke Torgau GmbH","Elbstr. 16, 04860 Torgau",51.56071,13.00617,1,[[2,[[0,"Typ 2",22]]]]],
+["368936","Stadtwerke Torgau GmbH","Röhrweg 25, 04860 Torgau",51.55302,12.98913,1,[[2,[[0,"Typ 2",22]]]]],
+["397979","VINCharge 3 GmbH","Außenring 1, 04860 Torgau",51.56404,12.97268,3,[[8,[[1,"CCS",400]]]]],
+["405255","E.ON Drive Infrastructure GmbH","Röhrweg 23, 04860 Torgau",51.55293,12.99016,3,[[4,[[1,"CCS",200]]]]]
+]

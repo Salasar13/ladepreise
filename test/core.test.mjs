@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spontanpreis, ort, ohneDubletten, treffer, kartenpreis, angebote, preistext, zaehle, meter } from '../core.js';
+import { spontanpreis, ort, ohneDubletten, standorte, treffer, kartenpreis, angebote, preistext, zaehle, meter, kachelNr, packeOrt, entpackeOrt, packeUebersicht, entpackeUebersicht, trefferUebersicht, haufen } from '../core.js';
 import { TARIFE, STAND } from '../tarife.js';
 
 const T = (...pc) => ({ currency: 'EUR', elements: pc.map(([type, price, o = {}, restrictions]) => ({ price_components: [{ type, price, ...o }], restrictions })) });
@@ -88,4 +88,34 @@ test('Tarife: eindeutige IDs, plausible Preise und Gebühren', () => {
       if (p.ab && p !== n) assert.match(p.ab, /^\d{4}-\d{2}-\d{2}$/, k.id);
     }
   }
+});
+
+test('Mitgelieferte Register-Säule: packen und entpacken verliert nichts', () => {
+  const o = { ...loc('bnetza_api', 'EnBW', [evse('UNKNOWN', 'AC_3_PHASE', 22, []), evse('UNKNOWN', 'AC_3_PHASE', 22, []), evse('UNKNOWN', 'DC', 300, [])], 48.12345), adresse: 'Straße 1, 70182 Stuttgart' };
+  const z = entpackeOrt(JSON.parse(JSON.stringify(packeOrt(o))));
+  assert.deepEqual(z.evses, o.evses);
+  assert.deepEqual([z.id, z.op, z.betreiber, z.adresse, z.lat, z.lon, z.quelle], [o.id, o.op, o.betreiber, o.adresse, o.lat, o.lon, o.quelle]);
+});
+
+test('Übersicht: Koordinaten, Betreiber und Filter bleiben erhalten', () => {
+  const l = [loc('a', 'IONITY', [evse('AVAILABLE', 'DC', 350, [])], 52.5), loc('a', 'EnBW', [evse('AVAILABLE', 'AC_3_PHASE', 22, [])], 47.6001), loc('a', 'EnBW', [evse('AVAILABLE', 'DC', 0, [])], 50)];
+  const z = entpackeUebersicht(JSON.parse(JSON.stringify(packeUebersicht(l))));
+  assert.deepEqual(z.map(o => [o.lat, o.lon, o.ac, o.dc]), [[47.6001, 9, 22, 0], [50, 9, 0, 1], [52.5, 9, 0, 350]]);
+  const n = f => z.filter(o => trefferUebersicht(o, f)).length;
+  assert.deepEqual([n({}), n({ typ: 'AC' }), n({ typ: 'DC' }), n({ kw: 150 }), n({ betreiber: 'IONITY' }), n({ typ: 'AC', kw: 50 })], [3, 1, 2, 1, 1, 0]);
+});
+
+test('Haufen: nahe Punkte werden gezählt zusammengefasst, keiner geht verloren', () => {
+  const h = haufen([{ lat: 1, lon: 1 }, { lat: 3, lon: 3 }, { lat: 500, lon: 1 }], o => ({ x: o.lon, y: o.lat }));
+  assert.deepEqual(h, [{ n: 2, lat: 2, lon: 2 }, { n: 1, lat: 500, lon: 1 }]);
+  // 74 und 78 liegen in verschiedenen Feldern, aber zu dicht für zwei Kreise
+  assert.deepEqual(haufen([{ lat: 1, lon: 74 }, { lat: 1, lon: 78 }], o => ({ x: o.lon, y: o.lat })).map(h => h.n), [2]);
+});
+
+test('Kachelnummer im üblichen Kartenraster', () => assert.equal(kachelNr({ lat: 52.52, lon: 13.405 }, 10), '550-335'));
+
+test('Einzeln gemeldete Ladepunkte werden ein Standort, Register-Doppel fällt weg', () => {
+  const p = id => ({ ...loc('live', 'Ladenetz', [evse(id === '2' ? 'CHARGING' : 'AVAILABLE', 'AC', 22, [])]), id });
+  const s = standorte([p('1'), p('2'), { ...p('3'), betreiber: 'Andere' }], [loc('bnetza_api', 'Stadtwerke', [evse('STATIC', 'AC', 22), evse('STATIC', 'AC', 22)])]);
+  assert.deepEqual(s.map(o => [o.id, o.evses.length]), [['1', 2], ['3', 1]]);
 });

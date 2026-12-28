@@ -1,0 +1,21 @@
+[
+["201980","Stadtwerke Leipzig GmbH","Hauptstraße 2, 15864 Diensdorf-Radlow",52.24896,14.06992,0,[[2,[[0,"Typ 2",22]]]]],
+["216422","vigoris Handels GmbH","Kiefernweg 67, 15848 Beeskow",52.16984,14.23217,0,[[2,[[0,"Typ 2",22]]]]],
+["231710","Elektro Jahn GmbH & Co.KG","Marktplatz 1, 15299 Müllrose",52.24552,14.41397,0,[[2,[[0,"Typ 2",11]]]]],
+["231712","Elektro Jahn GmbH & Co.KG","Jahnstraße 1, 15299 Müllrose",52.14334,14.25588,0,[[4,[[0,"Typ 2",11]]]]],
+["236668","EDEKA-MIHA Charge GmbH","Alte Poststr. 1, 15299 Müllrose",52.24188,14.41254,1,[[2,[[1,"CCS",50]]],[2,[[0,"Typ 2",22]]]]],
+["236866","Torsten Bogs","Kietz 25, 15299 Müllrose",52.24753,14.41275,3,[[1,[[0,"Typ 2",11]]]]],
+["239313","André Schulze","Beeskower Str. 8, 15848 Friedland",52.10879,14.25836,0,[[1,[[0,"Typ 2",11],[0,"Typ 2",11]]]]],
+["242433","Robert Straub","Am Theresienhof 60, 15526 Bad Saarow",52.26051,14.07323,0,[[2,[[0,"Typ 2",22]]]]],
+["243507","Charming Appartements Hans-Jürgen Robert Straub","Am Theresienhof 10, 15526 Bad Saarow",52.25959,14.07185,0,[[2,[[0,"Typ 2",22]]]]],
+["246975","Autohaus Märkisches Tor GmbH","Bahnhofstraße 16, 15848 Beeskow",52.17649,14.25039,0,[[1,[[1,"CCS",22]]],[1,[[0,"Typ 2",11]]]]],
+["246976","Autohaus Märkisches Tor GmbH","Bahnhofstraße 16, 15848 Beeskow",52.17639,14.24909,0,[[2,[[0,"Typ 2",11]]]]],
+["246977","Autohaus Märkisches Tor GmbH","Bahnhofstraße 17, 15848 Beeskow",52.17692,14.24958,0,[[1,[[0,"Typ 2",11]]]]],
+["248117","Vattenfall Smarter Living GmbH","Luchstraße 32, 15848 Beeskow",52.17482,14.24285,2,[[2,[[1,"CCS",180]]]]],
+["248118","Vattenfall Smarter Living GmbH","Luchstraße 32, 15848 Beeskow",52.17456,14.24285,2,[[2,[[1,"CCS",180]]]]],
+["259203","Amt Scharmützelsee (Körperschaft d. ö.R.)","Dorfstraße 25, 15526 Bad Saarow",52.26662,14.06634,2,[[2,[[0,"Typ 2",22]]]]],
+["294675","VINCharge 2 GmbH","Fürstenwalder Str. 10B, 15848 Beeskow",52.18219,14.24152,3,[[4,[[1,"CCS",400]]]]],
+["305945","Elektro Jahn GmbH & Co.KG","Otto-Hahn-Str. 25, 15236 Frankfurt (Oder)",52.17197,14.28147,1,[[2,[[0,"Typ 2",22]]]]],
+["341826","CUBOS Service GmbH","Raßmannsdorf 10b, 15848 Rietz-Neuendorf OT Neubrück",52.25584,14.25581,0,[[6,[[0,"Typ 2",22]]],[2,[[0,"Typ 2",11]]]]],
+["391416","Andreas Steckhan","Hannemannei 7, 15848 Beeskow",52.17127,14.26734,0,[[1,[[0,"Typ 2",11]]]]]
+]

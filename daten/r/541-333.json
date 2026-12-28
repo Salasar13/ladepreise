@@ -1,0 +1,15 @@
+[
+["111809","SVO Vertrieb GmbH","Lüneburger Str. 5, 29574 Ebstorf",53.02959,10.41432,1,[[2,[[0,"Typ 2",22]]]]],
+["221537","Stadtwerke Uelzen GmbH","Holdenstedter Str. 64, 29525 Uelzen / Holdenstedt",52.92683,10.52761,0,[[1,[[0,"Typ 2",22]]],[1,[[1,"CHAdeMO",150],[1,"CCS",150]]],[1,[[0,"Typ 2",43]]]]],
+["221538","Stadtwerke Uelzen GmbH","Am Stadtgut, 29525 Uelzen",52.97233,10.54357,0,[[1,[[1,"CCS",150],[1,"CHAdeMO",150]]],[1,[[0,"Typ 2",22]]],[1,[[0,"Typ 2",43]]]]],
+["221542","Stadtwerke Uelzen GmbH","Ludwig - Erhard - Str. 4, 29525 Uelzen",52.99591,10.5393,0,[[1,[[1,"CCS",150],[1,"CHAdeMO",150]]],[1,[[0,"Typ 2",43]]],[1,[[0,"Typ 2",22]]]]],
+["221543","Stadtwerke Uelzen GmbH","Fischerhofstr., 29525 Uelzen",52.98643,10.54439,0,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",150],[1,"CHAdeMO",150]]],[1,[[0,"Typ 2",43]]]]],
+["246314","Uhlenköper-Camp Körding eGbR","Festplatzweg 11, 29525 Uelzen",53.0008,10.51692,0,[[1,[[0,"Typ 2",22]]]]],
+["248087","Vattenfall Smarter Living GmbH","Hugo-Steinfeld-Straße 38, 29525 Uelzen",52.99049,10.50517,2,[[2,[[1,"CCS",120]]]]],
+["248160","Vattenfall Smarter Living GmbH","Holdenstedter Straße 57, 29525 Uelzen",52.92605,10.52817,2,[[2,[[1,"CCS",120]]]]],
+["258853","Mölders Baucentrum GmbH","Am Funkturm 23, 29525 Uelzen",52.99135,10.53507,0,[[4,[[0,"Typ 2",22]]]]],
+["259829","AUTOPLUS AG","Am Funkturm 2, 29525 Uelzen",52.98808,10.54323,0,[[2,[[0,"Typ 2",22]]]]],
+["274439","SVO Vertrieb GmbH","Schwarzer Berg 1, 29525 Uelzen",52.9973,10.54227,3,[[2,[[1,"CCS",49]]]]],
+["294529","Stefan Selditz","Kahlenberg 30, 29525 Uelzen",52.9988,10.52341,0,[[1,[[0,"Typ 2",11]]]]],
+["298809","Uhlenköper-Camp Körding eGbR","Festplatzweg 11, 29525 Uelzen",53,10.51561,2,[[1,[[0,"Typ 2",4]]],[7,[[0,"Typ 2",7]]]]]
+]

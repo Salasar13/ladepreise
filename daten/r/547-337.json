@@ -1,0 +1,15 @@
+[
+["198645","EDEKA-MIHA Charge GmbH","Weitzgrunder Straße 2, 14806 Bad Belzig",52.14517,12.59049,0,[[1,[[1,"CCS",50]]],[1,[[0,"Typ 2",22]]]]],
+["198646","EDEKA-MIHA Charge GmbH","Weitzgrunder Straße 2, 14806 Bad Belzig",52.14517,12.5904,0,[[1,[[1,"CCS",50]]],[1,[[0,"Typ 2",22]]]]],
+["202927","E.DIS AG","Lübnitzer Str. 6A, 14806 Bad Belzig",52.14174,12.58361,0,[[2,[[0,"Typ 2",22]]]]],
+["215018","E.ON Drive Infrastructure GmbH","Raststätte Buckautal Süd, 14793 Ziesar",52.25074,12.30928,2,[[2,[[1,"CCS",50]]]]],
+["215023","E.ON Drive Infrastructure GmbH","Raststätte Buckautal Nord, 14793 Ziesar",52.25215,12.30788,2,[[2,[[1,"CCS",50]]]]],
+["240085","Bernd Brewer","Eichenallee 13, 14806 Bad Belzig",52.15045,12.59381,0,[[1,[[0,"Typ 2",22]]]]],
+["246712","Autohaus Böttche GmbH","Brandenburger Str. 58, 14806 Bad Belzig",52.14978,12.6005,0,[[1,[[1,"CCS",22]]],[1,[[0,"Typ 2",11]]]]],
+["251143","Seminarhotel Kuhlowitz GmbH","Kuhlowitzer Dorfstr. 1, 14806 Bad Belzig",52.13797,12.64017,1,[[3,[[0,"Typ 2",22]]]]],
+["253813","E.ON Drive Germany GmbH","Buckautal Nord, 14793 Ziesar",52.25208,12.30742,2,[[1,[[1,"CCS",50],[1,"CHAdeMO",50]]],[1,[[0,"Typ 2",43]]]]],
+["253814","E.ON Drive Germany GmbH","Buckautal Süd, 14793 Ziesar",52.25082,12.31001,2,[[1,[[0,"Typ 2",43]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["254010","E.ON Drive Germany GmbH","Lübnitzer Str. 6a, 14806 Bad Belzig",52.14177,12.58362,0,[[2,[[0,"Typ 2",22]]]]],
+["265245","Pfalzwerke AG","Brücker Landstr. 20A, 14806 Bad Belzig",52.14425,12.6123,3,[[2,[[1,"CCS",150]]]]],
+["265246","Pfalzwerke AG","Brücker Landstr. 20A, 14806 Bad Belzig",52.14431,12.61226,3,[[2,[[1,"CCS",150]]]]]
+]

@@ -1,6 +1,7 @@
 // Tarife von Ladekarten: Preise in €/kWh inkl. MwSt., nur was die Quellen als festen Preis oder "ab"-Preis nennen.
 // Quellen: ADAC-Marktübersicht (15.12.2026), IONITY, EWE Go, Lidl, Kaufland, Vattenfall, Maingau, electrive zu Aral (abgerufen 28.12.2026). Pflege: Werte hier ändern, STAND anpassen.
 // netz: Preise an Säulen dieser Betreiber. dc50 = DC bis 50 kW, hpc = DC ab 150 kW. neu = angekündigter Preis ab Datum. ab = Mindestpreis, einzelne Standorte können teurer sein.
+// dc am Tarif: regulärer DC-Preis für die Kartenauswahl, wenn nicht der erste Netzpreis der reguläre ist.
 // fremd: Angabe für andere Säulen. Ob eine Säule die Karte annimmt, steht in keiner offenen Quelle.
 export const STAND = '28.12.2026';
 
@@ -44,9 +45,9 @@ export const TARIFE = [
     netz: [{ op: KAUFLAND, ac: .29, dc: .44, hpc: .47, neu: { ab: '2027-01-01', ac: .27, dc: .42, hpc: .45 } }] },
   { id: 'lidl', anbieter: 'Lidl', name: 'Lidl Plus', gebuehr: 0, hinweis: 'Nur mit Lidl Pay in der App',
     netz: [{ op: LIDL, ac: .29, dc: .44, hpc: .47, neu: { ab: '2027-01-01', ac: .27, dc: .42, hpc: .45 } }] },
-  { id: 'maingau', anbieter: 'Maingau', name: 'Maingau Autostrom', gebuehr: 0, hinweis: MAINGAU_STAND, fremd: '0,72 €',
+  { id: 'maingau', anbieter: 'Maingau', name: 'Maingau Autostrom', gebuehr: 0, hinweis: MAINGAU_STAND, dc: .72, fremd: '0,72 €',
     netz: [{ op: IONITY, dc: .59, neu: { ab: '2027-01-15', dc: .62 } }, ...MAINGAU_NIEDRIG.map(op => ({ op, ac: .52, dc: .62 })), { op: ARAL, ac: .72, dc: .72 }, ...MAINGAU_HOCH] },
-  { id: 'maingau-vorteil', anbieter: 'Maingau', name: 'Maingau Vorteil', gebuehr: 0, hinweis: 'Nur mit Maingau-Energievertrag. ' + MAINGAU_STAND, fremd: '0,62 €',
+  { id: 'maingau-vorteil', anbieter: 'Maingau', name: 'Maingau Vorteil', gebuehr: 0, hinweis: 'Nur mit Maingau-Energievertrag. ' + MAINGAU_STAND, dc: .62, fremd: '0,62 €',
     netz: [{ op: IONITY, dc: .49, neu: { ab: '2027-01-15', dc: .52 } }, ...MAINGAU_NIEDRIG.map(op => ({ op, ac: .42, dc: .52 })), { op: ARAL, ac: .62, dc: .62 }, ...MAINGAU_HOCH] },
   { id: 'mb-m', anbieter: 'Mercedes-Benz', name: 'MB.CHARGE M', gebuehr: 4.9, netz: [{ op: IONITY, dc: .49 }], fremd: 'Partner 0,55 €, sonst variabel' },
   { id: 'mb-l', anbieter: 'Mercedes-Benz', name: 'MB.CHARGE L', gebuehr: 9.9, netz: [{ op: IONITY, dc: .44 }], fremd: 'Partner 0,49 €, sonst variabel' },

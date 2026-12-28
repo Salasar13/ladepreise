@@ -1,0 +1,18 @@
+[
+["198551","EDEKA-MIHA Charge GmbH","An der Feuerwehr 2, 15749 Mittenwalde",52.25956,13.53942,0,[[2,[[1,"CCS",50]]],[2,[[0,"Typ 2",22]]]]],
+["202952","E.DIS AG","Franz-Mehring-Str. 3, 15741 Bestensee",52.24186,13.63547,0,[[2,[[0,"Typ 2",22]]]]],
+["214833","E.ON Drive Infrastructure GmbH","Am Kahlberg West BAB 13 BAB 13, 15749 Mittenwalde",52.20758,13.60756,2,[[1,[[1,"CCS",63],[1,"CHAdeMO",63]]],[1,[[1,"CCS",160]]]]],
+["214834","E.ON Drive Infrastructure GmbH","Am Kahlberg Ost BAB 13 BAB 13, 15749 Mittenwalde",52.21021,13.60801,2,[[1,[[1,"CCS",160]]],[1,[[1,"CHAdeMO",63],[1,"CCS",63]]]]],
+["236702","EDEKA-MIHA Charge GmbH","Gutstedtstr. 2, 15806 Zossen",52.17006,13.4717,1,[[2,[[1,"CCS",150]]],[1,[[0,"Typ 2",22]]]]],
+["236828","EDEKA-MIHA Charge GmbH","Gutstedtstr. 2, 15806 Zossen",52.17,13.47156,1,[[2,[[1,"CCS",150]]],[1,[[0,"Typ 2",22]]]]],
+["238270","Wernecke GmbH","Stubenrauchstr. 25, 15806 Zossen",52.22472,13.44265,0,[[2,[[0,"Typ 2",22]]]]],
+["241243","JIT Creatives","Schweriner Straße 74A, 15757 Halbe",52.11226,13.68295,0,[[1,[[0,"Typ 2",11]]]]],
+["248112","Vattenfall Smarter Living GmbH","Gutstedtstraße 1, 15806 Zossen",52.1701,13.4715,2,[[2,[[1,"CCS",180]]]]],
+["248113","Vattenfall Smarter Living GmbH","Buchholzer Straße 1a, 15755 Teupitz",52.13212,13.62035,2,[[2,[[1,"CCS",180]]]]],
+["248146","Vattenfall Smarter Living GmbH","Gerichtstraße 38, 15806 Zossen",52.21751,13.46948,2,[[2,[[1,"CCS",180]]]]],
+["248147","Vattenfall Smarter Living GmbH","Gerichtstraße 38, 15806 Zossen",52.21749,13.46941,2,[[2,[[1,"CCS",180]]]]],
+["251952","LeadLogic GmbH","Johnepark 84b, 15806 Zossen",52.20239,13.43207,3,[[4,[[0,"Typ 2",11]]]]],
+["253621","E.ON Drive Germany GmbH","Franz-Mehring-Str 3, 15741 Bestensee",52.24185,13.6355,0,[[2,[[0,"Typ 2",22]]]]],
+["266851","cocharge gmbh","Birkenallee 36, 15837 Baruth /Mark",52.06746,13.55595,1,[[1,[[0,"Typ 2",11]]]]],
+["386980","Klaus Kühne Immobilien","Schulstraße Saalow 6, 15838 Am Mellensee",52.19418,13.37907,1,[[2,[[0,"Typ 2",22]]]]]
+]

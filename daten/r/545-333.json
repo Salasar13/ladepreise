@@ -1,0 +1,19 @@
+[
+["203195","WEMAG AG","Große Straße 34, 19336 Bad Wilsnack",52.95583,11.94353,0,[[2,[[0,"Typ 2",22]]]]],
+["203197","WEMAG AG","Schwarzer Weg 8, 19348 Perleberg",53.06276,11.8386,0,[[2,[[0,"Typ 2",22]]]]],
+["221756","Inselwerke eG","Große Straße 55, 19336 Bad Wilsnack",52.9569,11.94677,0,[[2,[[0,"Typ 2",22]]]]],
+["229577","Stadtwerke Wittenberge GmbH","Perleberger Straße 107, 19322 Wittenberge",53.0074,11.75828,0,[[2,[[0,"Typ 2",22]]]]],
+["229578","Stadtwerke Wittenberge GmbH","Kirchplatz, 19322 Wittenberge",52.99114,11.75091,0,[[2,[[0,"Typ 2",22]]]]],
+["229579","Stadtwerke Wittenberge GmbH","Friedrich-Ebert-Straße, 19322 Wittenberge",52.99638,11.75511,2,[[2,[[1,"CCS",150]]]]],
+["230309","Prignitzer Energie- und Wasserversorgungsunternehmen GmbH","Dobberziner Straße 112, 19348 Perleberg",53.07533,11.87359,0,[[2,[[0,"Typ 2",22]]]]],
+["230310","Prignitzer Energie- und Wasserversorgungsunternehmen GmbH","Sophienstraße 1, 19348 Perleberg",53.08044,11.86172,0,[[2,[[0,"Typ 2",22]]]]],
+["230311","Prignitzer Energie- und Wasserversorgungsunternehmen GmbH","Karl-Liebknecht-Straße 5, 19348 Perleberg",53.07809,11.8561,0,[[2,[[0,"Typ 2",22]]]]],
+["230312","Prignitzer Energie- und Wasserversorgungsunternehmen GmbH","Wittenberger Straße 34, 19348 Perleberg",53.07282,11.85447,0,[[2,[[0,"Typ 2",22]]]]],
+["247299","Auto-Technik Dähne GmbH","Hirtenweg 3, 19322 Wittenberge",53.01008,11.72144,3,[[1,[[1,"CCS",50]]],[1,[[0,"Typ 2",22]]]]],
+["252857","Michael Golz","Bad Wilsnacker Straße 55, 19322 Wittenberge",52.99084,11.75701,0,[[1,[[0,"Typ 2",22]]]]],
+["256349","Markus Goltz Naturstein","Märsche 2, 39615 Seehausen Altmark Hansestadt",52.97319,11.73681,0,[[1,[[1,"CCS",50],[1,"CHAdeMO",50]]],[1,[[0,"Typ 2",43]]]]],
+["340290","LichtBlick eMobility GmbH","August-Bebel-Straße 2, 19348 Perleberg",53.07066,11.85811,2,[[2,[[1,"CCS",200]]]]],
+["391627","Prignitzer Energie- und Wasserversorgungsunternehmen GmbH","Heinrich-Heine-Str. 44, 19348 Perleberg",53.06766,11.86835,1,[[2,[[0,"Typ 2",22]]]]],
+["391628","Prignitzer Energie- und Wasserversorgungsunternehmen GmbH","Grabenstr. 2, 19348 Perleberg",53.07438,11.86506,1,[[2,[[0,"Typ 2",22]]]]],
+["402937","Baufachzentrum Falkenhagen GmbH","Lindenberger Str. 11, 19322 Wittenberge",53.01652,11.73365,1,[[4,[[0,"Typ 2",22]]]]]
+]

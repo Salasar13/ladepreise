@@ -1,0 +1,17 @@
+[
+["190109","Avacon AG","Rudolf-Breitscheid-Straße 4, 39638 Gardelegen",52.5265,11.39344,0,[[4,[[0,"Typ 2",22]]]]],
+["202671","Stadtwerke Stendal GmbH","Priesterstraße 2, 39629 Bismark (Altmark)",52.6624,11.55484,0,[[1,[[1,"CCS",50]]],[1,[[0,"Typ 2",22]]]]],
+["202673","Stadtwerke Stendal GmbH","Döllnitzer Straße 21, 39629 Bismark (Altmark)",52.66262,11.54566,0,[[2,[[0,"Typ 2",22]]]]],
+["202678","Stadtwerke Stendal GmbH","Am Bahnhof 2, 39606 Hohenwulsch",52.66808,11.5936,0,[[2,[[0,"Typ 2",22]]]]],
+["234997","Helionat eG","Gerichtstraße 31, 39624 Kalbe (Milde)",52.65146,11.38873,0,[[1,[[0,"Typ 2",22]]]]],
+["240464","Dieter Schulze","Zethlinger Dorfstr. 48, 39624 Kalbe (Milde)",52.6565,11.3877,0,[[1,[[0,"Typ 2",4]]]]],
+["247179","Autohaus Thormann OHG","An der Breiten Gehre 20, 39638 Gardelegen",52.53982,11.40142,0,[[1,[[0,"Typ 2",11]]]]],
+["248109","Vattenfall Smarter Living GmbH","Breite Str. 18, 39629 Bismark (Altmark)",52.66196,11.55487,2,[[2,[[1,"CCS",180]]]]],
+["254150","E.ON Drive Germany GmbH","An der Breiten Gehre 5, 39638 Gardelegen",52.53936,11.40811,0,[[2,[[0,"Typ 2",22]]]]],
+["259296","Steffi Knacke","Gartenstraße 5, 39629 Bismark (Altmark)",52.66055,11.5453,0,[[1,[[0,"Typ 2",22]]]]],
+["276414","Vattenfall Smarter Living GmbH","Hopfenstr. 18, 39638 Gardelegen",52.51847,11.39735,3,[[2,[[1,"CCS",180]]]]],
+["279442","E.ON Drive Germany GmbH","An der Breiten Gehre 5, 39638 Gardelegen",52.53938,11.40813,2,[[1,[[1,"CHAdeMO",50],[1,"CCS",50]]],[3,[[0,"Typ 2",22]]],[2,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["295893","VINCharge 2 GmbH","Straße der Opfer des Faschismus, 39638 Gardelegen",52.53183,11.40817,3,[[8,[[1,"CCS",400]]]]],
+["391853","VINCharge 2 GmbH","Straße der Opfer des Faschismus, 39638 Gardelegen",52.53236,11.4082,3,[[8,[[1,"CCS",400]]]]],
+["400720","ALDI Nord Deutschland Stiftung & Co. KG","Stendaler Str. 98a, 39638 Gardelegen",52.52911,11.41033,3,[[2,[[1,"CCS",150]]]]]
+]

@@ -1,0 +1,18 @@
+[
+["212996","go2zero charging solutions gmbh","Büntweg 5, 21702 Ahlerstedt",53.40089,9.44487,0,[[2,[[0,"Typ 2",22]]]]],
+["212997","go2zero charging solutions gmbh","Hauptstraße 4, 21702 Ahlerstedt",53.39493,9.42741,0,[[2,[[0,"Typ 2",22]]]]],
+["213000","go2zero charging solutions gmbh","Rosenweg 6, 21698 Bargstedt",53.46009,9.44194,0,[[2,[[0,"Typ 2",22]]]]],
+["233895","Osterholzer Stadtwerke GmbH & Co. KG","Alte Straße 17-20, 27432 Bremervörde",53.486,9.14363,0,[[2,[[0,"Typ 2",22]]]]],
+["240697","Ferienhof Borchers","Uhlenbusch 5, 27446 Selsingen",53.3551,9.18599,0,[[1,[[0,"Typ 2",11]]]]],
+["242744","Stephan Christiansen","Ampferweg 17, 21717 Deinste",53.52223,9.48767,0,[[1,[[0,"Typ 2",11]]]]],
+["246550","Arthur Brehmer KG","Bremervörder Str. 7, 27446 Selsingen",53.37888,9.21861,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["247144","Autohaus Spreckelsen GmbH&Co.KG","Ernst-Bode-Straße 4-6, 27432 Bremervörde",53.48588,9.14179,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["247351","Erich Gotthard GmbH","Hauptstraße 22, 21717 Fredenbeck",53.52345,9.40312,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["247449","Heinz Tietjen Autohaus GmbH & Co KG","Hauptstraße 6, 21698 Harsefeld",53.43864,9.47024,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["252210","Daniel Payne","Storchenblick 3, 21702 Ahlerstedt",53.40625,9.44457,0,[[2,[[0,"Typ 2",11],[0,"Schuko",4]]]]],
+["253942","E.ON Drive Germany GmbH","Hellweg-Allee 10a, 21698 Harsefeld",53.4552,9.48745,0,[[6,[[0,"Typ 2",22]]]]],
+["253949","E.ON Drive Germany GmbH","Wiesenweg am Gierenberg, 21698 Harsefeld",53.45833,9.49183,0,[[8,[[0,"Typ 2",22]]]]],
+["256597","EDEKA Versorgungsgesellschaft mbH","Am Schützenhof 3, 21702 Ahlerstedt",53.404,9.45313,0,[[4,[[0,"Typ 2",22]]]]],
+["266762","E.ON Drive Infrastructure GmbH","Parnewinkler Dorfstr. 1, 27446 Selsingen",53.38107,9.21853,3,[[2,[[1,"CCS",50]]],[2,[[1,"CCS",150]]]]],
+["278962","Dr.Hübotter Wohungsbau GmbH","Neue Str. 125, 27432 Bremervörde",53.48342,9.15667,1,[[2,[[0,"Typ 2",22]]]]]
+]

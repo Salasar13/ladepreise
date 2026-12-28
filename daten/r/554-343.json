@@ -1,0 +1,21 @@
+[
+["187609","Comfortcharge GmbH","Nordstr. 17, 02763 Zittau",50.9084,14.8066,1,[[2,[[1,"CCS",150]]]]],
+["200449","Fraunhofer-Gesellschaft e. V.","Theodor-Körner-Allee 6, 02763 Zittau",50.89327,14.80373,0,[[2,[[0,"Typ 2",22]]]]],
+["202810","Stadtwerke Zittau GmbH","Breite Straße, 02763 Zittau",50.89488,14.80493,0,[[1,[[0,"Typ 2",22],[0,"Schuko",4]]],[1,[[0,"Schuko",4],[0,"Typ 2",22]]]]],
+["202811","Stadtwerke Zittau GmbH","Theodor-Körner-Alle 16, 02763 Zittau",50.89311,14.80668,0,[[1,[[1,"CCS",21]]],[1,[[0,"Typ 2",22]]]]],
+["202812","Stadtwerke Zittau GmbH","Schillerstraße 35, 02763 Zittau",50.90939,14.81219,2,[[2,[[0,"Typ 2",22]]]]],
+["202813","Stadtwerke Zittau GmbH","Südstraße 14, 02763 Zittau",50.8878,14.80916,2,[[2,[[0,"Typ 2",22]]]]],
+["202814","Stadtwerke Zittau GmbH","Gellertstraße 15, 02763 Zittau",50.90253,14.80677,2,[[2,[[0,"Typ 2",22]]]]],
+["202815","Stadtwerke Zittau GmbH","Äußere Oybiner Straße 16, 02763 Zittau",50.89419,14.79364,2,[[2,[[0,"Typ 2",22]]]]],
+["202816","Stadtwerke Zittau GmbH","Äußere Weberstraße 21b, 02763 Zittau",50.89806,14.79825,2,[[2,[[0,"Typ 2",22]]]]],
+["202817","Stadtwerke Zittau GmbH","Neustadt 17, 02763 Zittau",50.89632,14.81009,2,[[2,[[0,"Typ 2",22]]]]],
+["202818","Stadtwerke Zittau GmbH","Rathausplatz 12, 02763 Zittau",50.89598,14.80833,2,[[1,[[1,"CCS",50],[1,"CHAdeMO",50]]],[1,[[0,"Typ 2",22]]]]],
+["203443","Stadtwerke Zittau GmbH","Äußere Oybiner Str. 12, 02763 Zittau",50.8942,14.79785,3,[[2,[[0,"Typ 2",22]]]]],
+["228730","SeeCamping Zittauaer Gebirge oHG","Zur Landesgartenschau 2, 02785 Olbersdorf",50.89415,14.77144,0,[[1,[[0,"Typ 2",11]]],[1,[[0,"Typ 2",22]]]]],
+["237754","Ploucquet GmbH","Ostritzer Allee 8, 02763 Zittau",50.90905,14.84384,0,[[1,[[0,"Typ 2",11]]]]],
+["246756","Autohaus Elitzsch GmbH","Äußere Weberstraße 41, 02763 Zittau",50.8974,14.79584,0,[[1,[[1,"CCS",22]]],[1,[[0,"Typ 2",11]]]]],
+["247979","Stadtwerke Zittau GmbH","Böhmische Str. 31, 02763 Zittau",50.89418,14.80773,3,[[2,[[0,"Typ 2",22]]]]],
+["253381","Autohaus Löbau GmbH Filiale Zittau","Äußere Weberstr. 36, 02763 Zittau",50.89883,14.79373,0,[[2,[[0,"Typ 2",22]]]]],
+["259767","Haus und Bau,Energieerzeugung , Einzelunternehmer","Hauptstrasse 114, 02763 Oberseifersdorf",50.93634,14.80389,0,[[1,[[0,"Typ 2",22],[0,"Schuko",4]]]]],
+["386942","Sebastian Kühnel","Pescheckstr. 1, 02763 Zittau",50.89901,14.78796,2,[[1,[[0,"Typ 2",11]]]]]
+]

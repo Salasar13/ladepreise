@@ -1,0 +1,16 @@
+[
+["215274","amperio GmbH","Am Umspannwerk 6, 17291 Prenzlau",53.34327,13.871,0,[[4,[[0,"Typ 2",11]]],[3,[[0,"Typ 2",22]]]]],
+["215344","amperio GmbH","Löcknitzer Straße 32, 17309 Pasewalk",53.50163,13.99503,0,[[1,[[0,"Typ 2",22]]],[2,[[0,"Typ 2",11]]]]],
+["215382","amperio GmbH","An der Automeile 4, 17291 Prenzlau",53.34337,13.871,0,[[3,[[0,"Typ 2",22]]]]],
+["221745","Inselwerke eG","Nechlin 7a, 17337 Uckerland OT Nechlin",53.44465,13.88902,0,[[1,[[0,"Typ 2",22]]]]],
+["224188","Jacob Sönnichsen AG","Bahnhofstraße 24, 17309 Pasewalk",53.51348,13.98344,0,[[2,[[0,"Typ 2",11]]]]],
+["230323","Stadt Strasburg (Uckermark)","Am Markt 20, 17335 Strasburg (Um.)",53.50619,13.7454,0,[[2,[[0,"Typ 2",22]]]]],
+["230324","Stadt Strasburg (Uckermark)","Lindenstraße 6, 17335 Strasburg (Um.)",53.50965,13.74865,0,[[2,[[0,"Typ 2",22]]]]],
+["233034","SWS Energie GmbH","Feldstr. 24, 17309 Pasewalk",53.50675,13.9985,1,[[1,[[1,"CCS",20],[1,"CHAdeMO",20]]],[1,[[0,"Typ 2",22]]]]],
+["243544","Sparkasse Uecker-Randow","Stettiner Str. 20, 17309 Pasewalk",53.50426,13.99408,0,[[2,[[0,"Typ 2",22]]]]],
+["248149","Vattenfall Smarter Living GmbH","Bahnhofstraße 17, 17309 Pasewalk",53.51353,13.98435,2,[[2,[[1,"CCS",180]]]]],
+["253386","PaechElektroEndres GmbH & Co. KG","Automeile 11, 17291 Prenzlau",53.34573,13.87267,0,[[2,[[0,"Typ 2",22]]]]],
+["256934","Stadtwerke Pasewalk GmbH","An den Stadtwerken 2, 17309 Pasewalk",53.50389,13.99903,0,[[1,[[0,"Typ 2",43]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["303873","Autohaus Woldegk GmbH","Ernst-Thälmann-Str. 8, 17348 Woldegk",53.45974,13.85306,1,[[1,[[1,"CCS",20]]]]],
+["398135","Pluq Assets BV","Prenzlauer Chaussee 30, 17309 Pasewalk",53.49007,13.98546,0,[[12,[[0,"Typ 2",22]]]]]
+]

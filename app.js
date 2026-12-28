@@ -1,9 +1,10 @@
 import { TARIFE, STAND } from './tarife.js';
-import { ort, spontanpreis, ohneDubletten, treffer, angebote, preistext, zaehle, meter, euro } from './core.js';
+import { ort, spontanpreis, standorte, zusammen, treffer, angebote, preistext, zaehle, meter, euro, kachelXY, entpackeOrt, entpackeUebersicht, trefferUebersicht, haufen } from './core.js';
 
 const API = 'https://api.mobidata-bw.de/ocpdb/api/public';
 const SEITE = 400; // die API begrenzt ab 500
-const MIN_ZOOM = 11;
+const NAH = 14, MITTEL = 10; // ab NAH immer einzelne Säulen, ab MITTEL nur, wenn wenige im Bild sind (dann reicht eine Abfrage)
+const FRISCH = 3 * 6e4;      // so lange gelten geladene Live-Daten als aktuell; die geöffnete Säule wird jede Minute einzeln erneuert
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const lies = (k, sonst) => { try { return JSON.parse(localStorage.getItem(k)) ?? sonst; } catch { return sonst; } };
@@ -18,11 +19,11 @@ const meineKarten = () => [...TARIFE, ...eigene].filter(k => gewaehlt.has(k.id))
 const angeboteFuer = (o, filter = f) => angebote(o, meineKarten(), preise, filter, heute());
 
 /* Karte */
-const start = lies('ansicht', { lat: 48.7758, lon: 9.1829, z: 13 });
+const start = lies('ansicht', { lat: 48.7758, lon: 9.1829, z: 14 });
 const map = L.map('karte', { zoomControl: false, minZoom: 6, maxZoom: 19 }).setView([start.lat, start.lon], start.z);
 map.attributionControl.setPrefix('');
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Ladedaten: <a href="https://www.mobidata-bw.de/">MobiData BW</a>' }).addTo(map);
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Ladedaten: <a href="https://www.mobidata-bw.de/">MobiData BW</a>, <a href="https://www.bundesnetzagentur.de/">BNetzA</a>' }).addTo(map);
 const ebene = L.layerGroup().addTo(map);
 const marker = new Map();
 const wer = a => a.karte ? a.karte.name : 'Spontan';
@@ -45,8 +46,17 @@ function setze(o, info) {
     : L.marker(stelle, { icon: icon(o, info), info, title: info.text, alt: info.text, zIndexOffset: aktiv ? 5000 : info.schild ? 1000 : 0 })
   ).on('click', () => zeigeOrt(o.id)).addTo(ebene));
 }
+function zeichneUebersicht() {
+  const z = map.getZoom();
+  for (const h of haufen(punkte.filter(o => trefferUebersicht(o, f)), o => map.project([o.lat, o.lon], z))) {
+    const text = h.n === 1 ? 'Eine Ladesäule, antippen zum Heranzoomen' : `${h.n} Ladesäulen, antippen zum Heranzoomen`, g = h.n === 1 ? 28 : h.n < 100 ? 40 : h.n < 1000 ? 48 : 56;
+    marker.set(h, L.marker([h.lat, h.lon], { title: text, alt: text, icon: L.divIcon({ className: 'anker', html: h.n === 1 ? '<div class="punkt"></div>' : `<div class="haufen" style="--g:${g}px">${h.n < 1e4 ? h.n : Math.round(h.n / 1000) + 'k'}</div>` }) })
+      .on('click', () => map.setView([h.lat, h.lon], h.n === 1 ? NAH : Math.min(z + 2, NAH))).addTo(ebene));
+  }
+}
 function zeichne() {
   marker.clear(); ebene.clearLayers();
+  if (uebersicht) { zeichneUebersicht(); if (offen?.art === 'liste') fuelleListe(); return; }
   const l = orte.map(o => ({ o, e: treffer(o, f) })).filter(x => x.e.length).map(x => ({ ...x, z: zaehle(x.e), best: angeboteFuer(x.o)[0] }))
     .sort((a, b) => (a.best?.v ?? 99) - (b.best?.v ?? 99) || !!b.z.frei - !!a.z.frei);
   // Schilder bekommen Platz, solange sie sich nicht überdecken, günstige zuerst. Alle anderen werden Punkte.
@@ -60,7 +70,7 @@ function zeichne() {
   if (offen?.art === 'ort' && orte.some(o => o.id === offen.id)) fuelleOrt();
   if (offen?.art === 'liste') fuelleListe();
 }
-map.on('zoomend', () => { if (map.getZoom() >= MIN_ZOOM) zeichne(); });
+map.on('zoomend', zeichne);
 
 /* Daten */
 let anzeige;
@@ -77,88 +87,116 @@ async function hole(pfad, signal) {
   }
 }
 const rahmen = b => `lat_min=${b.getSouth().toFixed(5)}&lat_max=${b.getNorth().toFixed(5)}&lon_min=${b.getWest().toFixed(5)}&lon_max=${b.getEast().toFixed(5)}`;
-const standorte = (b, q, signal) => hole(`/ocpi/3.0/locations?${rahmen(b)}&${q}=bnetza_api&limit=${SEITE}`, signal);
-const QUELLEN = ['exclude_source_uid', 'source_uid']; // Live-Quellen, Register
 
-/* Dichte Gebiete: Kacheln, die sich vierteln, bis alles hineinpasst. Fertige Kacheln bleiben gemerkt: Live-Daten 5 Minuten, Register bis zum Neuladen. */
-const kacheln = new Map();
-async function kachel(q, x, y, z, sicht, signal, fertig) {
-  const b = L.latLngBounds(map.unproject([x * 256, y * 256], z), map.unproject([(x + 1) * 256, (y + 1) * 256], z));
-  if (!b.intersects(sicht)) return;
-  const k = [q, z, x, y].join(); let e = kacheln.get(k);
-  if (!e || !e.teilen && q === QUELLEN[0] && Date.now() - e.t > 3e5) {
-    const s = await standorte(b, q, signal), teilen = s.total_count > s.items.length && z < 17;
-    kacheln.set(k, e = { t: Date.now(), teilen, orte: teilen ? [] : s.items.map(ort) });
+/* Mitgelieferte Standorte: Übersicht und Säulenregister. Kosten keine Abfrage bei der Schnittstelle. */
+let stand;
+const dateien = new Map();
+async function datei(art, nr, auspacken) {
+  const k = `${art}/${nr}`;
+  if (!dateien.has(k)) dateien.set(k, fetch(`daten/${k}.json?v=${stand.stand}`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(auspacken).catch(e => { dateien.delete(k); throw e; }));
+  return dateien.get(k);
+}
+async function mitgeliefert(art, z, b, auspacken) {
+  stand ??= await fetch('daten/stand.json').then(r => r.json()).catch(() => null);
+  if (!stand) return [];
+  const [x0, y0] = kachelXY(b.getNorth(), b.getWest(), z), [x1, y1] = kachelXY(b.getSouth(), b.getEast(), z);
+  const da = stand[art].filter(k => { const [x, y] = k.split('-'); return x >= x0 && x <= x1 && y >= y0 && y <= y1; });
+  const [s, n, w, o] = [b.getSouth(), b.getNorth(), b.getWest(), b.getEast()];
+  return (await Promise.all(da.map(k => datei(art, k, auspacken)))).flat().filter(p => p.lat >= s && p.lat <= n && p.lon >= w && p.lon <= o);
+}
+
+/* Live-Daten: geladene Gebiete merken und erst nach FRISCH erneut fragen. Volle Gebiete werden geviertelt. */
+const live = new Map();
+let gebiete = [];
+const frisch = b => gebiete.some(g => Date.now() - g.t < FRISCH && g.b.contains(b));
+async function ladeLive(b, signal, zwischenstand, tiefe = 0) {
+  if (frisch(b)) return;
+  const t = Date.now(), s = await hole(`/ocpi/3.0/locations?${rahmen(b)}&exclude_source_uid=bnetza_api&limit=${SEITE}`, signal), neu = s.items.map(ort);
+  const voll = s.total_count > SEITE && tiefe < 6;
+  if (!voll) for (const [id, o] of live) if (b.contains([o.lat, o.lon])) live.delete(id);
+  for (const o of neu) live.set(o.id, o);
+  if (voll) {
+    zwischenstand();
+    const m = b.getCenter();
+    for (const e of [b.getSouthWest(), b.getSouthEast(), b.getNorthWest(), b.getNorthEast()]) { await ladeLive(L.latLngBounds(m, e), signal, zwischenstand, tiefe + 1); zwischenstand(); }
   }
-  if (!e.teilen) return fertig(q, e.orte);
-  for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) await kachel(q, 2 * x + i, 2 * y + j, z + 1, sicht, signal, fertig);
+  gebiete = [...gebiete.filter(g => t - g.t < FRISCH && !b.contains(g.b)), { b, t }];
 }
-async function alleKacheln(sicht, signal, fertig) {
-  const z = 11, m = map.project(map.getCenter(), z).divideBy(256), a = map.project(sicht.getNorthWest(), z).divideBy(256).floor(), c = map.project(sicht.getSouthEast(), z).divideBy(256).floor(), l = [];
-  for (let x = a.x; x <= c.x; x++) for (let y = a.y; y <= c.y; y++) l.push([x, y, Math.hypot(x + .5 - m.x, y + .5 - m.y)]);
-  l.sort((p, q) => p[2] - q[2]);
-  await Promise.all(QUELLEN.map(async q => { for (const [x, y] of l) await kachel(q, x, y, z, sicht, signal, fertig); }));
-}
-let abbruch, geladen, laeuft;
+
+let abbruch, laeuft, geladen, fehler = false, uebersicht = false, punkte = [];
 async function lade(erzwingen) {
-  const b = map.getBounds();
-  if (map.getZoom() < MIN_ZOOM) { abbruch?.abort(); geladen = null; orte = []; zeichne(); melde('Näher heranzoomen, um Ladesäulen zu sehen.'); return; }
-  if (!erzwingen && !laeuft && geladen?.b.contains(b)) return;
+  const b = map.getBounds(), z = map.getZoom();
+  if (!uebersicht && !laeuft && geladen?.contains(b) && z >= MITTEL && frisch(b)) return;
   abbruch?.abort(); const { signal } = laeuft = abbruch = new AbortController();
-  const w = b.pad(.15), je = [new Map(), new Map()];
-  // Schon Geladenes bleibt stehen, bis das Gebiet vollständig neu da ist
-  const alt = [0, 1].map(i => orte.filter(o => (o.quelle === 'bnetza_api') === !!i && w.contains([o.lat, o.lon])).map(o => [o.id, o]));
-  const uebernimm = fertig => {
-    const [l, r] = je.map((m, i) => [...(fertig ? m : new Map([...alt[i], ...m])).values()]);
-    orte = [...l, ...ohneDubletten(l, r)].filter(o => o.evses.length);
-    betreiberListe(); zeichne();
-  };
-  if (!erzwingen) melde('Ladesäulen werden geladen …');
+  const w = b.pad(.2);
   try {
-    const erste = await Promise.all(QUELLEN.map(q => standorte(w, q, signal)));
-    const zuViele = erste.some(s => s.total_count > s.items.length), merken = () => erste.forEach((s, i) => s.items.map(ort).forEach(o => je[i].set(o.id, o)));
-    merken();
-    if (!zuViele || !erzwingen) uebernimm(!zuViele);
-    if (zuViele) {
-      let zuletzt = Date.now();
-      if (!erzwingen) melde(`${orte.length} Ladestandorte, weitere werden geladen …`);
-      await alleKacheln(w, signal, (q, l) => {
-        const m = je[QUELLEN.indexOf(q)]; for (const o of l) m.set(o.id, o);
-        if (erzwingen || Date.now() - zuletzt < 1500) return;
-        uebernimm(); zuletzt = Date.now(); melde(`${orte.length} Ladestandorte, weitere werden geladen …`);
-      });
-      merken(); uebernimm(true);
+    fehler = false;
+    const nah = await mitgeliefert('u', 7, w, entpackeUebersicht); signal.throwIfAborted();
+    const einzeln = stand ? z >= NAH || z >= MITTEL && (nah.length <= (uebersicht ? 400 : 550) || !uebersicht && !!offen) : z >= 13;
+    if (!einzeln) {
+      uebersicht = true; punkte = nah; orte = []; geladen = null; betreiberListe(); zeichne();
+      melde(!stand ? 'Näher heranzoomen, um Ladesäulen zu sehen.' : f.frei ? 'Freie Säulen siehst Du, wenn Du näher heranzoomst.' : marker.size ? '' : 'Hier ist keine passende Säule bekannt.');
+      return;
     }
-    geladen = { b: w }; fehlende();
-    if (!orte.length) melde('In diesem Ausschnitt sind keine Ladesäulen gemeldet.');
-    else if (!marker.size) melde('Keine Säule passt zu Deinen Filtern.');
-    else melde('');
+    const register = await mitgeliefert('r', 10, w, l => l.map(entpackeOrt)).catch(() => []); signal.throwIfAborted();
+    const uebernimm = () => {
+      const l = [...live.values()].filter(o => w.contains([o.lat, o.lon])).sort((a, b) => a.id - b.id); // feste Reihenfolge, damit die Kennung zusammengefasster Standorte gleich bleibt
+      uebersicht = false; orte = standorte(l.filter(o => o.evses.length), register); betreiberListe(); zeichne();
+    };
+    if (!erzwingen || uebersicht) uebernimm();
+    if (!frisch(b)) {
+      if (!erzwingen) melde('Live-Status wird geladen …');
+      await ladeLive(w, signal, () => { if (!erzwingen) uebernimm(); });
+      uebernimm();
+    }
+    geladen = w; fehlende(); if (!quellenZeit) ladeQuellen();
+    melde(!orte.length ? 'In diesem Ausschnitt sind keine Ladesäulen gemeldet.' : !marker.size ? 'Keine Säule passt zu Deinen Filtern.' : '');
   } catch (e) {
-    if (e.name !== 'AbortError') melde(navigator.onLine ? 'Die Ladedaten sind gerade nicht erreichbar. Neuer Versuch in einer Minute.' : 'Keine Internetverbindung.');
+    if (e.name === 'AbortError') return;
+    fehler = true; melde(navigator.onLine ? 'Der Live-Status ist gerade nicht erreichbar. Neuer Versuch in einer Minute.' : 'Keine Internetverbindung.');
   } finally { if (laeuft?.signal === signal) laeuft = null; }
 }
-// preise.json bringt die Preise mit. Neue Tarife (andere ID) kommen live dazu, höchstens alle 30 Minuten, weil die API stark drosselt.
-let nachgeladen = 0;
+/* Geöffnete Säule einzeln erneuern: rund 1 KB statt des ganzen Ausschnitts */
+let ortZeit = {};
+async function frischeOrt() {
+  const o = offen?.art === 'ort' && orte.find(o => o.id === offen.id);
+  if (!o || o.quelle === 'bnetza_api') return;
+  if (Date.now() - quellenZeit > 10 * 6e4) ladeQuellen();
+  if (ortZeit.id === o.id && Date.now() - ortZeit.t < 5e4 || gebiete.some(g => Date.now() - g.t < 3e4 && g.b.contains([o.lat, o.lon]))) return;
+  ortZeit = { id: o.id, t: Date.now() };
+  try {
+    const s = await hole(`/ocpi/3.0/locations?${rahmen(L.latLngBounds([o.lat - .0002, o.lon - .0002], [o.lat + .0002, o.lon + .0002]))}&exclude_source_uid=bnetza_api&limit=${SEITE}`);
+    if (s.total_count > SEITE) return; // sehr großer Standort: kommt mit dem nächsten Ausschnitt
+    const l = s.items.map(ort).filter(x => x.evses.length).sort((a, b) => a.id - b.id); for (const x of l) live.set(x.id, x);
+    const neu = zusammen(l).find(x => x.id === o.id);
+    if (!neu) return;
+    orte = orte.map(x => x.id === neu.id ? neu : x); if (!uebersicht) zeichne();
+  } catch { /* alter Stand bleibt sichtbar, nächster Versuch in einer Minute */ }
+}
+// preise.json bringt die Preise mit. Fehlt ein neuer Tarif, holt die App ihn einzeln, bei vielen die ganze Liste (höchstens alle 3 Stunden).
+const versucht = new Set();
 async function ladePreise() {
-  const mit = await fetch('preise.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  preise = { ...mit, ...lies('preise', {}) }; preiseDa = true; zeichne(); fehlende();
+  const mit = await fetch('preise.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), extra = Object.fromEntries(Object.entries(lies('preise', {})).filter(([k]) => !(k in mit)));
+  merke('preise', extra); preise = { ...mit, ...extra }; preiseDa = true; zeichne(); fehlende();
 }
 async function fehlende() {
-  if (!preiseDa || Date.now() - nachgeladen < 30 * 6e4 || !orte.some(o => o.evses.some(e => e.anschluesse.some(a => a.tarife.some(t => !(t in preise)))))) return;
-  nachgeladen = Date.now();
+  if (!preiseDa) return;
+  const ids = [...new Set(orte.flatMap(o => o.evses.flatMap(e => e.anschluesse.flatMap(a => a.tarife))))].filter(t => !(t in preise) && !versucht.has(t));
+  if (!ids.length) return;
+  const viele = ids.length > 5;
+  if (viele && Date.now() - lies('tarifzeit', 0) < 3 * 36e5) return;
+  ids.forEach(t => versucht.add(t)); const neu = {};
+  const nimm = s => { for (const t of s.items) { const k = t.source + '|' + t.original_id; if (!(k in preise)) preise[k] = neu[k] = spontanpreis(t); } };
   try {
-    const neu = {};
-    for (let von = 0, gesamt = 1; von < gesamt; von += SEITE) {
-      const s = await hole(`/ocpi/3.0/tariffs?limit=${SEITE}&offset=${von}`);
-      gesamt = s.total_count;
-      for (const t of s.items) { const k = t.source + '|' + t.original_id; if (!(k in preise)) neu[k] = spontanpreis(t); }
-      Object.assign(preise, neu);
-    }
-    merke('preise', { ...lies('preise', {}), ...neu });
-  } catch { /* betroffene Säulen zeigen "kein Preis gemeldet", nächster Versuch in 30 Minuten */ }
-  zeichne();
+    if (viele) {
+      merke('tarifzeit', Date.now());
+      for (let von = 0, gesamt = 1; von < gesamt; von += SEITE) { const s = await hole(`/ocpi/3.0/tariffs?limit=${SEITE}&offset=${von}`); gesamt = s.total_count; nimm(s); }
+    } else for (const t of ids) nimm(await hole('/ocpi/3.0/tariffs?limit=5&original_id=' + encodeURIComponent(t.slice(t.indexOf('|') + 1))));
+  } catch { /* betroffene Säulen zeigen keinen Spontanpreis */ }
+  if (Object.keys(neu).length) { merke('preise', { ...lies('preise', {}), ...neu }); zeichne(); }
 }
-const ladeQuellen = () => hole('/v1/sources?limit=100').then(s => { quellen = Object.fromEntries(s.items.map(q => [q.uid, q])); if (offen?.art === 'ort') fuelleOrt(); }).catch(() => {});
+let quellenZeit = 0;
+const ladeQuellen = () => { quellenZeit = Date.now(); return hole('/v1/sources?limit=100').then(s => { quellen = Object.fromEntries(s.items.map(q => [q.uid, q])); if (offen?.art === 'ort') { fuelleOrt(); if (stufe === 'halb' && !inhalt.scrollTop) stelle('halb'); } }).catch(() => { quellenZeit = 0; }); };
 
 /* Bottom-Sheet: halb, voll, zu */
 const sheet = $('#sheet'), inhalt = $('#sheet-inhalt'), breit = matchMedia('(min-width: 800px), (orientation: landscape) and (max-height: 500px)');
@@ -228,7 +266,7 @@ const km = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLoca
 function zeigeOrt(id) {
   const alt = offen; oeffne({ art: 'ort', id }, 'halb'); fuelleOrt(); stelle('halb');
   if (alt?.id) marker.get(alt.id) && erneuere(alt.id);
-  erneuere(id); $('#sheet-titel').focus({ preventScroll: true });
+  erneuere(id); frischeOrt(); $('#sheet-titel').focus({ preventScroll: true });
   const o = orte.find(o => o.id === id), p = map.latLngToContainerPoint([o.lat, o.lon]);
   // Säule in den freien Teil der Karte rücken: unter die Suche, über bzw. neben das Sheet
   const oben = $('#oben').offsetHeight, unten = breit.matches ? innerHeight : innerHeight - hoehe() + y, rechts = innerWidth - (breit.matches ? sheet.offsetWidth + 16 : 0);
@@ -266,6 +304,7 @@ function fuelleOrt() {
 
 /* Liste */
 function fuelleListe() {
+  if (uebersicht) { $('#sheet-titel').textContent = 'Ladestandorte'; inhalt.innerHTML = '<div class="held"><p>Zoome näher heran, dann stehen hier die Säulen mit Preis und Status.</p></div>'; return; }
   const mitte = ich || { lat: map.getCenter().lat, lon: map.getCenter().lng }, b = map.getBounds();
   const l = orte.filter(o => b.contains([o.lat, o.lon])).map(o => ({ o, e: treffer(o, f), best: angeboteFuer(o)[0], m: meter(mitte, o) })).filter(x => x.e.length)
     .sort((a, c) => (sortierung === 'preis' ? (a.best?.v ?? 99) - (c.best?.v ?? 99) : 0) || a.m - c.m);
@@ -278,18 +317,23 @@ function fuelleListe() {
 }
 
 /* Ladekarten */
-function netzText(k) {
-  const gleich = new Map(); // Netze mit demselben Preis zusammenfassen
-  for (const alt of k.netz) {
-    const n = alt.neu && heute() >= alt.neu.ab ? { ...alt, ...alt.neu, ab: false } : alt, ab = n.ab ? 'ab ' : '';
-    const preis = n.ac && n.ac === n.dc && !n.dc50 && !n.hpc ? `AC und DC ${ab}${euro(n.ac)} €` : [n.ac && `AC ${ab}${euro(n.ac)} €`, n.dc && `DC ${ab}${n.dc50 ? euro(n.dc50) + '–' : ''}${euro(n.dc)}${n.hpc ? '–' + euro(n.hpc) : ''} €`].filter(Boolean).join(', ');
-    gleich.set(preis, [...(gleich.get(preis) || []), n.op.netz || n.op]);
-  }
-  return [...gleich].map(([preis, netze]) => `${preis} bei ${netze.join(', ')}`).join('\n');
+const aktuell = n => n.neu && heute() >= n.neu.ab ? { ...n, ...n.neu, ab: false } : n;
+/** Preistabelle einer Karte, je Zeile ein Anbieter */
+function netzTabelle(k) {
+  const z = k.netz.map(aktuell).map(n => [n.op.netz || n.op, n.ac && (n.ab ? 'ab ' : '') + euro(n.ac), n.dc && (n.ab ? 'ab ' : '') + (n.dc50 ? euro(n.dc50) + '–' : '') + euro(n.dc) + (n.hpc ? '–' + euro(n.hpc) : '')]);
+  return `<table><thead><tr><th scope="col">€ pro kWh</th><th scope="col">AC</th><th scope="col">DC</th></tr></thead><tbody>${z.map(([name, ac, dc]) => `<tr><th scope="row">${esc(name)}</th><td>${ac || '–'}</td><td>${dc || '–'}</td></tr>`).join('')}</tbody></table>`;
+}
+/** Regulärer DC-Preis. Das Netz steht nur dabei, wenn der Name der Karte es nicht schon nennt. */
+function hauptpreis(k) {
+  if (k.dc) return `DC ${euro(k.dc)} €`;
+  const n = aktuell(k.netz[0]), name = n.op.netz;
+  return `${n.dc ? 'DC' : 'AC'} ${n.ab ? 'ab ' : ''}${euro(n.dc || n.ac)} €${name && !(k.anbieter + k.name).includes(name) ? ' bei ' + name : ''}`;
 }
 function wahl(k) {
-  return `<label class="wahl"><input type="checkbox" value="${esc(k.id)}" ${gewaehlt.has(k.id) ? 'checked' : ''}><span><strong>${esc(k.name)}</strong><span class="leise">${esc(netzText(k))}${k.eigen ? '' : `<br>${k.gebuehr ? euro(k.gebuehr) + ' € im Monat' : 'Ohne Grundgebühr'}`}${k.hinweis ? '<br>' + esc(k.hinweis) : ''}</span></span>
-    ${k.eigen ? `<button type="button" class="weg" data-weg="${esc(k.id)}" aria-label="${esc(k.name)} entfernen">Entfernen</button>` : ''}</label>`;
+  const mehr = [k.fremd && `An anderen Säulen: ${k.fremd}`, !k.eigen && (k.gebuehr ? euro(k.gebuehr) + ' € im Monat' : 'Ohne Grundgebühr'), k.hinweis].filter(Boolean).join('\n');
+  return `<div class="wahl"><label><span><strong>${esc(k.name)}</strong><span class="leise">${esc(hauptpreis(k))}</span></span><input type="checkbox" value="${esc(k.id)}" ${gewaehlt.has(k.id) ? 'checked' : ''}></label>
+    <details><summary>Details<span class="nur-vorlesen"> zu ${esc(k.name)}</span></summary>${netzTabelle(k)}${mehr ? `<p class="leise">${esc(mehr)}</p>` : ''}</details>
+    ${k.eigen ? `<button type="button" class="weg" data-weg="${esc(k.id)}" aria-label="${esc(k.name)} entfernen">Entfernen</button>` : ''}</div>`;
 }
 function fuelleKarten() {
   $('#sheet-titel').textContent = 'Deine Ladekarten';
@@ -311,7 +355,7 @@ function kartenGeaendert() {
 const knopf = () => { const n = meineKarten().length; $('#meine span').textContent = n ? `${n} ${n === 1 ? 'Ladekarte' : 'Ladekarten'}` : 'Ladekarten wählen'; };
 const zeigeKarten = () => { oeffne({ art: 'karten' }, 'voll'); fuelleKarten(); $('#sheet-titel').focus({ preventScroll: true }); };
 $('#meine').onclick = zeigeKarten;
-$('#liste').onclick = () => { oeffne({ art: 'liste' }, 'halb'); fuelleListe(); $('#sheet-titel').focus({ preventScroll: true }); };
+$('#liste').onclick = () => { if (uebersicht && map.getZoom() > MITTEL) map.setZoom(NAH); oeffne({ art: 'liste' }, 'halb'); fuelleListe(); $('#sheet-titel').focus({ preventScroll: true }); };
 inhalt.addEventListener('change', e => {
   if (e.target.type !== 'checkbox') return;
   gewaehlt[e.target.checked ? 'add' : 'delete'](e.target.value); kartenGeaendert();
@@ -335,7 +379,9 @@ inhalt.addEventListener('click', e => {
 
 /* Filter, Suche, Standort */
 function betreiberListe() {
-  const namen = new Set(orte.map(o => o.betreiber)); if (f.betreiber) namen.add(f.betreiber);
+  // In der Übersicht nur die häufigsten, sonst wird die Auswahl unbrauchbar lang
+  const zahl = new Map(); for (const o of uebersicht ? punkte : orte) zahl.set(o.betreiber, (zahl.get(o.betreiber) || 0) + 1);
+  const namen = new Set([...zahl].sort((a, b) => b[1] - a[1]).slice(0, 150).map(([n]) => n)); if (f.betreiber) namen.add(f.betreiber);
   $('#betreiber').innerHTML = '<option value="">Alle Betreiber</option>' + [...namen].sort((a, b) => a.localeCompare(b, 'de')).map(b => `<option>${esc(b)}</option>`).join('');
   $('#betreiber').value = f.betreiber || '';
 }
@@ -344,17 +390,21 @@ function filterStand() {
   $('#frei').setAttribute('aria-pressed', !!f.frei); $('#kw').value = f.kw || 0;
   $('#kw').classList.toggle('an', !!f.kw); $('#betreiber').classList.toggle('an', !!f.betreiber);
 }
-function filterNeu() { merke('filter', f); filterStand(); zeichne(); if (orte.length) melde(marker.size ? '' : 'Keine Säule passt zu Deinen Filtern.'); }
+function filterNeu() { merke('filter', f); filterStand(); zeichne(); if (uebersicht && f.frei) melde('Freie Säulen siehst Du, wenn Du näher heranzoomst.'); else if (uebersicht || orte.length) melde(marker.size ? '' : 'Keine Säule passt zu Deinen Filtern.'); }
 document.querySelectorAll('[data-typ]').forEach(b => { b.onclick = () => { f.typ = f.typ === b.dataset.typ ? '' : b.dataset.typ; filterNeu(); }; });
 $('#frei').onclick = () => { f.frei = !f.frei; filterNeu(); };
 $('#kw').onchange = e => { f.kw = +e.target.value; filterNeu(); };
 $('#betreiber').onchange = e => { f.betreiber = e.target.value; filterNeu(); };
+const gesucht = new Map();
 $('#suche').onsubmit = async e => {
   e.preventDefault(); const q = $('#ort').value.trim(); if (!q) return;
   try {
-    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=de&accept-language=de&q=' + encodeURIComponent(q));
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const [t] = await r.json(); if (!t) { melde('Ort nicht gefunden. Versuche es mit Postleitzahl oder Straße und Stadt.', 6000); return; }
+    if (!gesucht.has(q)) {
+      const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=de&accept-language=de&q=' + encodeURIComponent(q));
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      gesucht.set(q, await r.json());
+    }
+    const [t] = gesucht.get(q); if (!t) { melde('Ort nicht gefunden. Versuche es mit Postleitzahl oder Straße und Stadt.', 6000); return; }
     $('#ort').blur(); if (offen) schliesse(); map.setView([+t.lat, +t.lon], 14);
   } catch { melde('Die Ortssuche ist gerade nicht erreichbar.', 6000); }
 };
@@ -375,10 +425,10 @@ map.on('moveend', () => {
   const c = map.getCenter(); merke('ansicht', { lat: c.lat, lon: c.lng, z: map.getZoom() });
   clearTimeout(ruhe); ruhe = setTimeout(() => { lade(); if (offen?.art === 'liste') fuelleListe(); }, 350);
 });
-const auffrischen = () => { if (!document.hidden && !laeuft && map.getZoom() >= MIN_ZOOM) { lade(true); ladeQuellen(); } };
+const auffrischen = () => { if (document.hidden || laeuft || uebersicht && !fehler) return; frischeOrt(); lade(true); };
 setInterval(auffrischen, 60000);
 document.addEventListener('visibilitychange', auffrischen); addEventListener('online', auffrischen);
 
 if (history.state?.sheet) history.replaceState(null, '');
-filterStand(); knopf(); ladePreise(); lade(); ladeQuellen();
+filterStand(); knopf(); ladePreise(); lade();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

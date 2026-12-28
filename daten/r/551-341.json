@@ -1,0 +1,23 @@
+[
+["183202","SachsenEnergie AG","Am Markt 7Z, 01896 Pulsnitz",51.18195,14.01256,0,[[2,[[0,"Typ 2",22]]]]],
+["183217","SachsenEnergie AG","Markt 20, 01936 Königsbrück",51.26388,13.90258,0,[[2,[[0,"Typ 2",22]]]]],
+["183367","SachsenEnergie AG","Am Bahnhof 1Y, 01936 Laußnitz",51.24777,13.87918,0,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["216413","vigoris Handels GmbH","Brackenweg 5, 01936 Schwepnitz",51.33037,13.96385,0,[[2,[[0,"Typ 2",22]]]]],
+["216414","vigoris Handels GmbH","Gartenstraße 29g, 01458 Ottendorf-Okrilla",51.18063,13.82085,0,[[2,[[0,"Typ 2",22]]]]],
+["216501","HSI-Schmorkau","Dresdner Str. 1a, 01936 Neukirch",51.29781,13.9136,1,[[1,[[0,"Typ 2",22],[0,"Typ 2",22]]]]],
+["220300","BP Europa SE","Königsbrücker Straße 25, 01561 Schönfeld",51.29542,13.73006,2,[[6,[[1,"CCS",300]]]]],
+["246752","Autohaus Elitzsch GmbH","Riesstraße 2, 01471 Radeburg",51.20275,13.73053,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["246789","Autohaus Franke GmbH & Co.KG","Kamenzer Str. 10, 01896 Pulsnitz",51.18981,14.01687,0,[[1,[[1,"CCS",22]]],[1,[[0,"Typ 2",11]]]]],
+["246859","Autohaus Hörig GmbH","Birkenweg 3, 01936 Königsbrück",51.25663,13.88858,0,[[1,[[0,"Typ 2",11]]]]],
+["259576","Arbeitsschutz Brandschutz Menzel","Querweg 2, 01561 Thiendorf",51.2575,13.77279,0,[[1,[[0,"Typ 2",11],[0,"Schuko",4]]]]],
+["261249","ALDI Nord Deutschland Stiftung & Co. KG","Großenhainer Str. 39a, 01471 Radeburg",51.21731,13.71742,3,[[2,[[1,"CCS",50]]]]],
+["261433","Hotel & Restaurant Waldblick GmbH","Königsbrücker Str 119, 01896 Pulsnitz",51.19862,14.00563,0,[[2,[[0,"Typ 2",22]]]]],
+["265473","Netto Marken-Discount Stiftung & Co. KG","Weixdorfer Str. 1, 01458 Ottendorf-Okrilla",51.18114,13.78552,2,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",50]]]]],
+["267838","ALDI Nord Deutschland Stiftung & Co. KG","Großenhainer Str. 39a, 01471 Radeburg",51.2174,13.718,3,[[6,[[1,"CCS",50]]]]],
+["279107","BP Europa SE","Radeberger Str. 18, 01471 Radeburg",51.21388,13.73071,2,[[6,[[1,"CCS",400]]]]],
+["302742","amperio GmbH","Pfälzer Allee 2, 01471 Radeburg",51.20416,13.73718,2,[[2,[[1,"CCS",300]]]]],
+["388221","SachsenEnergie AG","Am Fiebig 1, 01561 Thiendorf",51.29612,13.73614,3,[[2,[[1,"CCS",400]]]]],
+["388223","SachsenEnergie AG","Am Fiebig 1, 01561 Thiendorf",51.29597,13.73592,3,[[2,[[1,"CCS",400]]]]],
+["391312","Jan Scheller","Hausdorfer Str. 3, 02994 Bernsdorf",51.34808,14.02432,2,[[1,[[0,"Typ 2",11]]]]],
+["405286","Zahnärzte Stille MVZ GmbH","Dresdner Str. 25, 01458 Ottendorf-Okrilla",51.18192,13.82859,2,[[1,[[0,"Typ 2",11]]]]]
+]

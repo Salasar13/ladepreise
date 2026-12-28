@@ -1,0 +1,23 @@
+[
+["190077","Avacon AG","Markt 13, 39240 Calbe",51.90295,11.77598,0,[[6,[[0,"Typ 2",22]]]]],
+["219790","BP Europa SE","Am Heidfuchsberg 1, 39240 Staßfurt",51.89635,11.69181,2,[[3,[[1,"CCS",300]]],[2,[[1,"CCS",300],[1,"CHAdeMO",300]]],[1,[[1,"CHAdeMO",300],[1,"CCS",300]]]]],
+["223460","Pluq Assets BV","Friedrichstr. 98, 39218 Schönebeck",52.01406,11.73412,0,[[2,[[0,"Typ 2",22]]]]],
+["227618","Stadtwerke Schönebeck GmbH","Dr.-Tolberg-Straße 33, 39218 Schönebeck",52.00145,11.72709,0,[[2,[[0,"Typ 2",22],[0,"Typ 2",22]]]]],
+["227619","Stadtwerke Schönebeck GmbH","Breiteweg 11, 39218 Schönebeck (Elbe)",52.01991,11.73897,1,[[2,[[0,"Typ 2",22]]]]],
+["232575","Burchard Führer GmbH","Magdeburger Str. 1, 39218 Schönebeck (Elbe)",51.99969,11.71873,1,[[1,[[0,"Typ 2",22],[0,"Typ 2",22]]]]],
+["234037","Stadt Nienburg (Saale)","Johannistr., 06429 Nienburg (Saale)",51.83632,11.76613,0,[[2,[[0,"Typ 2",22]]]]],
+["236896","Greenline - alternative energien GmbH","Magdeburger Str. 161, 39218 Schönebeck (Elbe)",52.01502,11.71295,2,[[2,[[1,"CCS",75]]]]],
+["238123","Energie Mittelsachsen GmbH","Karl-Marx-Str. 17, 39240 Calbe (Saale)",51.91603,11.78412,3,[[2,[[0,"Typ 2",11]]]]],
+["238125","Energie Mittelsachsen GmbH","Große Mühlenbreite 16, 39240 Calbe (Saale)",51.90203,11.76142,3,[[2,[[0,"Typ 2",11]]]]],
+["238129","Energie Mittelsachsen GmbH","Karl-Marx-Str. 39, 39240 Calbe (Saale)",51.91316,11.77987,3,[[2,[[0,"Typ 2",11]]]]],
+["238132","Energie Mittelsachsen GmbH","Breite Str. 2, 39249 Barby",51.96499,11.88983,3,[[2,[[0,"Typ 2",22]]]]],
+["239014","Otto Blötz GmbH & Co.KG","Am Stremsgraben 14, 39218 Schönebeck",52,11.73,0,[[2,[[0,"Typ 2",22],[0,"Typ 2",22]]]]],
+["246653","Autocenter Gottschalk GmbH & Co. KG","Magdeburger Str. 222, 39218 Schönebeck (Elbe)",52.01613,11.71268,0,[[2,[[0,"Typ 2",11]]]]],
+["248138","Vattenfall Smarter Living GmbH","Am Stadtfeld 4b, 39218 Schönebeck (Elbe)",52.01372,11.72872,2,[[2,[[1,"CCS",180]]]]],
+["259216","Gemeinnützige Schönebecker Wohnungsbau-Genossenschaft e.G.","Karl-Liebknecht-Straße 26, 39218 Schönebeck",52.01643,11.72293,0,[[2,[[0,"Typ 2",22]]]]],
+["301214","Technische Werke Staßfurt GmbH","Am Heidfuchsberg 2, 39443 Staßfurt",51.89683,11.69264,3,[[2,[[1,"CCS",200]]]]],
+["302857","ALDI Nord Deutschland Stiftung & Co. KG","Ziegeleistr. 16, 39240 Calbe (Saale)",51.912,11.7751,3,[[2,[[1,"CCS",50]]]]],
+["313554","Energie Mittelsachsen GmbH","Eggersdorfer Str., 39218 Schönebeck (Elbe)",51.99753,11.72145,3,[[2,[[1,"CCS",50]]]]],
+["385982","Energie Mittelsachsen GmbH","Eggersdorfer Str. 19, 39218 Schönebeck (Elbe)",51.99754,11.72144,1,[[2,[[0,"Typ 2",22]]]]],
+["400714","Michel Schlien","Bahnhof 2, 06429 Nienburg (Saale)",51.86419,11.68429,1,[[1,[[0,"Typ 2",11]]]]]
+]

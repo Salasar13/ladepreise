@@ -1,0 +1,10 @@
+[
+["203158","WEMAG AG","Am Mühlentor 12, 19417 Warin",53.80036,11.70295,0,[[2,[[0,"Typ 2",22]]]]],
+["213392","WEMAG AG","Gamehl, 23970 Benz",53.91847,11.61731,1,[[2,[[0,"Typ 2",11]]]]],
+["219636","BP Europa SE","A20 Raststätte Glasin Fuchsberg Nord 1, 23992 Glasin",53.91078,11.75857,0,[[3,[[1,"CCS",300]]],[2,[[1,"CCS",300],[1,"CHAdeMO",300]]],[1,[[1,"CHAdeMO",300],[1,"CCS",300]]]]],
+["219637","BP Europa SE","A20 Raststätte Glasin Fuchsberg Süd 1, 23992 Glasin",53.90898,11.75674,0,[[3,[[1,"CCS",300]]],[3,[[1,"CCS",300],[1,"CHAdeMO",300]]]]],
+["235644","Seehotel am Neuklostersee (Seehotel Nalbach OHG)","Seestraße 1, 23992 Nakenstorf",53.84944,11.68396,0,[[2,[[0,"Typ 2",22]]]]],
+["386002","Wirelane Public 1 GmbH","Straße der Freundschaft 4, 23992 Neukloster",53.86553,11.68611,2,[[2,[[0,"Typ 2",22]]]]],
+["386985","Wirelane Public 1 GmbH","Fliederweg 1, 23992 Neukloster",53.86581,11.69756,2,[[2,[[0,"Typ 2",22]]]]],
+["386986","On Charge GmbH","Alte Gärtnerei 1a, 23992 Neukloster",53.86183,11.69281,2,[[2,[[0,"Typ 2",22]]]]]
+]

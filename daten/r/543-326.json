@@ -1,0 +1,23 @@
+[
+["208780","GP Joule Connect GmbH","Ehlers Kamp 11, 23769 Fehmarn",54.44576,11.1792,2,[[8,[[1,"CCS",150]]]]],
+["209079","HanseWerk AG","Osterstraße 39, 23769 Fehmarn",54.43816,11.19999,0,[[2,[[0,"Typ 2",22]]]]],
+["209080","HanseWerk AG","Bahnhofstraße 30, 23769 Fehmarn",54.44046,11.19412,0,[[2,[[0,"Typ 2",22]]]]],
+["209090","HanseWerk AG","Mühlenstraße 6, 23769 Fehmarn",54.43809,11.19337,0,[[2,[[0,"Typ 2",22]]]]],
+["230961","CLEVER A/S","Mummendorfer Weg 7, 23769 Burg auf Fehmarn",54.44306,11.17843,0,[[1,[[0,"Typ 2",43]]],[1,[[1,"CHAdeMO",50]]],[1,[[1,"CCS",50]]]]],
+["237890","Riechey Freizeitanlagen GmbH & Co KG","Wulfener Hals Weg 100, 23769 Fehmarn",54.4075,11.17434,0,[[2,[[1,"CCS",50]]],[6,[[0,"Typ 2",22]]]]],
+["242207","Peter F. Butenschön","Am Binnensee 68, 23769 Fehmarn",54.42073,11.19609,0,[[2,[[0,"Typ 2",11]]]]],
+["244321","Krausen GmbH & Co. KG","Flüggerteich 1, 23769 Fehmarn",54.45277,11.01216,0,[[2,[[0,"Typ 2",22]]]]],
+["247442","Heinrich Berg e.K.","Wendstraße 19, 23774 Heiligenhafen",54.37115,10.98076,0,[[1,[[0,"Typ 2",11]]],[1,[[1,"CCS",22]]]]],
+["252256","Bretterbude GmbH & Co. KG","Seepromenade 4, 23774 Heiligenhafen",54.37976,10.97941,0,[[2,[[0,"Typ 2",22]]]]],
+["252851","Großenbrode Tourismus Service und Grundstücks GmbH & Co. KG","Teichstr. 12, 23775 Großenbrode",54.37292,11.08546,0,[[1,[[0,"Typ 2",22]]]]],
+["253618","E.ON Drive Germany GmbH","Osterstraße 45 - 50, 23769 Fehmarn",54.43818,11.2,0,[[2,[[0,"Typ 2",22]]]]],
+["253744","E.ON Drive Germany GmbH","Mühlenstrasse 6, 23769 Fehmarn",54.44039,11.19432,0,[[4,[[0,"Typ 2",22]]]]],
+["253907","E.ON Drive Germany GmbH","Neuer Skandinavienkai 1, 23769 Puttgarden",54.50369,11.22529,2,[[1,[[0,"Typ 2",43]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["263600","Kristina Rahlff","Neuhof 1, 23769 Fehmarn",54.45257,11.08515,3,[[4,[[0,"Typ 2",22]]]]],
+["267797","ALDI Nord Deutschland Stiftung & Co. KG","Ehlers Kamp 8, 23769 Fehmarn",54.4447,11.1826,3,[[2,[[1,"CCS",50]]]]],
+["293178","Pluq Assets BV","Am Markt 21, 23769 Fehmarn",54.44015,11.19832,1,[[2,[[0,"Typ 2",22]]]]],
+["340248","Westfalen AG & Co. KG","Wallnau 1, 23769 Fehmarn",54.48734,11.01881,3,[[1,[[0,"Typ 2",11]]]]],
+["348097","HVB-Heiligenhafener Verkehrsbetriebe GmbH & Co. KG","Am Jachthafen 4A, 23774 Heiligenhafen",54.3742,10.9841,3,[[4,[[0,"Typ 2",22]]]]],
+["348098","HVB-Heiligenhafener Verkehrsbetriebe GmbH & Co. KG","Steinwarder 1003, 23774 Heiligenhafen",54.3796,10.9767,3,[[4,[[0,"Typ 2",22]]]]],
+["388022","Pluq Assets BV","Zur Strandpromenade 1, 23769 Fehmarn",54.41216,11.21177,1,[[6,[[0,"Typ 2",22]]]]]
+]

@@ -1,0 +1,13 @@
+[
+["211957","Thüga Energie GmbH","Johann-Georg-Fahr-Straße 9, 78244 Gottmadingen",47.73675,8.77355,0,[[2,[[0,"Typ 2",22]]]]],
+["211964","Thüga Energie GmbH","Hauptstraße 7, 78262 Gailingen",47.69701,8.75416,0,[[1,[[0,"Typ 2",22]]],[1,[[1,"CCS",50],[1,"CHAdeMO",50]]]]],
+["218360","e-jIn GmbH","Industriestr. 8, 79807 Lottstetten",47.63391,8.5812,3,[[2,[[1,"CCS",220]]]]],
+["246679","Autohaus Amann GmbH","Bundesstraße 14, 79780 Stühlingen",47.74855,8.45487,0,[[1,[[1,"CCS",22]]],[1,[[0,"Typ 2",11]]]]],
+["252600","Energieversorgung Klettgau-Rheintal GmbH & Co. KG","Hombergstr. 2, 79798 Jestetten",47.65081,8.56793,0,[[2,[[0,"Typ 2",11]]]]],
+["252602","Energieversorgung Klettgau-Rheintal GmbH & Co. KG","Industriestr. 2, 79801 Hohentengen am Hochrhein",47.57284,8.44516,0,[[2,[[0,"Schuko",4],[0,"Typ 2",11]]]]],
+["252603","Energieversorgung Klettgau-Rheintal GmbH & Co. KG","Rathausplatz 1, 79807 Lottstetten",47.62722,8.57189,0,[[1,[[0,"Schuko",4],[0,"Typ 2",11]]],[1,[[0,"Typ 2",11],[0,"Schuko",4]]]]],
+["268109","Thüga Energie GmbH","Hardstr. 16, 78244 Gottmadingen",47.73354,8.78441,1,[[2,[[0,"Typ 2",22]]]]],
+["303242","Energieversorgung Klettgau-Rheintal GmbH & Co. KG","Bahnhofstr. 2, 79798 Jestetten",47.65203,8.57115,1,[[2,[[0,"Typ 2",22]]]]],
+["384619","ALDI SÜD Immobilienverwaltungs-SE & Co. oHG","Schaffhauser Str. 29, 79798 Jestetten",47.65384,8.57385,2,[[2,[[1,"CCS",200]]]]],
+["384621","ALDI SÜD Immobilienverwaltungs-SE & Co. oHG","Schaffhauser Str. 29, 79798 Jestetten",47.65374,8.5743,2,[[3,[[1,"CCS",200]]]]]
+]

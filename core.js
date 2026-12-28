@@ -59,6 +59,21 @@ export function meter(a, b) {
 export const ohneDubletten = (live, register) =>
   register.filter(r => !live.some(l => l.evses.length === r.evses.length && Math.abs(l.lat - r.lat) < .001 && meter(l, r) < 30));
 
+/** Manche Betreiber melden jeden Ladepunkt als eigenen Standort: gleiche Stelle und gleicher Betreiber werden ein Standort */
+export function zusammen(orte) {
+  const g = new Map();
+  for (const o of orte) {
+    const k = `${o.betreiber}|${o.lat.toFixed(4)}|${o.lon.toFixed(4)}`, da = g.get(k);
+    g.set(k, da ? { ...da, evses: [...da.evses, ...o.evses], karteZahlbar: da.karteZahlbar || o.karteZahlbar } : o);
+  }
+  return [...g.values()];
+}
+/** Live-Standorte und dazu die Registereinträge, die live nicht vorkommen */
+export function standorte(live, register) {
+  const l = zusammen(live);
+  return [...l, ...ohneDubletten(l, zusammen(ohneDubletten(live, register)))];
+}
+
 const passt = (a, f) => (!f.typ || a.typ === f.typ) && a.kw >= (f.kw || 0);
 
 /** Ladepunkte des Standorts, die zum Filter passen */
@@ -94,4 +109,61 @@ export function zaehle(evses) {
   const z = { frei: 0, belegt: 0, defekt: 0, unbekannt: 0 };
   for (const e of evses) z[e.status]++;
   return z;
+}
+
+/* Mitgelieferte Standorte (daten/, erzeugt von scripts/standorte.mjs) */
+/** Kachelnummer im üblichen Karten-Raster (Web Mercator) */
+export function kachelXY(lat, lon, z) {
+  const n = 2 ** z, r = lat * Math.PI / 180;
+  return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.asinh(Math.tan(r)) / Math.PI) / 2 * n)];
+}
+export const kachelNr = (o, z) => kachelXY(o.lat, o.lon, z).join('-');
+
+/** Grobes Rechteck um Deutschland, sortiert falsch gemeldete Koordinaten aus */
+export const imLand = o => o.lat > 47.2 && o.lat < 55.1 && o.lon > 5.8 && o.lon < 15.1;
+
+/** Registereintrag kompakt: gleiche Ladepunkte zusammengefasst, Adresse und Betreiber im Klartext */
+export function packeOrt(o) {
+  const g = new Map();
+  for (const e of o.evses) { const k = JSON.stringify(e.anschluesse.map(a => [a.typ === 'DC' ? 1 : 0, a.stecker, a.kw])); g.set(k, (g.get(k) || 0) + 1); }
+  return [o.id, o.op, o.adresse, +o.lat.toFixed(5), +o.lon.toFixed(5), (o.immerOffen ? 1 : 0) + (o.karteZahlbar ? 2 : 0), [...g].map(([k, n]) => [n, JSON.parse(k)])];
+}
+export const entpackeOrt = ([id, op, adresse, lat, lon, merkmale, punkte]) => ({
+  id, op, betreiber: BETREIBER[op] || op || 'Unbekannter Betreiber', name: '', quelle: 'bnetza_api', adresse, lat, lon, immerOffen: !!(merkmale & 1), karteZahlbar: !!(merkmale & 2),
+  evses: punkte.flatMap(([n, a]) => Array.from({ length: n }, () => ({ status: 'unbekannt', anschluesse: a.map(([dc, stecker, kw]) => ({ typ: dc ? 'DC' : 'AC', kw, stecker, tarife: [] })) }))),
+});
+
+/** Übersicht: je Standort fünf Zahlen, Koordinaten als Abstand zum Vorgänger (rund 10 m genau) */
+export function packeUebersicht(orte) {
+  const op = [], nr = new Map(), d = []; let x = 0, y = 0;
+  const zeilen = orte.map(o => {
+    if (!nr.has(o.betreiber)) { nr.set(o.betreiber, op.length); op.push(o.betreiber); }
+    const kw = t => Math.max(0, ...o.evses.flatMap(e => e.anschluesse.filter(a => a.typ === t).map(a => a.kw || 1)));
+    return [Math.round(o.lat * 1e4), Math.round(o.lon * 1e4), nr.get(o.betreiber), kw('AC'), kw('DC')];
+  }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  for (const [a, b, ...rest] of zeilen) { d.push(a - x, b - y, ...rest); x = a; y = b; }
+  return { op, d };
+}
+export function entpackeUebersicht({ op, d }) {
+  const l = []; let x = 0, y = 0;
+  for (let i = 0; i < d.length; i += 5) { x += d[i]; y += d[i + 1]; l.push({ lat: x / 1e4, lon: y / 1e4, betreiber: op[d[i + 2]], ac: d[i + 3], dc: d[i + 4] }); }
+  return l;
+}
+export const trefferUebersicht = (o, f) => (!f.betreiber || o.betreiber.toLowerCase().includes(f.betreiber.toLowerCase())) &&
+  (f.typ === 'AC' ? o.ac : f.typ === 'DC' ? o.dc : Math.max(o.ac, o.dc)) >= Math.max(1, f.kw || 0);
+
+/** Fasst Punkte zusammen, die in dasselbe Feld fallen. pos liefert Bildschirmkoordinaten. */
+export function haufen(orte, pos, feld = 76) {
+  const g = new Map();
+  for (const o of orte) {
+    const p = pos(o), k = `${Math.floor(p.x / feld)},${Math.floor(p.y / feld)}`, h = g.get(k) || { n: 0, lat: 0, lon: 0, x: 0, y: 0 };
+    h.n++; h.lat += o.lat; h.lon += o.lon; h.x += p.x; h.y += p.y; g.set(k, h);
+  }
+  // Der größere Haufen schluckt Nachbarn, die er sonst überdecken würde
+  const l = [];
+  for (const h of [...g.values()].map(h => ({ n: h.n, lat: h.lat / h.n, lon: h.lon / h.n, x: h.x / h.n, y: h.y / h.n })).sort((a, b) => b.n - a.n)) {
+    const nah = l.find(q => Math.hypot(q.x - h.x, q.y - h.y) < 60);
+    if (nah) nah.n += h.n; else l.push(h);
+  }
+  return l.map(({ n, lat, lon }) => ({ n, lat, lon }));
 }
