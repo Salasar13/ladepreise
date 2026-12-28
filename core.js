@@ -69,7 +69,7 @@ export function kartenpreis(karte, op, typ, kw, heute) {
   const n = karte.netz.find(n => typeof n.op === 'string' ? n.op && op.toLowerCase().includes(n.op.toLowerCase()) : n.op.test(op));
   if (!n) return null;
   const p = n.neu && heute >= n.neu.ab ? { ...n, ...n.neu, ab: false } : n;
-  const v = typ === 'AC' ? p.ac : kw <= 50 && p.dc50 ? p.dc50 : p.dc;
+  const v = typ === 'AC' ? p.ac : kw >= 150 && p.hpc ? p.hpc : kw <= 50 && p.dc50 ? p.dc50 : p.dc;
   return v ? { v, min: v, ab: n.ab, plus: n.plus } : null;
 }
 

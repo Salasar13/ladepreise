@@ -1,12 +1,17 @@
 // Tarife von Ladekarten: Preise in €/kWh inkl. MwSt., nur was die Quellen als festen Preis oder "ab"-Preis nennen.
-// Quellen: ADAC-Marktübersicht (Stand 15.12.2026), IONITY und EWE Go (abgerufen 28.12.2026). Pflege: Werte hier ändern, STAND anpassen.
-// netz: Preise an Säulen dieser Betreiber. dc50 = DC bis 50 kW. ab = Mindestpreis, einzelne Standorte können teurer sein.
+// Quellen: ADAC-Marktübersicht (15.12.2026), IONITY, EWE Go, Lidl, Kaufland, Vattenfall, Maingau, electrive zu Aral (abgerufen 28.12.2026). Pflege: Werte hier ändern, STAND anpassen.
+// netz: Preise an Säulen dieser Betreiber. dc50 = DC bis 50 kW, hpc = DC ab 150 kW. neu = angekündigter Preis ab Datum. ab = Mindestpreis, einzelne Standorte können teurer sein.
 // fremd: Angabe für andere Säulen. Ob eine Säule die Karte annimmt, steht in keiner offenen Quelle.
-export const STAND = '15.12.2026';
+export const STAND = '28.12.2026';
 
 const netz = (name, muster) => Object.assign(muster, { netz: name });
 const ENBW = netz('EnBW', /^EnBW( mobility\+.*| AG.*)?$/i), ARAL = netz('Aral pulse', /^Aral\b/i), ALLEGO = netz('Allego', /^Allego\b/i), EON = netz('E.ON Drive', /^E\.ON Drive\b/i),
-  ENTEGA = netz('Entega', /^ENTEGA\b/i), EWE = netz('EWE Go', /^(DE\*EWE|EWE Go\b)/i), FASTNED = netz('Fastned', /^Fastned\b/i), IONITY = netz('IONITY', /^IONITY\b/i), SHELL = netz('Shell', /^Shell\b/i);
+  ENTEGA = netz('Entega', /^ENTEGA\b/i), EWE = netz('EWE Go', /^(DE\*EWE|EWE Go\b)/i), FASTNED = netz('Fastned', /^Fastned\b/i), IONITY = netz('IONITY', /^IONITY\b/i), SHELL = netz('Shell', /^Shell\b/i),
+  LIDL = netz('Lidl', /^Lidl\b/i), KAUFLAND = netz('Kaufland', /^Kaufland\b/i), VATTENFALL = netz('Vattenfall', /^Vattenfall\b/i), JET = netz('JET', /^JET Tankstellen\b/i),
+  BERLIN = netz('Berliner Stadtwerke', /^Berliner Stadtwerke\b/i);
+const MAINGAU_HOCH = [ALLEGO, ENBW, EON, EWE, FASTNED].map(op => ({ op, ac: .82, dc: .82 }));
+const MAINGAU_NIEDRIG = [BERLIN, JET, KAUFLAND, LIDL, VATTENFALL];
+const MAINGAU_STAND = 'Bei langem Stehen 0,10 €/Min. zusätzlich (AC ab 180, DC ab 45 Min.)';
 
 export const TARIFE = [
   { id: 'adac', anbieter: 'ADAC', name: 'ADAC e-Charge', gebuehr: 0, hinweis: 'Nur für ADAC-Mitglieder',
@@ -14,9 +19,9 @@ export const TARIFE = [
   { id: 'allego-smart', anbieter: 'Allego', name: 'Allego Smart', gebuehr: 0, netz: [{ op: ALLEGO, dc: .59 }] },
   { id: 'allego-plus', anbieter: 'Allego', name: 'Allego Plus', gebuehr: 9.99, netz: [{ op: ALLEGO, dc: .39 }] },
   { id: 'aral-klassik', anbieter: 'Aral pulse', name: 'Aral Klassik', gebuehr: 0,
-    netz: [{ op: ARAL, ac: .47, dc50: .52, dc: .62 }], fremd: 'AC 0,59 €, DC 0,79 €' },
+    netz: [{ op: ARAL, ac: .47, dc50: .52, dc: .62, neu: { ab: '2027-01-01', ac: .44, dc50: .49, dc: .59 } }], fremd: 'AC 0,59 €, DC 0,79 €' },
   { id: 'aral-extra', anbieter: 'Aral pulse', name: 'Aral Extra', gebuehr: 2.99,
-    netz: [{ op: ARAL, ac: .41, dc50: .46, dc: .54 }], fremd: 'AC 0,59 €, DC 0,79 €' },
+    netz: [{ op: ARAL, ac: .41, dc50: .46, dc: .54, neu: { ab: '2027-01-01', ac: .38, dc50: .43, dc: .51 } }], fremd: 'AC 0,59 €, DC 0,79 €' },
   { id: 'bmw-flex-ionity', anbieter: 'BMW Charging', name: 'BMW Flex + IONITY Plus', gebuehr: 5.99, netz: [{ op: IONITY, dc: .45 }], fremd: 'variabel' },
   { id: 'bmw-active-ionity', anbieter: 'BMW Charging', name: 'BMW Active + IONITY Plus', gebuehr: 10.98, netz: [{ op: IONITY, dc: .45 }],
     fremd: 'Partnernetz AC 0,39 €, DC 0,49 €, sonst variabel' },
@@ -35,10 +40,19 @@ export const TARIFE = [
   { id: 'ionity-go', anbieter: 'IONITY', name: 'IONITY Go', gebuehr: 0, netz: [{ op: IONITY, dc: .68, ab: true }] },
   { id: 'ionity-motion', anbieter: 'IONITY', name: 'IONITY Motion', gebuehr: 5.99, netz: [{ op: IONITY, dc: .51, ab: true }] },
   { id: 'ionity-power', anbieter: 'IONITY', name: 'IONITY Power', gebuehr: 11.99, netz: [{ op: IONITY, dc: .41, ab: true }] },
+  { id: 'kaufland', anbieter: 'Kaufland', name: 'Kaufland-App', gebuehr: 0, hinweis: 'Nur mit Kaufland Pay in der App',
+    netz: [{ op: KAUFLAND, ac: .29, dc: .44, hpc: .47, neu: { ab: '2027-01-01', ac: .27, dc: .42, hpc: .45 } }] },
+  { id: 'lidl', anbieter: 'Lidl', name: 'Lidl Plus', gebuehr: 0, hinweis: 'Nur mit Lidl Pay in der App',
+    netz: [{ op: LIDL, ac: .29, dc: .44, hpc: .47, neu: { ab: '2027-01-01', ac: .27, dc: .42, hpc: .45 } }] },
+  { id: 'maingau', anbieter: 'Maingau', name: 'Maingau Autostrom', gebuehr: 0, hinweis: MAINGAU_STAND, fremd: '0,72 €',
+    netz: [{ op: IONITY, dc: .59, neu: { ab: '2027-01-15', dc: .62 } }, ...MAINGAU_NIEDRIG.map(op => ({ op, ac: .52, dc: .62 })), { op: ARAL, ac: .72, dc: .72 }, ...MAINGAU_HOCH] },
+  { id: 'maingau-vorteil', anbieter: 'Maingau', name: 'Maingau Vorteil', gebuehr: 0, hinweis: 'Nur mit Maingau-Energievertrag. ' + MAINGAU_STAND, fremd: '0,62 €',
+    netz: [{ op: IONITY, dc: .49, neu: { ab: '2027-01-15', dc: .52 } }, ...MAINGAU_NIEDRIG.map(op => ({ op, ac: .42, dc: .52 })), { op: ARAL, ac: .62, dc: .62 }, ...MAINGAU_HOCH] },
   { id: 'mb-m', anbieter: 'Mercedes-Benz', name: 'MB.CHARGE M', gebuehr: 4.9, netz: [{ op: IONITY, dc: .49 }], fremd: 'Partner 0,55 €, sonst variabel' },
   { id: 'mb-l', anbieter: 'Mercedes-Benz', name: 'MB.CHARGE L', gebuehr: 9.9, netz: [{ op: IONITY, dc: .44 }], fremd: 'Partner 0,49 €, sonst variabel' },
   { id: 'shell-basic', anbieter: 'Shell Recharge', name: 'Shell Basic', gebuehr: 0, hinweis: 'Zusätzlich 0,35 € je Ladevorgang',
     netz: [{ op: SHELL, ac: .52, dc: .52, ab: true, plus: true }], fremd: 'AC ab 0,54 €, DC ab 0,74 €' },
   { id: 'shell-edeal', anbieter: 'Shell Recharge', name: 'Shell e-Deal', gebuehr: 5.99,
     netz: [{ op: SHELL, ac: .39, dc: .39, ab: true }], fremd: 'AC ab 0,54 €, DC ab 0,74 €' },
+  { id: 'vattenfall', anbieter: 'Vattenfall', name: 'Vattenfall InCharge', gebuehr: 0, hinweis: 'DC je nach Standort 0,44 oder 0,49 €', netz: [{ op: VATTENFALL, ac: .47, dc: .49 }] },
 ];

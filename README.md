@@ -21,12 +21,13 @@ Mit allen Funktionen (Android, Chrome): Handy mit USB-Debugging anschließen, am
 |---|---|---|
 | Standorte, Status | [MobiData BW / OCPDB](https://github.com/binary-butterfly/ocpdb) (Mobilithek, Bundesnetzagentur) | live, alle 60 Sekunden, je nach Betreiber verzögert |
 | Spontanpreise | dieselbe Quelle, mitgeliefert in `preise.json` | täglich per GitHub-Aktion, neue Tarife lädt die App live nach |
-| Ladekarten | `tarife.js`, von Hand gepflegt | Stand steht in der Datei und in der App |
+| Ladekarten | `tarife.js`, gepflegt durch den wöchentlichen Recherchelauf (Regeln: `.claude/agents/ladetarif-recherche.md`, Stand: `docs/recherche.md`) | Stand steht in der Datei und in der App |
 | Karte, Ortssuche | OpenStreetMap, Nominatim | live |
 
 ## Bekannte Grenzen
 - Nicht jeder Betreiber liefert Live-Daten. Diese Säulen kommen aus dem Register und zeigen `?`.
-- Kartenpreise gelten nur an Säulen des jeweiligen Netzes. Welche fremden Säulen eine Karte annimmt und was sie dort kostet, steht in keiner offenen Quelle (dafür bräuchte es z. B. einen Chargeprice-Zugang).
+- Kartenpreise gelten nur in den Netzen, die der Anbieter mit Preis nennt (Maingau auch für fremde Netze). Preise jeder Karte an jeder Säule bietet nur Chargeprice, mit Vertrag und Schlüssel.
+- In dichten Städten dauert es bis zu etwa einer Minute, bis alle Säulen geladen sind.
 - `tarife.js` muss bei Preisänderungen angepasst werden.
 - Die öffentlichen Server von OpenStreetMap und Nominatim sind für kleine Nutzerzahlen gedacht. Vor einer breiten Veröffentlichung einen Kartenanbieter einbinden.
 

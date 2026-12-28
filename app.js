@@ -279,7 +279,13 @@ function fuelleListe() {
 
 /* Ladekarten */
 function netzText(k) {
-  return k.netz.map(n => n.neu && heute() >= n.neu.ab ? { ...n, ...n.neu, ab: false } : n).map(n => [n.ac && `AC ${n.ab ? 'ab ' : ''}${euro(n.ac)} €`, n.dc && `DC ${n.ab ? 'ab ' : ''}${n.dc50 ? euro(n.dc50) + '–' : ''}${euro(n.dc)} €`].filter(Boolean).join(', ') + ` bei ${n.op.netz || n.op}`).join('; ');
+  const gleich = new Map(); // Netze mit demselben Preis zusammenfassen
+  for (const alt of k.netz) {
+    const n = alt.neu && heute() >= alt.neu.ab ? { ...alt, ...alt.neu, ab: false } : alt, ab = n.ab ? 'ab ' : '';
+    const preis = n.ac && n.ac === n.dc && !n.dc50 && !n.hpc ? `AC und DC ${ab}${euro(n.ac)} €` : [n.ac && `AC ${ab}${euro(n.ac)} €`, n.dc && `DC ${ab}${n.dc50 ? euro(n.dc50) + '–' : ''}${euro(n.dc)}${n.hpc ? '–' + euro(n.hpc) : ''} €`].filter(Boolean).join(', ');
+    gleich.set(preis, [...(gleich.get(preis) || []), n.op.netz || n.op]);
+  }
+  return [...gleich].map(([preis, netze]) => `${preis} bei ${netze.join(', ')}`).join('\n');
 }
 function wahl(k) {
   return `<label class="wahl"><input type="checkbox" value="${esc(k.id)}" ${gewaehlt.has(k.id) ? 'checked' : ''}><span><strong>${esc(k.name)}</strong><span class="leise">${esc(netzText(k))}${k.eigen ? '' : `<br>${k.gebuehr ? euro(k.gebuehr) + ' € im Monat' : 'Ohne Grundgebühr'}`}${k.hinweis ? '<br>' + esc(k.hinweis) : ''}</span></span>

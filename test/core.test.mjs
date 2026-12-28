@@ -40,6 +40,10 @@ test('Kartenpreis: nur im passenden Netz, nach Leistung und Datum', () => {
   assert.equal(kartenpreis(karte('adac'), 'Aral pulse', 'DC', 300, '2026-12-31').v, .55);
   assert.equal(kartenpreis(karte('adac'), 'Aral pulse', 'DC', 300, '2027-01-01').v, .52);
   assert.equal(preistext(kartenpreis(karte('adac'), 'Aral pulse', 'DC', 300, '2027-01-01')), '0,52');
+  assert.equal(kartenpreis(karte('aral-extra'), 'Aral pulse', 'DC', 50, '2027-01-01').v, .43);
+  assert.deepEqual([50, 149, 150, 300].map(kw => kartenpreis(karte('lidl'), 'Lidl', 'DC', kw, '2026-12-31').v), [.44, .44, .47, .47]);
+  assert.equal(kartenpreis(karte('kaufland'), 'Kaufland', 'DC', 150, '2027-01-01').v, .45);
+  assert.deepEqual(['IONITY', 'Berliner Stadtwerke GmbH', 'EnBW', 'Unbekannt'].map(op => kartenpreis(karte('maingau'), op, 'DC', 300, '2027-01-15')?.v), [.62, .62, .82, undefined]);
   assert.equal(preistext(kartenpreis(karte('ionity-power'), 'IONITY', 'DC', 350, '2026-12-28')), 'ab 0,41');
   assert.equal(kartenpreis(karte('ionity-power'), 'IONITY', 'AC', 22, '2026-12-28'), null);
   assert.equal(kartenpreis({ netz: [{ op: 'stadtwerke', ac: .4 }] }, 'Stadtwerke Stuttgart GmbH', 'AC', 22, '').v, .4);
@@ -80,7 +84,7 @@ test('Tarife: eindeutige IDs, plausible Preise und Gebühren', () => {
     assert.ok(k.anbieter && k.name && k.gebuehr >= 0 && k.gebuehr < 40 && k.netz.length, k.id);
     for (const n of k.netz) for (const p of [n, ...(n.neu ? [n.neu] : [])]) {
       assert.ok(p.ac || p.dc, k.id);
-      for (const v of [p.ac, p.dc, p.dc50]) assert.ok(v === undefined || v >= .15 && v <= 1.2, `${k.id}: ${v}`);
+      for (const v of [p.ac, p.dc, p.dc50, p.hpc]) assert.ok(v === undefined || v >= .15 && v <= 1.2, `${k.id}: ${v}`);
       if (p.ab && p !== n) assert.match(p.ab, /^\d{4}-\d{2}-\d{2}$/, k.id);
     }
   }
