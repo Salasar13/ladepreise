@@ -1,0 +1,29 @@
+# Ladepreise
+
+Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günstigste Preis Deiner Ladekarten. Installierbare Web-App (PWA) ohne eigenen Server und ohne Konto.
+
+## Bedienung
+- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Blaues Schild = Deine Karte ist am günstigsten, weißes Schild = Spontanpreis.
+- **Schild lesen:** links die freien Ladepunkte (grün), `0` = belegt, `!` = außer Betrieb, `?` = kein Live-Status. Rechts Preis pro kWh inkl. MwSt. und Karte. `ca.` = MwSt.-Angabe fehlt in der Quelle, `ab` = Mindestpreis, `+` = zusätzliche Start- oder Zeitgebühr.
+- **Punkte** sind Säulen, deren Schild keinen Platz hat. Antippen oder heranzoomen.
+- **Antippen** öffnet Details: alle Preise, Anschlüsse, Status, Route.
+
+## Lokal starten
+`python3 -m http.server` im Projektordner, dann http://localhost:8000 öffnen. Tests: `npm test`.
+
+## Daten
+| Was | Quelle | Aktualität |
+|---|---|---|
+| Standorte, Status | [MobiData BW / OCPDB](https://github.com/binary-butterfly/ocpdb) (Mobilithek, Bundesnetzagentur) | live, alle 60 Sekunden, je nach Betreiber verzögert |
+| Spontanpreise | dieselbe Quelle, mitgeliefert in `preise.json` | täglich per GitHub-Aktion, neue Tarife lädt die App live nach |
+| Ladekarten | `tarife.js`, von Hand gepflegt | Stand steht in der Datei und in der App |
+| Karte, Ortssuche | OpenStreetMap, Nominatim | live |
+
+## Bekannte Grenzen
+- Nicht jeder Betreiber liefert Live-Daten. Diese Säulen kommen aus dem Register und zeigen `?`.
+- Kartenpreise gelten nur an Säulen des jeweiligen Netzes. Welche fremden Säulen eine Karte annimmt und was sie dort kostet, steht in keiner offenen Quelle (dafür bräuchte es z. B. einen Chargeprice-Zugang).
+- `tarife.js` muss bei Preisänderungen angepasst werden.
+- Die öffentlichen Server von OpenStreetMap und Nominatim sind für kleine Nutzerzahlen gedacht. Vor einer breiten Veröffentlichung einen Kartenanbieter einbinden.
+
+## Enthaltene Bibliotheken
+Leaflet (BSD-2-Clause), Schrift Barlow (SIL OFL 1.1). Lizenztexte in `lib/`.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ladepreise</title>
+<meta name="description" content="Ladesäulen mit Live-Status und dem günstigsten Preis Deiner Ladekarten.">
+<meta name="theme-color" content="#0b4ea2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="karte" aria-label="Karte mit Ladesäulen"></main>
+
+<div id="oben">
+  <form id="suche" role="search">
+    <input id="ort" type="search" placeholder="Ort oder Adresse suchen" aria-label="Ort oder Adresse suchen" enterkeyhint="search" autocomplete="off">
+    <button type="submit">Suchen</button>
+  </form>
+  <div id="filter" role="group" aria-label="Filter">
+    <button type="button" id="meine" class="blau">Ladekarten wählen</button>
+    <button type="button" data-typ="AC" aria-pressed="false">AC</button>
+    <button type="button" data-typ="DC" aria-pressed="false">DC</button>
+    <button type="button" id="frei" aria-pressed="false">Nur freie</button>
+    <select id="kw" aria-label="Mindestleistung">
+      <option value="0">Jede Leistung</option><option value="11">ab 11 kW</option><option value="22">ab 22 kW</option>
+      <option value="50">ab 50 kW</option><option value="150">ab 150 kW</option><option value="300">ab 300 kW</option>
+    </select>
+    <select id="betreiber" aria-label="Betreiber"><option value="">Alle Betreiber</option></select>
+  </div>
+  <p id="meldung" role="status" hidden></p>
+</div>
+
+<div id="knoepfe">
+  <button type="button" id="liste">Liste</button>
+  <button type="button" id="standort" aria-label="Meinen Standort zeigen">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+  </button>
+</div>
+
+<section id="sheet" role="dialog" aria-labelledby="sheet-titel" hidden>
+  <header id="sheet-kopf">
+    <button type="button" id="griff" aria-label="Ansicht vergrößern oder verkleinern"></button>
+    <h2 id="sheet-titel" tabindex="-1"></h2>
+    <button type="button" id="zu" aria-label="Schließen">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </header>
+  <div id="sheet-inhalt"></div>
+</section>
+
+<noscript>Diese App braucht JavaScript.</noscript>
+<script src="lib/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
