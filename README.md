@@ -3,8 +3,8 @@
 Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günstigste Preis Deiner Ladekarten. Installierbare Web-App (PWA) ohne eigenen Server und ohne Konto.
 
 ## Bedienung
-- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Blaues Schild = Deine Karte ist am günstigsten, weißes Schild = Spontanpreis.
-- **Schild lesen:** links die freien Ladepunkte (grün), `0` = belegt, `!` = außer Betrieb, `?` = kein Live-Status. Rechts Preis pro kWh inkl. MwSt. und Karte. `ca.` = MwSt.-Angabe fehlt in der Quelle, `ab` = Mindestpreis, `+` = zusätzliche Start- oder Zeitgebühr.
+- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Dunkles Schild mit Preis in Lime = Deine Karte ist am günstigsten, helles Schild = Spontanpreis.
+- **Schild lesen:** links die freien Ladepunkte (Salbeigrün), `0` = belegt (Ocker), `!` = außer Betrieb (Terrakotta), `?` = kein Live-Status (Grau). Rechts Preis pro kWh inkl. MwSt. und Karte. `ca.` = MwSt.-Angabe fehlt in der Quelle, `ab` = Mindestpreis, `+` = zusätzliche Start- oder Zeitgebühr.
 - **Punkte** sind Säulen, deren Schild keinen Platz hat. Antippen oder heranzoomen.
 - **Antippen** öffnet Details: alle Preise, Anschlüsse, Status, Route.
 
@@ -26,4 +26,4 @@ Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günst
 - Die öffentlichen Server von OpenStreetMap und Nominatim sind für kleine Nutzerzahlen gedacht. Vor einer breiten Veröffentlichung einen Kartenanbieter einbinden.
 
 ## Enthaltene Bibliotheken
-Leaflet (BSD-2-Clause), Schrift Barlow (SIL OFL 1.1). Lizenztexte in `lib/`.
+Leaflet (BSD-2-Clause), Schriften Inter und Playfair Display (SIL OFL 1.1). Lizenztexte in `lib/`.

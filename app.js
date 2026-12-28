@@ -28,10 +28,12 @@ const marker = new Map();
 const wer = a => a.karte ? a.karte.name : 'Spontan';
 const lage = z => z.frei ? 'frei' : z.belegt ? 'belegt' : z.unbekannt ? 'unbekannt' : 'defekt';
 
+const zahl = z => ({ frei: z.frei, belegt: 0, defekt: '!', unbekannt: '?' })[lage(z)];
+const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 function icon(o, { best, z, schild }) {
-  const s = lage(z), zahl = s === 'frei' ? z.frei : s === 'belegt' ? 0 : s === 'defekt' ? '!' : '?', aktiv = offen?.id === o.id;
+  const s = lage(z), aktiv = offen?.id === o.id;
   return L.divIcon({ className: 'anker' + (aktiv ? ' gewaehlt' : ''), html: !schild && !aktiv ? `<div class="punkt ${s}"></div>` :
-    `<div class="schild ${best ? best.karte ? 'eigene' : '' : 'ohne'}"><span class="${s}">${zahl}</span>${best ? `<div><b>${preistext(best)}</b><small>${esc(wer(best))}</small></div>` : ''}</div>` });
+    `<div class="schild ${best ? best.karte ? 'eigene' : '' : 'ohne'}"><span class="${s}">${zahl(z)}</span>${best ? `<div><b>${preistext(best)}</b><small>${esc(wer(best))}</small></div>` : ''}</div>` });
 }
 function zeichne() {
   marker.clear(); ebene.clearLayers();
@@ -40,7 +42,7 @@ function zeichne() {
   // Schilder bekommen Platz, solange sie sich nicht überdecken, günstige zuerst. Alle anderen werden Punkte.
   const belegt = [];
   for (const { o, e, z, best } of l) {
-    const p = map.project([o.lat, o.lon]), schild = !!best && !belegt.some(q => Math.abs(q.x - p.x) < 112 && Math.abs(q.y - p.y) < 54);
+    const p = map.project([o.lat, o.lon]), schild = !!best && !belegt.some(q => Math.abs(q.x - p.x) < 122 && Math.abs(q.y - p.y) < 54);
     if (schild) belegt.push(p);
     const text = `${o.betreiber}, ${best ? `${preistext(best)} Euro mit ${wer(best)}` : 'Preis unbekannt'}, ${z.frei} von ${e.length} frei`, info = { best, z, schild };
     marker.set(o.id, L.marker([o.lat, o.lon], { icon: icon(o, info), info, title: text, alt: text, zIndexOffset: schild ? 1000 : 0 }).on('click', () => zeigeOrt(o.id)).addTo(ebene));
@@ -116,7 +118,7 @@ let stufe = 'zu', y = 0, vorher;
 const hoehe = () => sheet.offsetHeight;
 const lageY = s => s === 'voll' || breit.matches && s !== 'zu' ? 0 : s === 'halb' ? Math.max(0, hoehe() - innerHeight * .48) : hoehe();
 function stelle(s) {
-  stufe = s; y = lageY(s); sheet.style.setProperty('--y', y + 'px');
+  stufe = s; y = Math.round(lageY(s) * devicePixelRatio) / devicePixelRatio; sheet.style.setProperty('--y', y + 'px');
   sheet.classList.toggle('halb', s === 'halb' && !breit.matches);
   if (s === 'halb') inhalt.scrollTop = 0;
   $('#griff').setAttribute('aria-expanded', s === 'voll');
@@ -193,17 +195,19 @@ function fuelleOrt() {
   const meineOhne = meineKarten().filter(k => k.fremd && !alle.some(a => a.karte?.id === k.id));
   $('#sheet-titel').textContent = o.betreiber;
   inhalt.innerHTML = `
-    <p>${esc(o.adresse)}${ich ? `<br><span class="leise">${km(meter(ich, o))} Luftlinie entfernt</span>` : ''}</p>
-    <p class="lage">${lageText(z, o.evses.length)}</p>
-    ${alt ? `<p class="warn">Der Betreiber hat zuletzt um ${uhr(stand)} Uhr Statusdaten geliefert. Der Status kann veraltet sein.</p>` : ''}
-    <div class="aktionen"><a class="haupt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}">Route starten</a></div>
-    ${typen.map(t => { const l = alle.filter(a => a.typ === t); return `<h3>Preise ${t} pro kWh</h3>${l.length ? `<ul class="zeilen">${l.map(a => `<li class="${a.karte ? 'eigene' : ''}">
+    <div class="held"><p>${esc(o.adresse)}${ich ? `<br><span class="leise">${km(meter(ich, o))} Luftlinie entfernt</span>` : ''}</p>
+    ${z.unbekannt === o.evses.length ? '' : `<div class="stand"><strong>${z.frei} von ${o.evses.length} frei</strong>${stand && !alt ? `<span class="leise">Stand ${uhr(stand)} Uhr</span>` : ''}</div>`}
+    <div class="balken" aria-hidden="true">${['frei', 'belegt', 'defekt', 'unbekannt'].map(k => `<i class="${k}"></i>`.repeat(Math.min(z[k], 40))).join('')}</div>
+    <div class="lage">${lageText(z, o.evses.length)}</div>
+    ${alt ? `<p class="warn">${svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<span>Status evtl. veraltet, Stand ${uhr(stand)} Uhr</span></p>` : ''}
+    <div class="start"><a class="haupt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}">${svg('<path d="M20.5 3.5L3.5 10.5l7 3 3 7z"/>')}Route starten</a>${alle[0] ? `<span><span class="preis ${alle[0].karte ? 'eigene' : ''}">${preistext(alle[0])} €</span><span class="leise">${esc(wer(alle[0]))}, pro kWh</span></span>` : ''}</div></div>
+    ${typen.map(t => { const l = alle.filter(a => a.typ === t); return `<h3>Preise ${t} pro kWh</h3>${l.length ? `<ul class="zeilen">${l.map((a, i) => `<li class="${a.karte ? 'eigene' : ''} ${i ? '' : 'best'}">
       <strong>${a.karte ? esc(a.karte.name) : 'Spontan, ohne Vertrag'}</strong><span class="preis">${preistext(a)} €</span>
       <span class="leise">${[a.unklar && 'MwSt.-Angabe fehlt in der Quelle', a.ab && 'Mindestpreis, dieser Standort kann teurer sein', a.karte?.hinweis, a.karte?.gebuehr && `Grundgebühr ${euro(a.karte.gebuehr)} € im Monat`, ...(a.extras || []).map(x => 'zusätzlich ' + x)].filter(Boolean).map(esc).join('<br>')}</span></li>`).join('')}</ul>`
       : `<p class="leise">${preiseDa ? 'Für diese Säule ist kein Preis gemeldet.' : 'Preise werden geladen …'}</p>`}`; }).join('')}
     ${meineOhne.length ? `<h3>Deine übrigen Karten</h3><p class="leise">Ob diese Säule sie annimmt, steht nicht in den offenen Daten. Bitte in der App des Anbieters prüfen.</p><ul class="zeilen">${meineOhne.map(k => `<li><strong>${esc(k.name)}</strong><span class="leise">Bei anderen Betreibern: ${esc(k.fremd)}</span></li>`).join('')}</ul>` : ''}
     ${gewaehlt.size ? '' : '<p><button type="button" class="haupt" data-karten>Ladekarten wählen</button></p>'}
-    <h3>Anschlüsse</h3><ul class="zeilen">${[...gruppen.values()].sort((a, b) => b.a.kw - a.a.kw).map(({ a, e }) => `<li><strong>${e.length} × ${esc(a.stecker)}</strong><span class="preis">${a.kw || '?'} <small>kW ${a.typ}</small></span><span class="leise lage">${lageText(zaehle(e), e.length)}</span></li>`).join('')}</ul>
+    <h3>Anschlüsse</h3><ul class="zeilen anschluesse">${[...gruppen.values()].sort((a, b) => b.a.kw - a.a.kw).map(({ a, e }) => `<li><span class="bild">${svg(a.typ === 'DC' ? '<path d="M13 3L6 13.5h5L10.5 21 18 10.5h-5z"/>' : '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>')}</span><strong>${e.length} × ${esc(a.stecker)}</strong><span class="preis">${a.kw || '?'} <small>kW ${a.typ}</small></span><span class="leise lage">${lageText(zaehle(e), e.length)}</span></li>`).join('')}</ul>
     <h3>Gut zu wissen</h3><p>${[o.immerOffen === true && 'Rund um die Uhr geöffnet.', o.immerOffen === false && 'Eingeschränkte Öffnungszeiten.', o.karteZahlbar && 'Zahlung mit Bankkarte am Gerät möglich.'].filter(Boolean).join(' ') || 'Keine weiteren Angaben gemeldet.'}</p>
     <p class="leise">${live ? `Live-Daten${stand ? `, Stand ${uhr(stand)} Uhr` : ''}` : 'Eintrag aus dem Ladesäulenregister der Bundesnetzagentur, ohne Live-Status'}. Kartenpreise: Stand ${STAND}. Es gilt immer der Preis, den Säule oder App vor dem Start anzeigen.</p>`;
 }
@@ -213,10 +217,11 @@ function fuelleListe() {
   const mitte = ich || { lat: map.getCenter().lat, lon: map.getCenter().lng }, b = map.getBounds();
   const l = orte.filter(o => b.contains([o.lat, o.lon])).map(o => ({ o, e: treffer(o, f), best: angeboteFuer(o)[0], m: meter(mitte, o) })).filter(x => x.e.length)
     .sort((a, c) => (sortierung === 'preis' ? (a.best?.v ?? 99) - (c.best?.v ?? 99) : 0) || a.m - c.m);
-  $('#sheet-titel').textContent = `${l.length} Standorte im Kartenausschnitt`;
-  inhalt.innerHTML = `<div class="sortieren" role="group" aria-label="Sortierung"><button type="button" data-sort="preis" aria-pressed="${sortierung === 'preis'}">Günstigste zuerst</button><button type="button" data-sort="naehe" aria-pressed="${sortierung === 'naehe'}">Nächste zuerst</button></div>
-    ${l.slice(0, 60).map(({ o, e, best, m }) => `<button type="button" class="eintrag" data-ort="${esc(o.id)}"><strong>${esc(o.betreiber)}</strong><span class="preis">${best ? preistext(best) + ' €' : 'Preis unbekannt'}</span>
-      <span class="leise">${esc(o.adresse)}<br>${km(m)} ${ich ? 'entfernt' : 'von der Kartenmitte'}</span><span class="rechts leise">${best ? esc(wer(best)) : ''}<span class="lage">${lageText(zaehle(e), e.length)}</span></span></button>`).join('')}
+  $('#sheet-titel').textContent = `${l.length} ${l.length === 1 ? 'Ladestandort' : 'Ladestandorte'}`;
+  inhalt.innerHTML = `<div class="held"><div class="sortieren" role="group" aria-label="Sortierung"><button type="button" data-sort="preis" aria-pressed="${sortierung === 'preis'}">Günstigste zuerst</button><button type="button" data-sort="naehe" aria-pressed="${sortierung === 'naehe'}">Nächste zuerst</button></div></div>
+    ${l.slice(0, 60).map(({ o, e, best, m }) => `<button type="button" class="eintrag" data-ort="${esc(o.id)}"><span class="marke ${lage(zaehle(e))}" aria-hidden="true">${zahl(zaehle(e))}</span>
+      <span><strong>${esc(o.betreiber)}</strong><span class="leise">${esc(o.adresse)}</span><span class="leise">${km(m)} ${ich ? 'entfernt' : 'von der Kartenmitte'}</span><span class="lage">${lageText(zaehle(e), e.length)}</span></span>
+      <span class="rechts">${best ? `<span class="preis">${preistext(best)} €</span><span class="leise ${best.karte ? 'eigene' : ''}">${esc(wer(best))}</span>` : '<span class="leise">Preis unbekannt</span>'}</span></button>`).join('')}
     ${l.length > 60 ? '<p class="leise">Gezeigt werden die ersten 60. Näher heranzoomen grenzt die Liste ein.</p>' : ''}`;
 }
 
@@ -225,13 +230,13 @@ function netzText(k) {
   return k.netz.map(n => n.neu && heute() >= n.neu.ab ? { ...n, ...n.neu, ab: false } : n).map(n => [n.ac && `AC ${n.ab ? 'ab ' : ''}${euro(n.ac)} €`, n.dc && `DC ${n.ab ? 'ab ' : ''}${n.dc50 ? euro(n.dc50) + '–' : ''}${euro(n.dc)} €`].filter(Boolean).join(', ') + ` bei ${n.op.netz || n.op}`).join('; ');
 }
 function wahl(k) {
-  return `<label class="wahl"><input type="checkbox" value="${esc(k.id)}" ${gewaehlt.has(k.id) ? 'checked' : ''}><span><strong>${esc(k.name)}</strong><span class="leise">${esc(netzText(k))}${k.hinweis ? '<br>' + esc(k.hinweis) : ''}</span></span>
-    ${k.eigen ? `<button type="button" class="weg" data-weg="${esc(k.id)}" aria-label="${esc(k.name)} entfernen">Entfernen</button>` : `<span class="leise">${k.gebuehr ? euro(k.gebuehr) + ' €/Monat' : 'ohne Gebühr'}</span>`}</label>`;
+  return `<label class="wahl"><input type="checkbox" value="${esc(k.id)}" ${gewaehlt.has(k.id) ? 'checked' : ''}><span><strong>${esc(k.name)}</strong><span class="leise">${esc(netzText(k))}${k.eigen ? '' : `<br>${k.gebuehr ? euro(k.gebuehr) + ' € im Monat' : 'Ohne Grundgebühr'}`}${k.hinweis ? '<br>' + esc(k.hinweis) : ''}</span></span>
+    ${k.eigen ? `<button type="button" class="weg" data-weg="${esc(k.id)}" aria-label="${esc(k.name)} entfernen">Entfernen</button>` : ''}</label>`;
 }
 function fuelleKarten() {
   $('#sheet-titel').textContent = 'Deine Ladekarten';
   const anbieter = [...new Set(TARIFE.map(k => k.anbieter))];
-  inhalt.innerHTML = `<p>Wähle Deine Tarife. Die Karte zeigt dann neben jeder passenden Säule die günstigste davon. Verglichen wird der Preis pro kWh, ohne Grundgebühr.</p>
+  inhalt.innerHTML = `<div class="held"><p>Wähle Deine Tarife. Die Karte zeigt dann neben jeder passenden Säule die günstigste davon. Verglichen wird der Preis pro kWh, ohne Grundgebühr.</p></div>
     ${anbieter.map(a => `<fieldset><legend>${esc(a)}</legend>${TARIFE.filter(k => k.anbieter === a).map(wahl).join('')}</fieldset>`).join('')}
     <fieldset><legend>Selbst eingetragen</legend>${eigene.map(wahl).join('')}</fieldset>
     <form class="eigen" id="neu"><p class="breit leise">Dein Tarif fehlt, zum Beispiel vom Stadtwerk? Trage ihn mit dem Betreiber ein, wie er in der App steht.</p>
@@ -240,12 +245,12 @@ function fuelleKarten() {
       <datalist id="ops">${[...new Set(orte.map(o => o.betreiber))].sort().map(b => `<option value="${esc(b)}">`).join('')}</datalist>
       <label>AC in €/kWh<input name="ac" inputmode="decimal" placeholder="0,45"></label><label>DC in €/kWh<input name="dc" inputmode="decimal" placeholder="0,55"></label>
       <p id="fehler" class="breit defekt-t" role="alert"></p><button class="haupt breit">Karte hinzufügen</button></form>
-    <p class="leise" style="margin-top:20px">Preise Stand ${STAND}, ohne Gewähr. Quellen: <a target="_blank" rel="noopener" href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/">ADAC</a>, <a target="_blank" rel="noopener" href="https://www.ionity.eu/de/abonnements">IONITY</a>, <a target="_blank" rel="noopener" href="https://www.ewe-go.de/ladetarif">EWE Go</a>. Säulendaten: MobiData BW mit Daten der Betreiber und der Bundesnetzagentur (CC BY 4.0). Deine Auswahl bleibt auf diesem Gerät. Suchbegriffe gehen an OpenStreetMap, der Kartenausschnitt an OpenStreetMap und MobiData BW.</p>`;
+    <p class="leise fuss">Preise Stand ${STAND}, ohne Gewähr. Quellen: <a target="_blank" rel="noopener" href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/">ADAC</a>, <a target="_blank" rel="noopener" href="https://www.ionity.eu/de/abonnements">IONITY</a>, <a target="_blank" rel="noopener" href="https://www.ewe-go.de/ladetarif">EWE Go</a>. Säulendaten: MobiData BW mit Daten der Betreiber und der Bundesnetzagentur (CC BY 4.0). Deine Auswahl bleibt auf diesem Gerät. Suchbegriffe gehen an OpenStreetMap, der Kartenausschnitt an OpenStreetMap und MobiData BW.</p>`;
 }
 function kartenGeaendert() {
   merke('karten', [...gewaehlt]); merke('eigene', eigene); knopf(); zeichne();
 }
-const knopf = () => { const n = meineKarten().length; $('#meine').textContent = n ? `${n} ${n === 1 ? 'Ladekarte' : 'Ladekarten'}` : 'Ladekarten wählen'; };
+const knopf = () => { const n = meineKarten().length; $('#meine span').textContent = n ? `${n} ${n === 1 ? 'Ladekarte' : 'Ladekarten'}` : 'Ladekarten wählen'; };
 const zeigeKarten = () => { oeffne({ art: 'karten' }, 'voll'); fuelleKarten(); $('#sheet-titel').focus({ preventScroll: true }); };
 $('#meine').onclick = zeigeKarten;
 $('#liste').onclick = () => { oeffne({ art: 'liste' }, 'halb'); fuelleListe(); $('#sheet-titel').focus({ preventScroll: true }); };
