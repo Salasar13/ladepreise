@@ -3,8 +3,8 @@
 Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günstigste Preis Deiner Ladekarten. Installierbare Web-App (PWA) ohne eigenen Server und ohne Konto.
 
 ## Bedienung
-- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Dunkles Schild mit Preis in Lime = Deine Karte ist am günstigsten, helles Schild = Spontanpreis.
-- **Schild lesen:** links die freien Ladepunkte (Salbeigrün), `0` = belegt (Ocker), `!` = außer Betrieb (Terrakotta), `?` = kein Live-Status (Grau). Rechts Preis pro kWh inkl. MwSt. und Karte. `ca.` = MwSt.-Angabe fehlt in der Quelle, `ab` = Mindestpreis, `+` = zusätzliche Start- oder Zeitgebühr.
+- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Leuchtender Rand in Pink und Orange = Deine Karte ist am günstigsten, Schild ohne Leuchten = Spontanpreis.
+- **Schild lesen:** links die freien Ladepunkte (Grün), `0` = belegt (Gelborange), `!` = außer Betrieb (Rot), `?` = kein Live-Status (Grau). Rechts Preis pro kWh inkl. MwSt. und Karte. `ca.` = MwSt.-Angabe fehlt in der Quelle, `ab` = Mindestpreis, `+` = zusätzliche Start- oder Zeitgebühr.
 - **Punkte** sind Säulen, deren Schild keinen Platz hat. Antippen oder heranzoomen.
 - **Kreise mit Zahl** fassen in der Übersicht nahe Ladestandorte zusammen, passend zu den Filtern. Antippen zoomt hinein. Preis und Live-Status erscheinen, sobald einzelne Säulen zu sehen sind.
 - **Antippen** öffnet Details: alle Preise, Anschlüsse, Status, Route.
@@ -34,4 +34,4 @@ Mit allen Funktionen (Android, Chrome): Handy mit USB-Debugging anschließen, am
 - Die öffentlichen Server von OpenStreetMap und Nominatim sind für kleine Nutzerzahlen gedacht. Vor einer breiten Veröffentlichung einen Kartenanbieter einbinden.
 
 ## Enthaltene Bibliotheken
-Leaflet (BSD-2-Clause), Schriften Inter und Playfair Display (SIL OFL 1.1). Lizenztexte in `lib/`.
+Leaflet (BSD-2-Clause), Schrift Host Grotesk (SIL OFL 1.1). Lizenztexte in `lib/`.

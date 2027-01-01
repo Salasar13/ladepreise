@@ -11,11 +11,13 @@
 
 **Nicht enthalten:** Routenplanung, Konten, Bezahlen, Fahrzeugprofile.
 
-## Gestaltung (ab 28.12.2026)
+## Gestaltung (ab 1.1.2027)
 
 - Mobile-first: Das Handy im Hochformat ist der Maßstab (ab 320 px). Route und Preis müssen im halb offenen Sheet sichtbar sein. Seitenleiste nur auf großen Bildschirmen und im Querformat.
-- Farben: Flux Lime `#c8f247`, Deep Teal `#0e1f1e`, Stone `#2b3535`, Steel `#7a8686`, Mist `#e8eceb`, Sand `#f3f1ec`.
-- Status: frei Salbeigrün, belegt Ocker, defekt Terrakotta, unbekannt Grau. Immer zusätzlich Zahl oder Zeichen, nie nur Farbe.
-- Playfair Display für Titel, Inter für alles andere.
-- Bedienelemente über der Karte sind aus Glas (halbtransparent, Hintergrund weichgezeichnet). Preisschilder sind nur leicht durchscheinend und ohne Weichzeichnung, damit die Karte flüssig bleibt.
-- Glasränder nur mit echter Pixeldichte beurteilen (`--force-device-scale-factor`): Playwrights `deviceScaleFactor` zeigt den Hintergrund dort fälschlich scharf.
+- Plastischer Neon-Look: erhabene Glasflächen, Mulden, Leuchtröhren. **Was leuchtet, ist aktiv, gehört der Person oder zeigt Live-Status.** Alles andere bleibt aus.
+- Hell und Dunkel folgen der Einstellung des Geräts. Farben stehen als Variablen oben in `style.css`.
+- Marke: Pink `#ff2d8a` nach Orange `#ff8a1e`. Gefüllt nur für Hauptaktionen, als Rand für „eingeschaltet“.
+- Status: frei Grün, belegt Gelborange, defekt Rot, unbekannt Grau ohne Leuchten. Immer zusätzlich Zahl oder Zeichen, nie nur Farbe.
+- Eine Schrift: Host Grotesk. Große Zahlen leicht und eng, Einheit klein daneben.
+- Schilder und Kreise auf der Karte ohne Weichzeichnung, damit sie flüssig bleibt.
+- Glasränder nur mit echter Pixeldichte beurteilen (`--force-device-scale-factor`).

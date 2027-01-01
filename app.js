@@ -42,7 +42,7 @@ function setze(o, info) {
   marker.get(o.id)?.remove();
   const aktiv = offen?.id === o.id, stelle = [o.lat, o.lon];
   marker.set(o.id, (info.leicht && !info.schild && !aktiv
-    ? L.circleMarker(stelle, { renderer: flaeche, radius: 6.5, weight: 2.5, color: farbe('teal'), fillColor: farbe(lage(info.z)), fillOpacity: 1, info })
+    ? L.circleMarker(stelle, { renderer: flaeche, radius: 6.5, weight: 2.5, color: farbe('rand'), fillColor: farbe(lage(info.z)), fillOpacity: 1, info })
     : L.marker(stelle, { icon: icon(o, info), info, title: info.text, alt: info.text, zIndexOffset: aktiv ? 5000 : info.schild ? 1000 : 0 })
   ).on('click', () => zeigeOrt(o.id)).addTo(ebene));
 }
@@ -71,6 +71,7 @@ function zeichne() {
   if (offen?.art === 'liste') fuelleListe();
 }
 map.on('zoomend', zeichne);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', zeichne); // Zeichenfläche kennt keine CSS-Farben
 
 /* Daten */
 let anzeige;
@@ -289,7 +290,7 @@ function fuelleOrt() {
   $('#sheet-titel').textContent = o.betreiber;
   inhalt.innerHTML = `
     <div class="held"><p>${esc(o.adresse)}${ich ? `<br><span class="leise">${km(meter(ich, o))} Luftlinie entfernt</span>` : ''}</p>
-    ${z.unbekannt === o.evses.length ? '' : `<div class="stand"><strong>${z.frei} von ${o.evses.length} frei</strong>${!alt && stand ? `<span class="leise">Stand ${uhr(stand)} Uhr</span>` : ''}</div>`}
+    ${z.unbekannt === o.evses.length ? '' : `<div class="stand"><strong><b>${z.frei}</b> von ${o.evses.length} frei</strong>${!alt && stand ? `<span class="leise">Stand ${uhr(stand)} Uhr</span>` : ''}</div>`}
     <div class="balken" aria-hidden="true">${['frei', 'belegt', 'defekt', 'unbekannt'].map(k => `<i class="${k}"></i>`.repeat(Math.min(z[k], 40))).join('')}</div>
     <div class="lage">${lageText(z, o.evses.length)}</div>
     ${alt ? `<p class="warn">${svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<span>Kein aktueller Live-Status. ${stand ? `Stand der Quelle: ${uhr(stand)} Uhr.` : 'Die Quelle nennt keinen Stand.'}</span></p>` : ''}

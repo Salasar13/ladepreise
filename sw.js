@@ -1,6 +1,6 @@
 // App-Dateien: zuerst Netz, offline aus dem Cache. Karten- und Ladedaten laufen nie über den Cache.
-const C = 'ladepreise-3', F = ['./', 'app.js', 'core.js', 'tarife.js', 'preise.json', 'style.css', 'daten/stand.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  'lib/leaflet.js', 'lib/leaflet.css', 'lib/inter.woff2', 'lib/playfair.woff2'];
+const C = 'ladepreise-4', F = ['./', 'app.js', 'core.js', 'tarife.js', 'preise.json', 'style.css', 'daten/stand.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+  'lib/leaflet.js', 'lib/leaflet.css', 'lib/host-grotesk.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ladepreise-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
