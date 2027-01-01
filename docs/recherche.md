@@ -1,22 +1,30 @@
 # Recherche: letzter Stand
 
-**28.12.2026**
+**1.1.2027**
 
 ## Übernommen
 | Tarif | Änderung | Quelle |
 |---|---|---|
-| Aral Klassik, Extra | ab 1.1.2027 je 3 ct günstiger | [electrive](https://www.electrive.net/2026/12/16/aral-pulse-senkt-preise-in-allen-tarifen-um-3-cent-pro-kilowattstunde/) |
-| Lidl Plus | neu: 0,29/0,44/0,47, ab 1.1.2027 0,27/0,42/0,45 | [Lidl](https://unternehmen.lidl.de/pressemitteilungen/2026/261218_ladetarife) |
-| Kaufland-App | neu: wie Lidl | [Kaufland](https://filiale.kaufland.de/service/e-ladestationen.html) |
-| Vattenfall InCharge | neu: AC 0,47, DC 0,44 oder 0,49 (gezeigt wird 0,49) | [Vattenfall](https://incharge.vattenfall.de/unser-netzwerk/ladepreis) |
-| Maingau, mit und ohne Energievertrag | neu, samt Preisstufen für fremde Netze | [Maingau](https://www.maingau-energie.de/e-mobilitaet/autostrom), [Mitteilung zu Aral](https://www.maingau-energie.de/pressemitteilungen/maingau-autostrom-aktualisiert-e-mobilitaetsangebot) |
+| IONITY Motion 365, Power 365 | neu: 0,53 bei 59,99 €/Jahr, 0,42 bei 119,99 €/Jahr | [IONITY](https://www.ionity.eu/de/abonnements) |
+| Electra App, Electra+ Essential, Smart | neu: 0,54 ohne Gebühr, 0,44 bei 1,99 €, 0,34 bei 4,99 € (in Deutschland feste Preise) | [Electra](https://www.go-electra.com/de/electra-plus/) |
+| MB.CHARGE M, L | zusätzlich bei Electra: 0,49 und 0,44, wie IONITY | [Mercedes-Benz](https://eu.charge.mercedes-benz.com/web/de/mb-de/tariffs) |
+| Fastned Gold | Hinweis: 5,99 € Grundgebühr nur bis 31.1.2027 | [Fastned](https://www.fastnedcharging.com/de/laden/tarife) |
 
-Übrige Tarife: unverändert laut [ADAC, 15.12.2026](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/).
+Unverändert, beim Anbieter selbst geprüft: [Aral samt ADAC e-Charge](https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html) (Preise ab 1.1.2027 bestätigt), [Allego](https://www.allego.eu/de/), [BMW](https://bmw-public-charging.com/web/de/bmw-de/tariffs), [Elli](https://www.elli.eco/de/mobilitaet/oeffentliches-laden), [Entega](https://www.entega.de/elektromobilitaet/ladekarte/), [EWE Go](https://www.ewe-go.de/ladetarif), IONITY Go/Motion/Power, [Kaufland](https://filiale.kaufland.de/service/e-ladestationen.html), [Lidl](https://unternehmen.lidl.de/pressemitteilungen/2026/261218_ladetarife), [Maingau](https://www.maingau-energie.de/e-mobilitaet/autostrom), [Shell](https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html), [Vattenfall](https://incharge.vattenfall.de/unser-netzwerk/ladepreis).
+Nicht beim Anbieter prüfbar: EnBW ([ADAC, 15.12.2026](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladesaeulen-strompreise/) und [GoingElectric, 15.12.2026](https://www.goingelectric.de/2026/12/15/news/ladepreise-maingau-aktion-bei-ionity-enbw-ad-hoc-guenstiger/) stimmen überein), E.ON (Seite blockt, nur ADAC).
 
 ## Offen
-- Lidl: DC-Aktion im Dezember 2026 (0,27) nur aus Blogs, nicht übernommen.
-- Maingau: Ladeverbund+, TankE, EDEKA (niedrig), LichtBlick, Vaylens (hoch) fehlen, Betreibernamen in der API ungeprüft.
-- Electra+ (Quellen von Mai/Juni 2026), MB.CHARGE im Mercedes-Netz (Verkauf an Electra), BMW Active ohne IONITY (Partnerliste widersprüchlich), Tesla-Mitgliedschaft (9,99/11,99/12,99): erst klären.
+- **Fastned:** kündigt neue Preise ab 5.1.2027 und neue Rabatte ab Februar an, ohne Zahlen. Nächster Lauf: prüfen.
+- **Mercedes-Ladeparks** (gehören jetzt zu Electra, in der API „Mercedes-Benz High-Power Charging“): ADAC nennt 0,39 für MB.CHARGE M und L, die Mercedes-Seite nennt sie nicht gesondert. Nicht übernommen.
+- **Plugsurfing** Lite und Max (5,99/11,99 €, bei IONITY 0,54/0,43): nur GoingElectric, 15.12.2026.
+- **Allego:** AC 0,48–0,60 je nach Standort, fehlt in der App.
+- **Maingau:** Ladeverbund+, TankE, EDEKA (niedrig), LichtBlick, Vaylens (hoch) fehlen, Betreibernamen in der API ungeprüft.
+- **BMW Active ohne IONITY** (Partnerliste unklar), **Tesla-Mitgliedschaft** (Seite blockt): erst klären.
+
+## Hinweise zum Abruf
+- IONITY: Seite im Browser laden und „Monatlich zahlen“ anklicken, im Quelltext stehen Platzhalter (0,39).
+- Fastned, Electra: Land auf Deutschland stellen, voreingestellt ist ein anderes.
+- electrive, E.ON und tesla.com antworten mit 403.
 
 ## Datenquellen
 - **Genutzt:** MobiData BW / OCPDB, 28.12.2026: 53.710 Live- und 57.349 Register-Standorte (mit Überschneidungen).
