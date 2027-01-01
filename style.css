@@ -36,7 +36,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 /* Erhabene Glasfläche über der Karte */
 #suche, #filter > *, #knoepfe button, #meldung { background-color: var(--glas); backdrop-filter: var(--unschaerfe); -webkit-backdrop-filter: var(--unschaerfe); box-shadow: var(--erhaben); }
 /* Eingeschaltet: Leuchtröhre als Rand */
-#filter [aria-pressed=true], #filter .an, .sortieren [aria-pressed=true], .wahl:has(:checked), .zeilen > .best.eigene, .schild.eigene, .haufen {
+#filter [aria-pressed=true], #filter .an, .sortieren [aria-pressed=true], .wahl:has(:checked), .zeilen > .best.eigene, .gewaehlt .schild, .haufen {
   border: 2px solid transparent; background: linear-gradient(var(--fest), var(--fest)) padding-box, var(--neon) border-box; box-shadow: 0 0 14px var(--schein), inset 0 0 9px #ff2d8a33; }
 
 #oben { position: fixed; z-index: 2; top: env(safe-area-inset-top); left: 0; right: 0; padding: 12px 0; pointer-events: none; }
@@ -71,9 +71,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .schild > span { display: grid; place-items: center; min-width: 31px; height: 31px; padding: 0 5px; border-radius: 16px; color: #10161a; font-weight: 700; font-size: 14px; }
 .schild b { display: block; font-size: 16.5px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .schild small { display: block; font-size: 11px; font-weight: 500; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.schild.eigene::after { border-top-color: #ff5c58; } .schild.eigene b { color: var(--neon-t); }
+.gewaehlt .schild::after { border-top-color: #ff5c58; } .schild.eigene b { color: var(--neon-t); }
 .schild.ohne { padding: 4px; }
-.gewaehlt .schild { transform: translateX(-50%) scale(1.16); transform-origin: 50% 100%; outline: 3px solid var(--tinte); outline-offset: 1px; }
+.gewaehlt .schild { transform: translateX(-50%) scale(1.16); transform-origin: 50% 100%; }
 .punkt { position: absolute; width: 28px; height: 28px; transform: translate(-50%, -50%); display: grid; place-items: center; }
 .punkt::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--rand); }
 .haufen { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; min-width: var(--g); height: var(--g); padding: 0 6px; border-radius: 30px; font-weight: 600; font-size: 15px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }

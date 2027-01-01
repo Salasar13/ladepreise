@@ -3,7 +3,7 @@
 Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günstigste Preis Deiner Ladekarten. Installierbare Web-App (PWA) ohne eigenen Server und ohne Konto.
 
 ## Bedienung
-- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Leuchtender Rand in Pink und Orange = Deine Karte ist am günstigsten, Schild ohne Leuchten = Spontanpreis.
+- **Ladekarten wählen:** eigene Tarife ankreuzen oder selbst eintragen. Preis in Pink = Deine Karte ist am günstigsten, neutraler Preis = Spontanpreis. Leuchtender Rand = ausgewählte Säule.
 - **Schild lesen:** links die freien Ladepunkte (Grün), `0` = belegt (Gelborange), `!` = außer Betrieb (Rot), `?` = kein Live-Status (Grau). Rechts Preis pro kWh inkl. MwSt. und Karte. `ca.` = MwSt.-Angabe fehlt in der Quelle, `ab` = Mindestpreis, `+` = zusätzliche Start- oder Zeitgebühr.
 - **Punkte** sind Säulen, deren Schild keinen Platz hat. Antippen oder heranzoomen.
 - **Kreise mit Zahl** fassen in der Übersicht nahe Ladestandorte zusammen, passend zu den Filtern. Antippen zoomt hinein. Preis und Live-Status erscheinen, sobald einzelne Säulen zu sehen sind.

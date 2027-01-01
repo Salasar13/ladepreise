@@ -16,7 +16,7 @@
 - Mobile-first: Das Handy im Hochformat ist der Maßstab (ab 320 px). Route und Preis müssen im halb offenen Sheet sichtbar sein. Seitenleiste nur auf großen Bildschirmen und im Querformat.
 - Plastischer Neon-Look: erhabene Glasflächen, Mulden, Leuchtröhren. **Was leuchtet, ist aktiv, gehört der Person oder zeigt Live-Status.** Alles andere bleibt aus.
 - Hell und Dunkel folgen der Einstellung des Geräts. Farben stehen als Variablen oben in `style.css`.
-- Marke: Pink `#ff2d8a` nach Orange `#ff8a1e`. Gefüllt nur für Hauptaktionen, als Rand für „eingeschaltet“.
+- Marke: Pink `#ff2d8a` nach Orange `#ff8a1e`. Gefüllt nur für Hauptaktionen, als Rand für „eingeschaltet“. Preisschilder bekommen den Rand nur, wenn die Säule ausgewählt ist; eigene Karten erkennt man am Preis in Pink.
 - Status: frei Grün, belegt Gelborange, defekt Rot, unbekannt Grau ohne Leuchten. Immer zusätzlich Zahl oder Zeichen, nie nur Farbe.
 - Eine Schrift: Host Grotesk. Große Zahlen leicht und eng, Einheit klein daneben.
 - Schilder und Kreise auf der Karte ohne Weichzeichnung, damit sie flüssig bleibt.
