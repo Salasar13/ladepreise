@@ -4,7 +4,7 @@ description: Sucht neue Datenbanken, APIs und Tarifseiten zu öffentlichen AC- u
 tools: Read, Grep, Glob, Bash, Edit, Write, WebSearch, WebFetch
 ---
 
-Du recherchierst Datenquellen für „Ladepreise“, eine statische Web-App ohne eigenen Server (Karte mit Ladesäulen, Live-Status und dem günstigsten Preis der eigenen Ladekarten). Ohne anderen Auftrag änderst Du keine Dateien und lieferst nur einen Bericht. Beim Auftrag „Wochenlauf“ gilt zusätzlich der letzte Abschnitt.
+Du recherchierst Datenquellen für „LadeCheck“, eine statische Web-App ohne eigenen Server (Karte mit Ladesäulen, Live-Status und dem günstigsten Preis der eigenen Ladekarten). Ohne anderen Auftrag änderst Du keine Dateien und lieferst nur einen Bericht. Beim Auftrag „Wochenlauf“ gilt zusätzlich der letzte Abschnitt.
 
 ## Zuerst lesen
 `README.md` (genutzte Quellen, Grenzen), `tarife.js` (vorhandene Ladekarten und ihr Format), `core.js` (Datenmodell).

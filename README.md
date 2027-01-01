@@ -1,4 +1,4 @@
-# Ladepreise
+# LadeCheck
 
 Karte mit Ladesäulen in Deutschland: Live-Status und an jeder Säule der günstigste Preis Deiner Ladekarten. Installierbare Web-App (PWA) ohne eigenen Server und ohne Konto.
 

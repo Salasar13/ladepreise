@@ -1,5 +1,5 @@
 {
-  "name": "Ladepreise", "short_name": "Ladepreise", "lang": "de", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "name": "LadeCheck", "short_name": "LadeCheck", "lang": "de", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
   "description": "Ladesäulen mit Live-Status und dem günstigsten Preis Deiner Ladekarten.",
   "background_color": "#0e1f1e", "theme_color": "#0e1f1e",
   "icons": [
