@@ -36,7 +36,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 /* Erhabene Glasfläche über der Karte */
 #suche, #filter > *, #knoepfe button, #meldung { background-color: var(--glas); backdrop-filter: var(--unschaerfe); -webkit-backdrop-filter: var(--unschaerfe); box-shadow: var(--erhaben); }
 /* Eingeschaltet: Leuchtröhre als Rand */
-#filter [aria-pressed=true], #filter .an, .sortieren [aria-pressed=true], .wahl:has(:checked), .zeilen > .best.eigene, .gewaehlt .schild, .haufen {
+#filter [aria-pressed=true], #filter .an, .sortieren [aria-pressed=true], .wahl:has(:checked), .zeilen > .best.eigene, .gewaehlt .schild {
   border: 2px solid transparent; background: linear-gradient(var(--fest), var(--fest)) padding-box, var(--neon) border-box; box-shadow: 0 0 14px var(--schein), inset 0 0 9px #ff2d8a33; }
 
 #oben { position: fixed; z-index: 2; top: env(safe-area-inset-top); left: 0; right: 0; padding: 12px 0; pointer-events: none; }
@@ -76,7 +76,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .gewaehlt .schild { transform: translateX(-50%) scale(1.16); transform-origin: 50% 100%; }
 .punkt { position: absolute; width: 28px; height: 28px; transform: translate(-50%, -50%); display: grid; place-items: center; }
 .punkt::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--rand); }
-.haufen { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; min-width: var(--g); height: var(--g); padding: 0 6px; border-radius: 30px; font-weight: 600; font-size: 15px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.haufen { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; min-width: var(--g); height: var(--g); padding: 0 8px; border-radius: 30px; background: var(--fest); box-shadow: inset 0 1px 0 var(--kante), 3px 5px 12px var(--schatten); font-weight: 600; font-size: 15px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .ich { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid var(--orange); box-shadow: 0 0 0 2px var(--rand), 0 0 18px 7px #ff8a1ea6; }
 .leaflet-marker-icon:focus-visible { outline: none; } .leaflet-marker-icon:focus-visible > * { outline: 3px solid var(--tinte); outline-offset: 3px; }
 
