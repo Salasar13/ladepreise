@@ -1,5 +1,5 @@
 import { TARIFE, STAND } from './tarife.js';
-import { ort, spontanpreis, standorte, zusammen, treffer, angebote, preistext, zaehle, meter, euro, kachelXY, entpackeOrt, entpackeUebersicht, trefferUebersicht, haufen } from './core.js';
+import { ort, spontanpreis, standorte, zusammen, quelleFrisch, nurAktuell, treffer, angebote, preistext, zaehle, meter, euro, kachelXY, entpackeOrt, entpackeUebersicht, trefferUebersicht, haufen } from './core.js';
 
 const API = 'https://api.mobidata-bw.de/ocpdb/api/public';
 const SEITE = 400; // die API begrenzt ab 500
@@ -106,12 +106,13 @@ async function mitgeliefert(art, z, b, auspacken) {
 }
 
 /* Live-Daten: geladene Gebiete merken und erst nach FRISCH erneut fragen. Volle Gebiete werden geviertelt. */
-const live = new Map();
+const live = new Map(); // id -> Standort mit t = Abrufzeit
+const geprueft = o => nurAktuell(o, quellen[o.quelle]?.realtime_data_updated_at, o.t, Date.now());
 let gebiete = [];
 const frisch = b => gebiete.some(g => Date.now() - g.t < FRISCH && g.b.contains(b));
 async function ladeLive(b, signal, zwischenstand, tiefe = 0) {
   if (frisch(b)) return;
-  const t = Date.now(), s = await hole(`/ocpi/3.0/locations?${rahmen(b)}&exclude_source_uid=bnetza_api&limit=${SEITE}`, signal), neu = s.items.map(ort);
+  const t = Date.now(), s = await hole(`/ocpi/3.0/locations?${rahmen(b)}&exclude_source_uid=bnetza_api&limit=${SEITE}`, signal), neu = s.items.map(l => ({ ...ort(l), t }));
   const voll = s.total_count > SEITE && tiefe < 6;
   if (!voll) for (const [id, o] of live) if (b.contains([o.lat, o.lon])) live.delete(id);
   for (const o of neu) live.set(o.id, o);
@@ -123,7 +124,7 @@ async function ladeLive(b, signal, zwischenstand, tiefe = 0) {
   gebiete = [...gebiete.filter(g => t - g.t < FRISCH && !b.contains(g.b)), { b, t }];
 }
 
-let abbruch, laeuft, geladen, fehler = false, uebersicht = false, punkte = [];
+let baue, abbruch, laeuft, geladen, fehler = false, uebersicht = false, punkte = [];
 async function lade(erzwingen) {
   const b = map.getBounds(), z = map.getZoom();
   if (!uebersicht && !laeuft && geladen?.contains(b) && z >= MITTEL && frisch(b)) return;
@@ -139,21 +140,22 @@ async function lade(erzwingen) {
       return;
     }
     const register = await mitgeliefert('r', 10, w, l => l.map(entpackeOrt)).catch(() => []); signal.throwIfAborted();
-    const uebernimm = () => {
+    const uebernimm = baue = () => {
       const l = [...live.values()].filter(o => w.contains([o.lat, o.lon])).sort((a, b) => a.id - b.id); // feste Reihenfolge, damit die Kennung zusammengefasster Standorte gleich bleibt
-      uebersicht = false; orte = standorte(l.filter(o => o.evses.length), register); betreiberListe(); zeichne();
+      uebersicht = false; orte = standorte(l.filter(o => o.evses.length).map(geprueft), register); betreiberListe(); zeichne();
     };
     if (!erzwingen || uebersicht) uebernimm();
     if (!frisch(b)) {
       if (!erzwingen) melde('Live-Status wird geladen …');
-      await ladeLive(w, signal, () => { if (!erzwingen) uebernimm(); });
+      await Promise.all([ladeQuellen(), ladeLive(w, signal, () => { if (!erzwingen) uebernimm(); })]);
       uebernimm();
     }
-    geladen = w; fehlende(); if (!quellenZeit) ladeQuellen();
+    geladen = w; fehlende();
     melde(!orte.length ? 'In diesem Ausschnitt sind keine Ladesäulen gemeldet.' : !marker.size ? 'Keine Säule passt zu Deinen Filtern.' : '');
   } catch (e) {
     if (e.name === 'AbortError') return;
-    fehler = true; melde(navigator.onLine ? 'Der Live-Status ist gerade nicht erreichbar. Neuer Versuch in einer Minute.' : 'Keine Internetverbindung.');
+    fehler = true; if (!uebersicht) baue?.(); // zu alte Status ausblenden
+    melde(navigator.onLine ? 'Der Live-Status ist gerade nicht erreichbar. Neuer Versuch in einer Minute.' : 'Keine Internetverbindung.');
   } finally { if (laeuft?.signal === signal) laeuft = null; }
 }
 /* Geöffnete Säule einzeln erneuern: rund 1 KB statt des ganzen Ausschnitts */
@@ -161,23 +163,24 @@ let ortZeit = {};
 async function frischeOrt() {
   const o = offen?.art === 'ort' && orte.find(o => o.id === offen.id);
   if (!o || o.quelle === 'bnetza_api') return;
-  if (Date.now() - quellenZeit > 10 * 6e4) ladeQuellen();
   if (ortZeit.id === o.id && Date.now() - ortZeit.t < 5e4 || gebiete.some(g => Date.now() - g.t < 3e4 && g.b.contains([o.lat, o.lon]))) return;
-  ortZeit = { id: o.id, t: Date.now() };
+  const t = Date.now(); ortZeit = { id: o.id, t };
   try {
-    const s = await hole(`/ocpi/3.0/locations?${rahmen(L.latLngBounds([o.lat - .0002, o.lon - .0002], [o.lat + .0002, o.lon + .0002]))}&exclude_source_uid=bnetza_api&limit=${SEITE}`);
+    const [s] = await Promise.all([hole(`/ocpi/3.0/locations?${rahmen(L.latLngBounds([o.lat - .0002, o.lon - .0002], [o.lat + .0002, o.lon + .0002]))}&exclude_source_uid=bnetza_api&limit=${SEITE}`), ladeQuellen()]);
     if (s.total_count > SEITE) return; // sehr großer Standort: kommt mit dem nächsten Ausschnitt
-    const l = s.items.map(ort).filter(x => x.evses.length).sort((a, b) => a.id - b.id); for (const x of l) live.set(x.id, x);
-    const neu = zusammen(l).find(x => x.id === o.id);
+    const l = s.items.map(l => ({ ...ort(l), t })).filter(x => x.evses.length).sort((a, b) => a.id - b.id); for (const x of l) live.set(x.id, x);
+    const neu = zusammen(l.map(geprueft)).find(x => x.id === o.id);
     if (!neu) return;
     orte = orte.map(x => x.id === neu.id ? neu : x); if (!uebersicht) zeichne();
   } catch { /* alter Stand bleibt sichtbar, nächster Versuch in einer Minute */ }
 }
 // preise.json bringt die Preise mit. Fehlt ein neuer Tarif, holt die App ihn einzeln, bei vielen die ganze Liste (höchstens alle 3 Stunden).
 const versucht = new Set();
+let preisStand, preisZeit = 0;
 async function ladePreise() {
+  preisZeit = Date.now();
   const mit = await fetch('preise.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), extra = Object.fromEntries(Object.entries(lies('preise', {})).filter(([k]) => !(k in mit)));
-  merke('preise', extra); preise = { ...mit, ...extra }; preiseDa = true; zeichne(); fehlende();
+  preisStand = mit._stand; delete mit._stand; merke('preise', extra); preise = { ...mit, ...extra }; preiseDa = true; zeichne(); fehlende();
 }
 async function fehlende() {
   if (!preiseDa) return;
@@ -195,8 +198,8 @@ async function fehlende() {
   } catch { /* betroffene Säulen zeigen keinen Spontanpreis */ }
   if (Object.keys(neu).length) { merke('preise', { ...lies('preise', {}), ...neu }); zeichne(); }
 }
-let quellenZeit = 0;
-const ladeQuellen = () => { quellenZeit = Date.now(); return hole('/v1/sources?limit=100').then(s => { quellen = Object.fromEntries(s.items.map(q => [q.uid, q])); if (offen?.art === 'ort') { fuelleOrt(); if (stufe === 'halb' && !inhalt.scrollTop) stelle('halb'); } }).catch(() => { quellenZeit = 0; }); };
+// Wann hat jede Quelle zuletzt Live-Daten geliefert? Ohne diese Angabe gilt kein Status als aktuell.
+const ladeQuellen = () => hole('/v1/sources?limit=100').then(s => { quellen = Object.fromEntries(s.items.map(q => [q.uid, q])); }).catch(() => {});
 
 /* Bottom-Sheet: halb, voll, zu */
 const sheet = $('#sheet'), inhalt = $('#sheet-inhalt'), breit = matchMedia('(min-width: 800px), (orientation: landscape) and (max-height: 500px)');
@@ -276,7 +279,7 @@ function erneuere(id) { const o = orte.find(o => o.id === id), m = marker.get(id
 function fuelleOrt() {
   const o = orte.find(o => o.id === offen.id); if (!o) return;
   const z = zaehle(o.evses), alle = angeboteFuer(o, {}), q = quellen[o.quelle], live = o.quelle !== 'bnetza_api';
-  const stand = q?.realtime_data_updated_at, alt = stand && Date.now() - new Date(stand) > 36e5;
+  const stand = q?.realtime_data_updated_at, alt = live && q && !quelleFrisch(stand, Date.now());
   const typen = ['AC', 'DC'].filter(t => o.evses.some(e => e.anschluesse.some(a => a.typ === t)));
   const gruppen = new Map();
   for (const e of o.evses) for (const a of e.anschluesse) {
@@ -286,10 +289,10 @@ function fuelleOrt() {
   $('#sheet-titel').textContent = o.betreiber;
   inhalt.innerHTML = `
     <div class="held"><p>${esc(o.adresse)}${ich ? `<br><span class="leise">${km(meter(ich, o))} Luftlinie entfernt</span>` : ''}</p>
-    ${z.unbekannt === o.evses.length ? '' : `<div class="stand"><strong>${z.frei} von ${o.evses.length} frei</strong>${stand && !alt ? `<span class="leise">Stand ${uhr(stand)} Uhr</span>` : ''}</div>`}
+    ${z.unbekannt === o.evses.length ? '' : `<div class="stand"><strong>${z.frei} von ${o.evses.length} frei</strong>${!alt && stand ? `<span class="leise">Stand ${uhr(stand)} Uhr</span>` : ''}</div>`}
     <div class="balken" aria-hidden="true">${['frei', 'belegt', 'defekt', 'unbekannt'].map(k => `<i class="${k}"></i>`.repeat(Math.min(z[k], 40))).join('')}</div>
     <div class="lage">${lageText(z, o.evses.length)}</div>
-    ${alt ? `<p class="warn">${svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<span>Status evtl. veraltet, Stand ${uhr(stand)} Uhr</span></p>` : ''}
+    ${alt ? `<p class="warn">${svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<span>Kein aktueller Live-Status. ${stand ? `Stand der Quelle: ${uhr(stand)} Uhr.` : 'Die Quelle nennt keinen Stand.'}</span></p>` : ''}
     <div class="start"><a class="haupt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}">${svg('<path d="M20.5 3.5L3.5 10.5l7 3 3 7z"/>')}Route starten</a>${alle[0] ? `<span><span class="preis ${alle[0].karte ? 'eigene' : ''}">${preistext(alle[0])} €</span><span class="leise">${esc(wer(alle[0]))}, pro kWh</span></span>` : ''}</div></div>
     ${typen.map(t => { const l = alle.filter(a => a.typ === t); return `<h3>Preise ${t} pro kWh</h3>${l.length ? `<ul class="zeilen">${l.map((a, i) => `<li class="${a.karte ? 'eigene' : ''} ${i ? '' : 'best'}">
       <strong>${a.karte ? esc(a.karte.name) : 'Spontan, ohne Vertrag'}</strong><span class="preis">${preistext(a)} €</span>
@@ -299,7 +302,7 @@ function fuelleOrt() {
     ${gewaehlt.size ? '' : '<p><button type="button" class="haupt" data-karten>Ladekarten wählen</button></p>'}
     <h3>Anschlüsse</h3><ul class="zeilen anschluesse">${[...gruppen.values()].sort((a, b) => b.a.kw - a.a.kw).map(({ a, e }) => `<li><span class="bild">${svg(a.typ === 'DC' ? '<path d="M13 3L6 13.5h5L10.5 21 18 10.5h-5z"/>' : '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>')}</span><strong>${e.length} × ${esc(a.stecker)}</strong><span class="preis">${a.kw || '?'} <small>kW ${a.typ}</small></span><span class="leise lage">${lageText(zaehle(e), e.length)}</span></li>`).join('')}</ul>
     <h3>Gut zu wissen</h3><p>${[o.immerOffen === true && 'Rund um die Uhr geöffnet.', o.immerOffen === false && 'Eingeschränkte Öffnungszeiten.', o.karteZahlbar && 'Zahlung mit Bankkarte am Gerät möglich.'].filter(Boolean).join(' ') || 'Keine weiteren Angaben gemeldet.'}</p>
-    <p class="leise">${live ? `Live-Daten${stand ? `, Stand ${uhr(stand)} Uhr` : ''}` : 'Eintrag aus dem Ladesäulenregister der Bundesnetzagentur, ohne Live-Status'}. Kartenpreise: Stand ${STAND}. Es gilt immer der Preis, den Säule oder App vor dem Start anzeigen.</p>`;
+    <p class="leise">${live ? alt ? 'Standort und Preise vom Betreiber, zurzeit ohne aktuellen Status' : `Live-Daten${stand ? `, Stand ${uhr(stand)} Uhr` : ''}` : 'Eintrag aus dem Ladesäulenregister der Bundesnetzagentur, ohne Live-Status'}. Spontanpreise: ${preisStand ? `Stand ${uhr(preisStand)} Uhr, neuere Preise lädt die App nach` : 'Stand unbekannt'}. Kartenpreise: Stand ${STAND}. Es gilt immer der Preis, den Säule oder App vor dem Start anzeigen.</p>`;
 }
 
 /* Liste */
@@ -425,7 +428,8 @@ map.on('moveend', () => {
   const c = map.getCenter(); merke('ansicht', { lat: c.lat, lon: c.lng, z: map.getZoom() });
   clearTimeout(ruhe); ruhe = setTimeout(() => { lade(); if (offen?.art === 'liste') fuelleListe(); }, 350);
 });
-const auffrischen = () => { if (document.hidden || laeuft || uebersicht && !fehler) return; frischeOrt(); lade(true); };
+const auffrischen = () => { if (!document.hidden && Date.now() - preisZeit > 3 * 36e5) ladePreise(); // App lag im Hintergrund: Preise neu holen
+  if (document.hidden || laeuft || uebersicht && !fehler) return; frischeOrt(); lade(true); };
 setInterval(auffrischen, 60000);
 document.addEventListener('visibilitychange', auffrischen); addEventListener('online', auffrischen);
 

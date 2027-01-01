@@ -28,6 +28,7 @@ Nicht beim Anbieter prüfbar: EnBW ([ADAC, 15.12.2026](https://www.adac.de/rund-
 
 ## Datenquellen
 - **Genutzt:** MobiData BW / OCPDB, 28.12.2026: 53.710 Live- und 57.349 Register-Standorte (mit Überschneidungen).
+- **EnBW-Live-Daten hängen (1.1.2027):** `realtime_data_updated_at` von `datex2_enbw` lag 37,7 Stunden zurück und rückte in 218 s nur um 55 s vor, der Rückstand wächst. Am 28.12. waren es rund 5 Stunden. Vermutlich ein Rückstau beim Import von MobiData BW. Jeden Lauf prüfen und melden. Die App zeigt solange keinen Status.
 - **Mitgeliefert:** `daten/` (Übersicht, Register), sonntags per GitHub-Aktion. Rund 82.400 Standorte, nachdem einzeln gemeldete Ladepunkte zusammengefasst sind. Die Schnittstelle drosselt den Gesamtabruf auf rund 30 Minuten, nicht parallelisieren.
 - **Beobachten:** `/v1/sources`. OCPDB nimmt laufend Mobilithek-Quellen auf, neue erscheinen ohne Codeänderung.
 - **Fehlt dort als eigene Quelle:** u. a. vaylens, Monta, eRound, Volkswagen Group Charging, eliso, Virta, Qwello ([Mobilithek](https://mobilithek.info/offers)). Direktabruf braucht Organisation, Zertifikat und Freigabe je Angebot.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spontanpreis, ort, ohneDubletten, standorte, treffer, kartenpreis, angebote, preistext, zaehle, meter, kachelNr, packeOrt, entpackeOrt, packeUebersicht, entpackeUebersicht, trefferUebersicht, haufen } from '../core.js';
+import { spontanpreis, ort, ohneDubletten, standorte, nurAktuell, treffer, kartenpreis, angebote, preistext, zaehle, meter, kachelNr, packeOrt, entpackeOrt, packeUebersicht, entpackeUebersicht, trefferUebersicht, haufen } from '../core.js';
 import { TARIFE, STAND } from '../tarife.js';
 
 const T = (...pc) => ({ currency: 'EUR', elements: pc.map(([type, price, o = {}, restrictions]) => ({ price_components: [{ type, price, ...o }], restrictions })) });
@@ -118,4 +118,19 @@ test('Einzeln gemeldete Ladepunkte werden ein Standort, Register-Doppel fällt w
   const p = id => ({ ...loc('live', 'Ladenetz', [evse(id === '2' ? 'CHARGING' : 'AVAILABLE', 'AC', 22, [])]), id });
   const s = standorte([p('1'), p('2'), { ...p('3'), betreiber: 'Andere' }], [loc('bnetza_api', 'Stadtwerke', [evse('STATIC', 'AC', 22), evse('STATIC', 'AC', 22)])]);
   assert.deepEqual(s.map(o => [o.id, o.evses.length]), [['1', 2], ['3', 1]]);
+});
+
+test('Status nur, wenn er nachweislich aktuell ist', () => {
+  const jetzt = Date.parse('2027-01-01T12:00:00Z'), vor = min => new Date(jetzt - min * 6e4).toISOString();
+  const o = (s, min) => loc('x', 'X', [{ ...evse(s, 'AC', 22, []), status_last_updated: vor(min) }]);
+  const s = (o, quelle, geladen = 1) => nurAktuell(o, quelle, jetzt - geladen * 6e4, jetzt).evses[0].status;
+  assert.equal(s(o('AVAILABLE', 5), vor(1)), 'frei');
+  assert.equal(s(o('AVAILABLE', 3 * 1440), vor(1)), 'frei'); // lange frei ist kein veralteter Status
+  assert.equal(s(o('AVAILABLE', 5), vor(31)), 'unbekannt'); // Quelle steht
+  assert.equal(s(o('AVAILABLE', 5), undefined), 'unbekannt');
+  assert.equal(s(o('AVAILABLE', 5), vor(1), 11), 'unbekannt'); // App hat lange nichts geladen
+  assert.equal(s(o('CHARGING', 1500), vor(1)), 'unbekannt');
+  assert.equal(s(o('CHARGING', 300), vor(1)), 'belegt');
+  assert.equal(s(o('AVAILABLE', 31 * 1440), vor(1)), 'unbekannt');
+  assert.equal(s(o('OUTOFORDER', 90 * 1440), vor(1)), 'defekt');
 });

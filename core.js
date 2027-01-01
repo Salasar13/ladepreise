@@ -38,7 +38,7 @@ export function spontanpreis(tarif) {
 export function ort(l) {
   const op = l.operator?.name || '';
   const evses = (l.charging_pool || []).flatMap(s => (s.evses || []).filter(e => e.status !== 'REMOVED' && e.status !== 'PLANNED').map(e => ({
-    status: STATUS[e.status] || 'unbekannt',
+    status: STATUS[e.status] || 'unbekannt', seit: Date.parse(e.status_last_updated) || 0,
     anschluesse: (e.connectors || []).map(c => ({
       typ: c.power_type === 'DC' ? 'DC' : 'AC', kw: Math.round((c.max_electric_power || 0) / 1000),
       stecker: STECKER[c.standard] || c.standard || 'Unbekannt', tarife: (c.tariff_ids || []).map(t => l.source + '|' + t),
@@ -48,6 +48,20 @@ export function ort(l) {
     adresse: [l.address, [l.postal_code, l.city].filter(Boolean).join(' ')].filter(Boolean).join(', '),
     lat: +l.coordinates.lat, lon: +l.coordinates.lon, immerOffen: l.opening_times?.twentyfourseven,
     karteZahlbar: (l.charging_pool || []).some(s => (s.capabilities || []).some(c => /CARD_PAYABLE|CONTACTLESS|PED_TERMINAL/.test(c))), evses };
+}
+
+const MIN = 6e4, TAG = 1440 * MIN;
+/** Liefert die Quelle gerade Live-Daten? zeit = letzte Meldung der Quelle */
+export const quelleFrisch = (zeit, jetzt) => !!zeit && jetzt - Date.parse(zeit) < 30 * MIN;
+/**
+ * Nur nachweislich aktuelle Status zeigen, alles andere wird 'unbekannt'. geladen = wann die App den Status geholt hat.
+ * seit ist der letzte Statuswechsel, nicht das Alter der Meldung: eine freie Säule darf lange frei sein.
+ * Annahme: länger als einen Tag belegt oder 30 Tage ohne jeden Wechsel frei heißt, die Säule meldet sich nicht mehr.
+ */
+export function nurAktuell(o, quellzeit, geladen, jetzt) {
+  const ok = quelleFrisch(quellzeit, jetzt) && jetzt - geladen < 10 * MIN;
+  const tot = e => !ok || e.seit && (e.status === 'belegt' && jetzt - e.seit > TAG || e.status === 'frei' && jetzt - e.seit > 30 * TAG);
+  return o.evses.some(tot) ? { ...o, evses: o.evses.map(e => tot(e) ? { ...e, status: 'unbekannt' } : e) } : o;
 }
 
 export function meter(a, b) {
@@ -130,7 +144,7 @@ export function packeOrt(o) {
 }
 export const entpackeOrt = ([id, op, adresse, lat, lon, merkmale, punkte]) => ({
   id, op, betreiber: BETREIBER[op] || op || 'Unbekannter Betreiber', name: '', quelle: 'bnetza_api', adresse, lat, lon, immerOffen: !!(merkmale & 1), karteZahlbar: !!(merkmale & 2),
-  evses: punkte.flatMap(([n, a]) => Array.from({ length: n }, () => ({ status: 'unbekannt', anschluesse: a.map(([dc, stecker, kw]) => ({ typ: dc ? 'DC' : 'AC', kw, stecker, tarife: [] })) }))),
+  evses: punkte.flatMap(([n, a]) => Array.from({ length: n }, () => ({ status: 'unbekannt', seit: 0, anschluesse: a.map(([dc, stecker, kw]) => ({ typ: dc ? 'DC' : 'AC', kw, stecker, tarife: [] })) }))),
 });
 
 /** Übersicht: je Standort fünf Zahlen, Koordinaten als Abstand zum Vorgänger (rund 10 m genau) */

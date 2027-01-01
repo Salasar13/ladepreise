@@ -20,9 +20,9 @@ Mit allen Funktionen (Android, Chrome): Handy mit USB-Debugging anschließen, am
 ## Daten
 | Was | Quelle | Aktualität |
 |---|---|---|
-| Standorte, Status | [MobiData BW / OCPDB](https://github.com/binary-butterfly/ocpdb) (Mobilithek, Bundesnetzagentur) | Ausschnitt alle 3 Minuten, geöffnete Säule jede Minute, je nach Betreiber verzögert |
+| Standorte, Status | [MobiData BW / OCPDB](https://github.com/binary-butterfly/ocpdb) (Mobilithek, Bundesnetzagentur) | Ausschnitt alle 3 Minuten, geöffnete Säule jede Minute. Liefert ein Betreiber seit 30 Minuten nichts, zeigt die App `?` statt eines alten Status |
 | Übersicht, Register der Bundesnetzagentur (CC BY 4.0) | dieselbe Quelle, mitgeliefert in `daten/` | wöchentlich per GitHub-Aktion (`scripts/standorte.mjs`) |
-| Spontanpreise | dieselbe Quelle, mitgeliefert in `preise.json` | täglich per GitHub-Aktion, neue Tarife lädt die App live nach |
+| Spontanpreise | dieselbe Quelle, mitgeliefert in `preise.json` | täglich nach 3 Uhr per GitHub-Aktion (Start kann sich verzögern), neue Tarife lädt die App live nach |
 | Ladekarten | `tarife.js`, gepflegt durch den wöchentlichen Recherchelauf (Regeln: `.claude/agents/ladetarif-recherche.md`, Stand: `docs/recherche.md`) | Stand steht in der Datei und in der App |
 | Karte, Ortssuche | OpenStreetMap, Nominatim | live |
 
