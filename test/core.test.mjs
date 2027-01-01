@@ -134,3 +134,14 @@ test('Status nur, wenn er nachweislich aktuell ist', () => {
   assert.equal(s(o('AVAILABLE', 31 * 1440), vor(1)), 'unbekannt');
   assert.equal(s(o('OUTOFORDER', 90 * 1440), vor(1)), 'defekt');
 });
+
+test('Zwei Spontanpreise: AC und DC zuordnen, gleiche zusammenfassen, Leistung nennen', () => {
+  const p = v => ({ v, min: v, extras: [] }), e = 'datex2_e_clearing_net', preise = { [e + '|a']: p(.69), [e + '|b']: p(.49) };
+  const o = loc(e, 'SWM', [evse('AVAILABLE', 'AC_3_PHASE', 22, ['a', 'b']), evse('AVAILABLE', 'DC', 150, ['a', 'b'])]);
+  const a = angebote(o, [], preise, {}, '');
+  assert.deepEqual(a.map(x => [x.typ, x.v]), [['AC', .49], ['DC', .69]]); assert.deepEqual(a[0].paar, [.49, .69]);
+  assert.deepEqual(angebote(o, [], { [e + '|a']: p(.69) }, {}, ''), []); // zweiter Preis noch nicht geladen
+  const q = loc('q', 'X', [evse('AVAILABLE', 'DC', 50, ['a']), evse('AVAILABLE', 'DC', 150, ['b']), evse('AVAILABLE', 'DC', 300, ['c'])]);
+  const b = angebote(q, [], { 'q|a': p(.65), 'q|b': p(.79), 'q|c': p(.79) }, {}, '');
+  assert.deepEqual(b.map(x => [x.v, [...x.kws], x.punkte.size]), [[.65, [50], 1], [.79, [150, 300], 2]]);
+});

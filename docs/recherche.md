@@ -28,6 +28,8 @@ Nicht beim Anbieter prüfbar: EnBW ([ADAC, 15.12.2026](https://www.adac.de/rund-
 
 ## Datenquellen
 - **Genutzt:** MobiData BW / OCPDB, 28.12.2026: 53.710 Live- und 57.349 Register-Standorte (mit Überschneidungen).
+- **Zwei Spontanpreise je Anschluss (1.1.2027):** `datex2_e_clearing_net` (Ladenetz, Stadtwerke) meldet an fast jedem Anschluss zwei Ad-hoc-Tarife ohne Zuordnung. Die App nimmt AC = niedriger, DC = höher. Belegt bei [SWM](https://www.swm.de/elektromobilitaet/oeffentliche-ladestationen) (0,49/0,69 €) und [SWU](https://www.swu.de/fileadmin/content/mobilitaet/elektromobilitaet/Dateien/SWU_Preisblatt_SWU_LadeStrom_classic_ab_01.01.2026.pdf) (0,64/0,74 €). `/ocpi/3.0/tariff-associations` nennt nur die Zielgruppe, überall „Ad-hoc“.
+- Der Tarif-Endpunkt ignoriert `original_id`; filtern geht nur nach `source_uid`.
 - **EnBW-Live-Daten hängen (1.1.2027):** `realtime_data_updated_at` von `datex2_enbw` lag 37,7 Stunden zurück und rückte in 218 s nur um 55 s vor, der Rückstand wächst. Am 28.12. waren es rund 5 Stunden. Vermutlich ein Rückstau beim Import von MobiData BW. Jeden Lauf prüfen und melden. Die App zeigt solange keinen Status.
 - **Mitgeliefert:** `daten/` (Übersicht, Register), sonntags per GitHub-Aktion. Rund 82.400 Standorte, nachdem einzeln gemeldete Ladepunkte zusammengefasst sind. Die Schnittstelle drosselt den Gesamtabruf auf rund 30 Minuten, nicht parallelisieren.
 - **Beobachten:** `/v1/sources`. OCPDB nimmt laufend Mobilithek-Quellen auf, neue erscheinen ohne Codeänderung.

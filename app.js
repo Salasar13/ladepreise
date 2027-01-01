@@ -175,7 +175,7 @@ async function frischeOrt() {
     orte = orte.map(x => x.id === neu.id ? neu : x); if (!uebersicht) zeichne();
   } catch { /* alter Stand bleibt sichtbar, nächster Versuch in einer Minute */ }
 }
-// preise.json bringt die Preise mit. Fehlt ein neuer Tarif, holt die App ihn einzeln, bei vielen die ganze Liste (höchstens alle 3 Stunden).
+// preise.json bringt die Preise mit. Fehlt ein neuer Tarif, holt die App die Liste seiner Quelle (höchstens alle 30 Minuten).
 const versucht = new Set();
 let preisStand, preisZeit = 0;
 async function ladePreise() {
@@ -187,15 +187,17 @@ async function fehlende() {
   if (!preiseDa) return;
   const ids = [...new Set(orte.flatMap(o => o.evses.flatMap(e => e.anschluesse.flatMap(a => a.tarife))))].filter(t => !(t in preise) && !versucht.has(t));
   if (!ids.length) return;
-  const viele = ids.length > 5;
-  if (viele && Date.now() - lies('tarifzeit', 0) < 3 * 36e5) return;
-  ids.forEach(t => versucht.add(t)); const neu = {};
-  const nimm = s => { for (const t of s.items) { const k = t.source + '|' + t.original_id; if (!(k in preise)) preise[k] = neu[k] = spontanpreis(t); } };
+  const zeiten = lies('tarifzeiten', {}), neu = {}; ids.forEach(t => versucht.add(t));
   try {
-    if (viele) {
-      merke('tarifzeit', Date.now());
-      for (let von = 0, gesamt = 1; von < gesamt; von += SEITE) { const s = await hole(`/ocpi/3.0/tariffs?limit=${SEITE}&offset=${von}`); gesamt = s.total_count; nimm(s); }
-    } else for (const t of ids) nimm(await hole('/ocpi/3.0/tariffs?limit=5&original_id=' + encodeURIComponent(t.slice(t.indexOf('|') + 1))));
+    // Die Schnittstelle kann nicht nach einzelnen Tarifen suchen, nur nach Quelle
+    for (const q of new Set(ids.map(t => t.slice(0, t.indexOf('|'))))) {
+      if (Date.now() - (zeiten[q] || 0) < 30 * 6e4) continue;
+      zeiten[q] = Date.now(); merke('tarifzeiten', zeiten);
+      for (let von = 0, gesamt = 1; von < gesamt; von += 1000) {
+        const s = await hole(`/ocpi/3.0/tariffs?source_uid=${q}&limit=1000&offset=${von}`); gesamt = s.total_count;
+        for (const t of s.items) { const k = t.source + '|' + t.original_id; if (!(k in preise)) preise[k] = neu[k] = spontanpreis(t); }
+      }
+    }
   } catch { /* betroffene Säulen zeigen keinen Spontanpreis */ }
   if (Object.keys(neu).length) { merke('preise', { ...lies('preise', {}), ...neu }); zeichne(); }
 }
@@ -277,6 +279,12 @@ function zeigeOrt(id) {
   map.panBy([p.x < 70 || p.x > rechts - 70 ? p.x - rechts / 2 : 0, p.y < oben + 55 || p.y > unten - 15 ? p.y - (oben + unten) / 2 - 25 : 0]);
 }
 function erneuere(id) { const o = orte.find(o => o.id === id), m = marker.get(id); if (!o || !m) return; if (!m.setIcon) return setze(o, m.options.info); m.setIcon(icon(o, m.options.info)); m.setZIndexOffset(offen?.id === id ? 5000 : m.options.info.schild ? 1000 : 0); }
+// Mehrere Spontanpreise am selben Standort: sagen, an welchen Anschlüssen welcher gilt
+function wofuer(a, alle) {
+  const s = alle.filter(x => !x.karte); if (a.karte || s.length < 2) return '';
+  const kw = x => [...x.kws].sort((m, n) => m - n).join(' und '), n = a.punkte.size;
+  return s.every(x => x === a || ![...x.kws].some(k => a.kws.has(k))) ? `An Anschlüssen mit ${kw(a)} kW` : `An ${n} ${n === 1 ? 'Ladepunkt' : 'Ladepunkten'} mit ${kw(a)} kW. Welcher Preis wo gilt, zeigt die Säule`;
+}
 function fuelleOrt() {
   const o = orte.find(o => o.id === offen.id); if (!o) return;
   const z = zaehle(o.evses), alle = angeboteFuer(o, {}), q = quellen[o.quelle], live = o.quelle !== 'bnetza_api';
@@ -294,10 +302,10 @@ function fuelleOrt() {
     <div class="balken" aria-hidden="true">${['frei', 'belegt', 'defekt', 'unbekannt'].map(k => `<i class="${k}"></i>`.repeat(Math.min(z[k], 40))).join('')}</div>
     <div class="lage">${lageText(z, o.evses.length)}</div>
     ${alt ? `<p class="warn">${svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<span>Kein aktueller Live-Status. ${stand ? `Stand der Quelle: ${uhr(stand)} Uhr.` : 'Die Quelle nennt keinen Stand.'}</span></p>` : ''}
-    <div class="start"><a class="haupt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}">${svg('<path d="M20.5 3.5L3.5 10.5l7 3 3 7z"/>')}Route starten</a>${alle[0] ? `<span><span class="preis ${alle[0].karte ? 'eigene' : ''}">${preistext(alle[0])} €</span><span class="leise">${esc(wer(alle[0]))}, pro kWh</span></span>` : ''}</div></div>
+    <div class="start"><a class="haupt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}">${svg('<path d="M20.5 3.5L3.5 10.5l7 3 3 7z"/>')}Route starten</a>${alle[0] ? `<span><span class="preis ${alle[0].karte ? 'eigene' : ''}">${preistext(alle[0])} €</span><span class="leise">${esc(wer(alle[0]))}, ${typen.length > 1 ? alle[0].typ + ' ' : ''}pro kWh</span></span>` : ''}</div></div>
     ${typen.map(t => { const l = alle.filter(a => a.typ === t); return `<h3>Preise ${t} pro kWh</h3>${l.length ? `<ul class="zeilen">${l.map((a, i) => `<li class="${a.karte ? 'eigene' : ''} ${i ? '' : 'best'}">
       <strong>${a.karte ? esc(a.karte.name) : 'Spontan, ohne Vertrag'}</strong><span class="preis">${preistext(a)} €</span>
-      <span class="leise">${[a.unklar && 'MwSt.-Angabe fehlt in der Quelle', a.ab && 'Mindestpreis, dieser Standort kann teurer sein', a.karte?.hinweis, a.karte?.gebuehr && `Grundgebühr ${euro(a.karte.gebuehr)} € im Monat`, ...(a.extras || []).map(x => 'zusätzlich ' + x)].filter(Boolean).map(esc).join('<br>')}</span></li>`).join('')}</ul>`
+      <span class="leise">${[wofuer(a, l), a.paar && `Gemeldet sind ${euro(a.paar[0])} € und ${euro(a.paar[1])} € ohne Zuordnung. Üblich: AC niedriger, DC höher. Es gilt die Anzeige an der Säule`, a.unklar && 'MwSt.-Angabe fehlt in der Quelle', a.ab && 'Mindestpreis, dieser Standort kann teurer sein', a.karte?.hinweis, a.karte?.gebuehr && `Grundgebühr ${euro(a.karte.gebuehr)} € im Monat`, ...(a.extras || []).map(x => 'zusätzlich ' + x)].filter(Boolean).map(esc).join('<br>')}</span></li>`).join('')}</ul>`
       : `<p class="leise">${preiseDa ? 'Für diese Säule ist kein Preis gemeldet.' : 'Preise werden geladen …'}</p>`}`; }).join('')}
     ${meineOhne.length ? `<h3>Deine übrigen Karten</h3><p class="leise">Ob diese Säule sie annimmt, steht nicht in den offenen Daten. Bitte in der App des Anbieters prüfen.</p><ul class="zeilen">${meineOhne.map(k => `<li><strong>${esc(k.name)}</strong><span class="leise">Bei anderen Betreibern: ${esc(k.fremd)}</span></li>`).join('')}</ul>` : ''}
     ${gewaehlt.size ? '' : '<p><button type="button" class="haupt" data-karten>Ladekarten wählen</button></p>'}

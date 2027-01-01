@@ -92,7 +92,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 #sheet-inhalt { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(32px + env(safe-area-inset-bottom)); }
 #sheet.halb #sheet-inhalt { overflow: hidden; touch-action: none; }
 #sheet p { margin: 0 0 12px; max-width: 62ch; } #sheet h3, legend { margin: 0; padding: 26px 6px 10px; font: 500 19px/1.3 Host, system-ui, sans-serif; letter-spacing: -.01em; }
-#sheet-inhalt > p { padding: 0 6px; }
+#sheet-inhalt > p { padding: 0 6px; } #sheet .zeilen + p { margin-top: 18px; }
 .leise { color: var(--leise); font-size: 14px; }
 
 .held { padding: 2px 6px 0; }

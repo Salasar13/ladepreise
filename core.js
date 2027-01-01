@@ -102,6 +102,17 @@ export function kartenpreis(karte, op, typ, kw, heute) {
   return v ? { v, min: v, ab: n.ab, plus: n.plus } : null;
 }
 
+/**
+ * Spontanpreise eines Anschlusses. e-clearing.net meldet je Betreiber zwei Preise an jedem Anschluss, ohne zu sagen, welcher wofür gilt.
+ * Annahme: AC der niedrigere, DC der höhere. Bei SWM und SWU stimmt das genau mit den veröffentlichten Ad-hoc-Preisen überein.
+ */
+function spontan(a, preise) {
+  const paar = a.tarife.length === 2 && a.tarife[0].startsWith('datex2_e_clearing_net|');
+  if (paar && a.tarife.some(t => preise[t] === undefined)) return []; // erst zuordnen, wenn beide bekannt sind
+  const p = a.tarife.map(t => preise[t]).filter(Boolean).sort((x, y) => x.v - y.v);
+  return paar && p.length === 2 && p[0].v < p[1].v ? [{ ...p[a.typ === 'AC' ? 0 : 1], paar: [p[0].v, p[1].v] }] : p;
+}
+
 /** Alle Preise des Standorts, günstigster zuerst. Bei Gleichstand gewinnt die eigene Karte. */
 export function angebote(o, karten, preise, f, heute) {
   const liste = new Map();
@@ -112,7 +123,12 @@ export function angebote(o, karten, preise, f, heute) {
       const p = kartenpreis(k, o.op, a.typ, a.kw, heute) || (o.op !== o.betreiber && kartenpreis(k, o.betreiber, a.typ, a.kw, heute));
       if (p) add(`${k.id}|${a.typ}|${p.v}`, { ...p, karte: k, typ: a.typ, kw: a.kw });
     }
-    for (const t of a.tarife) if (preise[t]) add(`|${a.typ}|${t}`, { ...preise[t], typ: a.typ, kw: a.kw });
+    // Gleiche Preise unter verschiedenen Kennungen sind für Kunden ein Angebot. punkte und kws zeigen, wo es gilt
+    for (const p of spontan(a, preise)) {
+      const key = `|${a.typ}|${JSON.stringify(p)}`;
+      if (!liste.has(key)) liste.set(key, { ...p, typ: a.typ, kw: a.kw, punkte: new Set(), kws: new Set() });
+      liste.get(key).punkte.add(e); liste.get(key).kws.add(a.kw);
+    }
   }
   return [...liste.values()].sort((a, b) => a.v - b.v || !!b.karte - !!a.karte);
 }
