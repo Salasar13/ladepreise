@@ -1,4 +1,5 @@
 {
+"_stand":"2027-01-01T03:49Z",
 "datex2_chargecloud|00bdbda5fa8fda6918e0ef24a5a592d8":{"min":0.54,"v":0.54,"plus":false,"unklar":true,"extras":[]},
 "datex2_chargecloud|01e4b651c778063a206ad65b73972f62":{"min":0.59,"v":0.59,"plus":false,"unklar":true,"extras":["0,05 € pro Minute ab 60 Minuten"]},
 "datex2_chargecloud|03e5745e5274ee76cea1ad5312f6f00d":{"min":0.55,"v":0.55,"plus":false,"unklar":true,"extras":["0,10 € pro Minute ab 360 Minuten"]},
